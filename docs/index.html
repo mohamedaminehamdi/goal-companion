@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal Companion: an AI coach for your year</title>
+<meta name="description" content="A free, open-source AI coach for your year: pick a few goals that matter, plan each month, review as you go, and build the habits that get you there.">
+<meta property="og:title" content="Goal Companion">
+<meta property="og:description" content="An AI coach for your year. Free and open source. Arrives December 26, 2026.">
+<style>
+:root {
+  --night: #0f1530;
+  --star: #eceaf6;
+  --haze: #a6a9cf;
+  --corona: #f2b544;
+  --pad: clamp(1.25rem, 6vw, 6rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --display: "Bodoni 72", Didot, "Bodoni MT", "Iowan Old Style", Georgia, serif;
+  --text: "Avenir Next", Avenir, "Segoe UI", "Gill Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--night); }
+body { color: var(--star); font: 400 1.05rem/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+main { position: relative; }
+h1, h2 { font-family: var(--display); font-weight: 400; }
+h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.05; letter-spacing: -.015em; }
+a { color: var(--star); text-underline-offset: .25em; text-decoration-color: rgba(236, 234, 246, .35); }
+a:hover { text-decoration-color: var(--corona); }
+:focus-visible { outline: 2px solid var(--corona); outline-offset: 4px; border-radius: 6px; }
+ul { list-style: none; }
+.lede { color: var(--haze); font-size: clamp(1.1rem, 1.5vw, 1.3rem); max-width: 52ch; }
+.cta {
+  display: inline-block; margin-top: 2.2rem; padding: .75rem 1.5rem; border-radius: 999px; text-decoration: none;
+  background: rgba(242, 181, 68, .14); border: 1px solid var(--corona); transition: background .25s, box-shadow .25s;
+}
+.cta:hover { background: rgba(242, 181, 68, .24); box-shadow: 0 0 28px -6px var(--corona); }
+section, footer { padding: clamp(4rem, 9vw, 7rem) var(--pad); }
+
+.hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding: 4rem var(--pad); overflow-x: clip; }
+.hero h1 { font-size: clamp(3.2rem, 9vw, 8rem); line-height: .95; letter-spacing: -.03em; margin-bottom: .35em; }
+.hero h1 span { display: inline-block; animation: rise 1.2s var(--ease) both; animation-delay: calc(var(--i) * 45ms + .3s); white-space: pre; }
+.hero .lede, .when, .cta { animation: fade 1s var(--ease) 1.3s both; }
+.when { margin-top: 1.2rem; color: var(--corona); font-weight: 600; }
+.eclipse { position: relative; width: min(34vw, 400px); aspect-ratio: 1; }
+.eclipse > div { position: absolute; border-radius: 50%; }
+.halo { inset: 0; background: radial-gradient(circle closest-side, transparent 63%, rgba(255, 244, 214, .95) 65%, rgba(242, 181, 68, .5) 70%, rgba(242, 181, 68, .14) 84%, transparent 100%); opacity: 0; animation: show 1.8s ease-out 3s forwards; }
+.rays {
+  inset: -30%; opacity: 0; animation: show 2.4s ease-out 3.1s forwards, spin 160s linear infinite;
+  background: conic-gradient(from 10deg, transparent 0deg, rgba(255, 230, 170, .5) 6deg, transparent 14deg, transparent 38deg, rgba(255, 230, 170, .3) 44deg, transparent 52deg, transparent 80deg, rgba(255, 230, 170, .6) 87deg, transparent 98deg, transparent 128deg, rgba(255, 230, 170, .28) 134deg, transparent 141deg, transparent 168deg, rgba(255, 230, 170, .5) 177deg, transparent 190deg, transparent 214deg, rgba(255, 230, 170, .32) 220deg, transparent 228deg, transparent 260deg, rgba(255, 230, 170, .55) 268deg, transparent 281deg, transparent 304deg, rgba(255, 230, 170, .3) 311deg, transparent 318deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 39%, #000 41%, rgba(0, 0, 0, .35) 62%, transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 39%, #000 41%, rgba(0, 0, 0, .35) 62%, transparent 100%);
+}
+.sun { inset: 18%; background: radial-gradient(circle at 45% 42%, #fff6dc, #ffd77e 55%, var(--corona)); box-shadow: 0 0 50px 8px rgba(255, 214, 140, .5), 0 0 140px 40px rgba(242, 181, 68, .16); }
+.moon { inset: 17.6%; background: radial-gradient(circle at 62% 34%, #1c2350, #0b1026 72%); animation: transit 3.2s cubic-bezier(.3, .6, .25, 1) .3s both; }
+.diamond { width: 3%; height: 3%; left: 79.6%; top: 39.6%; background: #fff; box-shadow: 0 0 18px 8px #fff, 0 0 60px 22px rgba(255, 240, 200, .7); opacity: 0; animation: flash 1.1s ease-in-out 2.7s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(.4em); filter: blur(10px); } }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@keyframes transit { from { transform: translate(-80%, 24%); } }
+@keyframes show { to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes flash { from, to { opacity: 0; transform: scale(.3); } 40% { opacity: 1; transform: scale(1); } }
+
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2.4rem 2.4rem; margin-top: 3rem; }
+.jobs li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 1.1rem; }
+.orb {
+  width: 1.6rem; height: 1.6rem; border-radius: 50%; margin-top: .3rem;
+  background: radial-gradient(circle at 34% 30%, color-mix(in oklab, var(--c), #fff 55%), var(--c) 48%, color-mix(in oklab, var(--c), #000 45%));
+  box-shadow: 0 0 24px -2px color-mix(in oklab, var(--c), transparent 35%);
+}
+.jobs h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.15; margin-bottom: .35rem; }
+.jobs p { color: var(--haze); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); }
+.two p { color: var(--haze); margin-top: 1rem; max-width: 46ch; }
+footer { color: var(--haze); display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; border-top: 1px solid rgba(236, 234, 246, .12); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; align-content: center; gap: 1.5rem; }
+  .eclipse { order: -1; width: min(60vw, 250px); }
+  .two { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .halo, .rays { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <header class="hero">
+    <div>
+      <h1 aria-label="Goal Companion" id="title">Goal Companion</h1>
+      <p class="lede">An AI coach for your year. It helps you pick a few goals that matter, plan each month, review as you go, and build the habits that get you there.</p>
+      <p class="when">Free and open source. Arrives December 26, 2026.</p>
+      <a class="cta" href="https://github.com/mohamedaminehamdi/goal-companion">Watch it on GitHub</a>
+    </div>
+    <div class="eclipse" aria-hidden="true"><div class="halo"></div><div class="rays"></div><div class="sun"></div><div class="moon"></div><div class="diamond"></div></div>
+  </header>
+
+  <section>
+    <h2>Five jobs, one coach</h2>
+    <ul class="jobs">
+      <li style="--c:#af4d80"><span class="orb"></span><div><h3>Set up your year</h3><p>Score your life on a wheel, choose a few goals and a theme, and split the year into four seasons.</p></div></li>
+      <li style="--c:#b39b0e"><span class="orb"></span><div><h3>Plan each month</h3><p>Turn this season’s goals into this month’s goals, habits and first steps.</p></div></li>
+      <li style="--c:#008a9c"><span class="orb"></span><div><h3>Review as you go</h3><p>Weekly, quarterly and yearly reviews, and a kind way back in when you fall off.</p></div></li>
+      <li style="--c:#6369c5"><span class="orb"></span><div><h3>Build and break habits</h3><p>Stack new habits onto old ones, and make the ones you want to drop harder to do.</p></div></li>
+      <li style="--c:#f2b544"><span class="orb"></span><div><h3>See your year</h3><p>Your whole plan on one animated page with your wheel of life, ready to save as a PDF.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Built on research, not myths</h2>
+      <p>It follows what studies on goal setting actually show: specific goals, if-then plans, small weekly actions, and kindness after a slip. It never repeats the famous made-up statistics.</p>
+    </div>
+    <div>
+      <h2>Works in your AI</h2>
+      <p>Claude, ChatGPT and other AI tools. No account and no tracking: your goals stay in your own chat.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made by <a href="https://github.com/mohamedaminehamdi">Mohamed-Amine Hamdi</a></p>
+    <p>MIT license</p>
+  </footer>
+</main>
+<script>
+/* Title letters rise one by one */
+const t = document.getElementById("title"), word = t.textContent;
+t.textContent = "";
+[...word].forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch; s.style.setProperty("--i", i); s.setAttribute("aria-hidden", "true"); t.append(s); });
+
+/* Star field */
+const c = document.getElementById("sky"), g = c.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, stars = [];
+function size() {
+  const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight;
+  c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  stars = Array.from({ length: Math.round(W * H / 4200) }, () => ({ x: Math.random() * W, y: Math.random() * H * 1.6, r: Math.random() * 1.1 + .25, p: Math.random() * 6.28, s: .4 + Math.random() * 1.4, z: .1 + Math.random() * .45 }));
+}
+function draw(time) {
+  g.clearRect(0, 0, W, H); g.fillStyle = "#eceaf6";
+  const span = H * 1.6;
+  for (const s of stars) {
+    const y = ((s.y - scrollY * s.z) % span + span) % span;
+    if (y > H) continue;
+    g.globalAlpha = .25 + .6 * (still ? .6 : Math.sin(time / 1000 * s.s + s.p) * .5 + .5);
+    g.beginPath(); g.arc(s.x, y, s.r, 0, 6.283); g.fill();
+  }
+}
+size();
+addEventListener("resize", () => { size(); draw(performance.now()); });
+if (still) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); }
+else { const loop = time => { draw(time); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script>
+</body>
+</html>
