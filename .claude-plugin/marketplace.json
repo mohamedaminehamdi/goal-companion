@@ -1,0 +1,15 @@
+{
+  "name": "goal-companion",
+  "description": "Goal Companion: an AI coach for your year.",
+  "owner": { "name": "Mohamed-Amine Hamdi", "url": "https://github.com/mohamedaminehamdi" },
+  "plugins": [
+    {
+      "name": "goal-companion",
+      "source": "./",
+      "description": "Set up your year, plan each month, review as you go, build and break habits, and see your year on one animated page.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "homepage": "https://mohamedaminehamdi.github.io/goal-companion/"
+    }
+  ]
+}

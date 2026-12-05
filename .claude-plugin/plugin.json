@@ -1,0 +1,10 @@
+{
+  "name": "goal-companion",
+  "description": "An AI coach for your year: set up the year, plan each month, review as you go, build and break habits, and see it all on one animated page.",
+  "version": "0.1.0",
+  "author": { "name": "Mohamed-Amine Hamdi", "url": "https://github.com/mohamedaminehamdi" },
+  "homepage": "https://mohamedaminehamdi.github.io/goal-companion/",
+  "repository": "https://github.com/mohamedaminehamdi/goal-companion",
+  "license": "MIT",
+  "keywords": ["goals", "goal-setting", "habits", "new-year", "planning", "wheel-of-life", "reviews"]
+}

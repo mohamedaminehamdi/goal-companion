@@ -6,7 +6,7 @@
 <title>Goal Companion: an AI coach for your year</title>
 <meta name="description" content="A free, open-source AI coach for your year: pick a few goals that matter, plan each month, review as you go, and build the habits that get you there.">
 <meta property="og:title" content="Goal Companion">
-<meta property="og:description" content="An AI coach for your year. Free and open source. Arrives December 26, 2026.">
+<meta property="og:description" content="An AI coach for your year. Free and open source, for Claude, ChatGPT and other AI tools.">
 <style>
 :root {
   --night: #0f1530;
@@ -40,7 +40,11 @@ section, footer { padding: clamp(4rem, 9vw, 7rem) var(--pad); }
 .hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding: 4rem var(--pad); overflow-x: clip; }
 .hero h1 { font-size: clamp(3.2rem, 9vw, 8rem); line-height: .95; letter-spacing: -.03em; margin-bottom: .35em; }
 .hero h1 span { display: inline-block; animation: rise 1.2s var(--ease) both; animation-delay: calc(var(--i) * 45ms + .3s); white-space: pre; }
-.hero .lede, .when, .cta { animation: fade 1s var(--ease) 1.3s both; }
+.hero .lede, .when, .ctas { animation: fade 1s var(--ease) 1.3s both; }
+.ctas { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 2.2rem; }
+.ctas .cta { margin-top: 0; }
+.cta.ghost { background: none; border-color: rgba(236, 234, 246, .35); }
+button.cta { font: inherit; color: var(--star); cursor: pointer; }
 .when { margin-top: 1.2rem; color: var(--corona); font-weight: 600; }
 .eclipse { position: relative; width: min(34vw, 400px); aspect-ratio: 1; }
 .eclipse > div { position: absolute; border-radius: 50%; }
@@ -72,8 +76,18 @@ section, footer { padding: clamp(4rem, 9vw, 7rem) var(--pad); }
 .jobs p { color: var(--haze); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); }
 .two p { color: var(--haze); margin-top: 1rem; max-width: 46ch; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2.6rem; align-items: start; }
+.way { padding: 1.7rem; border-radius: 26px; background: linear-gradient(160deg, rgba(236, 234, 246, .07), rgba(236, 234, 246, .015)); border: 1px solid rgba(236, 234, 246, .1); }
+.way h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1.15; margin-bottom: .7rem; }
+.way p { color: var(--haze); margin-bottom: 1rem; }
+.way .cta { margin-top: .2rem; }
+.small { font-size: .9rem; margin-top: 1.1rem; }
+pre { position: relative; background: rgba(5, 8, 25, .6); border: 1px solid rgba(236, 234, 246, .12); border-radius: 12px; padding: .8rem 4.6rem .8rem .9rem; margin-bottom: 1.1rem; font: .85rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre button { position: absolute; top: .5rem; right: .5rem; font: .8rem var(--text); color: var(--star); background: rgba(236, 234, 246, .08); border: 1px solid rgba(236, 234, 246, .25); border-radius: 999px; padding: .2rem .75rem; cursor: pointer; }
+pre button:hover { border-color: var(--corona); }
 footer { color: var(--haze); display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; border-top: 1px solid rgba(236, 234, 246, .12); }
 
+@media (max-width: 960px) { .ways { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; align-content: center; gap: 1.5rem; }
   .eclipse { order: -1; width: min(60vw, 250px); }
@@ -92,8 +106,8 @@ footer { color: var(--haze); display: flex; flex-wrap: wrap; gap: .8rem 2rem; ju
     <div>
       <h1 aria-label="Goal Companion" id="title">Goal Companion</h1>
       <p class="lede">An AI coach for your year. It helps you pick a few goals that matter, plan each month, review as you go, and build the habits that get you there.</p>
-      <p class="when">Free and open source. Arrives December 26, 2026.</p>
-      <a class="cta" href="https://github.com/mohamedaminehamdi/goal-companion">Watch it on GitHub</a>
+      <p class="when">Free and open source. Works in Claude, ChatGPT and other AI tools.</p>
+      <p class="ctas"><a class="cta" href="#install">Install it</a> <a class="cta ghost" href="demo.html">See an example year</a></p>
     </div>
     <div class="eclipse" aria-hidden="true"><div class="halo"></div><div class="rays"></div><div class="sun"></div><div class="moon"></div><div class="diamond"></div></div>
   </header>
@@ -109,6 +123,32 @@ footer { color: var(--haze); display: flex; flex-wrap: wrap; gap: .8rem 2rem; ju
     </ul>
   </section>
 
+  <section id="install">
+    <h2>Install it</h2>
+    <p class="lede">Pick where you use AI. Then say “Help me set up my year.”</p>
+    <div class="ways">
+      <div class="way">
+        <h3>Claude app</h3>
+        <p>Download the year-setup skill. In Claude, open Customize, then Skills, and upload the ZIP.</p>
+        <a class="cta" href="https://github.com/mohamedaminehamdi/goal-companion/releases/latest/download/goal-companion.zip">Download the skill</a>
+        <p class="small">The other four skills (month plan, reviews, habits and the year overview) are on the <a href="https://github.com/mohamedaminehamdi/goal-companion/releases/latest">release page</a>. Upload each the same way.</p>
+      </div>
+      <div class="way">
+        <h3>Claude Code and other AI tools</h3>
+        <p>Claude Code:</p>
+        <pre><code>/plugin install goal-companion --marketplace mohamedaminehamdi/goal-companion</code></pre>
+        <p>Cursor, Codex, Copilot, Gemini CLI and more:</p>
+        <pre><code>npx skills add mohamedaminehamdi/goal-companion</code></pre>
+      </div>
+      <div class="way">
+        <h3>ChatGPT or any chatbot</h3>
+        <p>Copy the coach prompt, paste it into a new chat, and answer the first question.</p>
+        <button class="cta" type="button" id="copy-prompt">Copy the prompt</button>
+        <p class="small" id="copy-status" role="status">Or <a href="prompt.md">read the prompt first</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="two">
     <div>
       <h2>Built on research, not myths</h2>
@@ -122,7 +162,7 @@ footer { color: var(--haze); display: flex; flex-wrap: wrap; gap: .8rem 2rem; ju
 
   <footer>
     <p>Made by <a href="https://github.com/mohamedaminehamdi">Mohamed-Amine Hamdi</a></p>
-    <p>MIT license</p>
+    <p><a href="https://github.com/mohamedaminehamdi/goal-companion">Source on GitHub</a>, MIT license</p>
   </footer>
 </main>
 <script>
@@ -130,6 +170,23 @@ footer { color: var(--haze); display: flex; flex-wrap: wrap; gap: .8rem 2rem; ju
 const t = document.getElementById("title"), word = t.textContent;
 t.textContent = "";
 [...word].forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch; s.style.setProperty("--i", i); s.setAttribute("aria-hidden", "true"); t.append(s); });
+
+/* Copy buttons: the prompt is fetched up front so the copy happens inside the click */
+let promptText = "";
+fetch("prompt.md").then(r => r.ok ? r.text() : "").then(t => { promptText = t; }).catch(() => {});
+const status = document.getElementById("copy-status");
+document.getElementById("copy-prompt").addEventListener("click", () => {
+  if (!promptText) { location.href = "prompt.md"; return; }
+  navigator.clipboard.writeText(promptText).then(
+    () => { status.textContent = "Copied. Paste it into a new chat."; },
+    () => { location.href = "prompt.md"; });
+});
+document.querySelectorAll("pre").forEach(pre => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = "Copy";
+  b.addEventListener("click", () => navigator.clipboard.writeText(pre.querySelector("code").textContent).then(() => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1600); }));
+  pre.append(b);
+});
 
 /* Star field */
 const c = document.getElementById("sky"), g = c.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;

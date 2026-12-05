@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My year</title>
+<style>
+:root {
+  --night: #0f1530;
+  --dusk: #1a2148;
+  --rule: rgba(236, 234, 246, .12);
+  --star: #eceaf6;
+  --haze: #a6a9cf;
+  --corona: #f2b544;
+  --pad: clamp(1.25rem, 6vw, 6rem);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --display: "Bodoni 72", Didot, "Bodoni MT", "Iowan Old Style", Georgia, serif;
+  --text: "Avenir Next", Avenir, "Segoe UI", "Gill Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--night); scroll-behavior: smooth; }
+body { color: var(--star); font: 400 1rem/1.6 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main { position: relative; z-index: 1; }
+h1, h2, h3, blockquote { font-family: var(--display); font-weight: 400; }
+h2 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -.015em; }
+h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.15; margin-bottom: 1.1rem; }
+h4 { font-size: .95rem; font-weight: 600; margin-bottom: .7rem; }
+.lede { color: var(--haze); font-size: clamp(1.05rem, 1.35vw, 1.2rem); max-width: 58ch; margin-top: 1rem; }
+.muted { color: var(--haze); }
+.small { font-size: .9rem; }
+ul, ol { list-style: none; }
+a { color: var(--star); text-underline-offset: .25em; text-decoration-color: rgba(236, 234, 246, .35); }
+a:hover { text-decoration-color: var(--corona); }
+:focus-visible { outline: 2px solid var(--corona); outline-offset: 4px; border-radius: 6px; }
+button {
+  font: inherit; font-size: .95rem; color: var(--star); cursor: pointer;
+  background: rgba(236, 234, 246, .06); border: 1px solid rgba(236, 234, 246, .28); border-radius: 999px; padding: .6rem 1.3rem;
+  transition: background .25s, border-color .25s, box-shadow .25s;
+}
+button:hover { background: rgba(242, 181, 68, .12); border-color: var(--corona); box-shadow: 0 0 26px -6px var(--corona); }
+.dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); margin-right: .6em; flex: none; }
+.orb {
+  display: block; width: 1.5rem; height: 1.5rem; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 34% 30%, color-mix(in oklab, var(--c), #fff 55%), var(--c) 48%, color-mix(in oklab, var(--c), #000 45%));
+  box-shadow: 0 0 24px -2px color-mix(in oklab, var(--c), transparent 35%);
+}
+main > section, main > footer { position: relative; padding: clamp(4.5rem, 10vw, 8.5rem) var(--pad); }
+main > section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(44rem 30rem at var(--gx, 20%) var(--gy, 40%), var(--glow, transparent), transparent 70%);
+}
+
+/* Cover: a total eclipse */
+.hero { overflow-x: clip; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding: 4rem var(--pad); }
+.hero .who { color: var(--haze); font-size: 1.2rem; animation: fade 1s var(--ease) 1.2s both; }
+.hero h1 { font-size: clamp(3.4rem, 11vw, 10rem); line-height: .92; letter-spacing: -.03em; margin: .15em 0 .3em; white-space: nowrap; }
+.hero h1 span { display: inline-block; animation: rise 1.2s var(--ease) both; animation-delay: calc(var(--i) * 70ms + .4s); }
+.hero .lede { animation: fade 1s var(--ease) 1.5s both; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin-top: 2.4rem; animation: fade 1s var(--ease) 1.8s both; }
+.links nav { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+.eclipse { position: relative; width: min(36vw, 440px); aspect-ratio: 1; }
+.eclipse > div { position: absolute; border-radius: 50%; }
+.halo { inset: 0; background: radial-gradient(circle closest-side, transparent 63%, rgba(255, 244, 214, .95) 65%, rgba(242, 181, 68, .5) 70%, rgba(242, 181, 68, .14) 84%, transparent 100%); opacity: 0; animation: show 1.8s ease-out 3s forwards; }
+.rays {
+  inset: -30%; opacity: 0; animation: show 2.4s ease-out 3.1s forwards, spin 160s linear infinite;
+  background: conic-gradient(from 10deg, transparent 0deg, rgba(255, 230, 170, .5) 6deg, transparent 14deg, transparent 38deg, rgba(255, 230, 170, .3) 44deg, transparent 52deg, transparent 80deg, rgba(255, 230, 170, .6) 87deg, transparent 98deg, transparent 128deg, rgba(255, 230, 170, .28) 134deg, transparent 141deg, transparent 168deg, rgba(255, 230, 170, .5) 177deg, transparent 190deg, transparent 214deg, rgba(255, 230, 170, .32) 220deg, transparent 228deg, transparent 260deg, rgba(255, 230, 170, .55) 268deg, transparent 281deg, transparent 304deg, rgba(255, 230, 170, .3) 311deg, transparent 318deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 39%, #000 41%, rgba(0, 0, 0, .35) 62%, transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 39%, #000 41%, rgba(0, 0, 0, .35) 62%, transparent 100%);
+}
+.sun { inset: 18%; background: radial-gradient(circle at 45% 42%, #fff6dc, #ffd77e 55%, var(--corona)); box-shadow: 0 0 50px 8px rgba(255, 214, 140, .5), 0 0 140px 40px rgba(242, 181, 68, .16); }
+.moon { inset: 17.6%; background: radial-gradient(circle at 62% 34%, #1c2350, #0b1026 72%); animation: transit 3.2s cubic-bezier(.3, .6, .25, 1) .3s both; }
+.diamond { width: 3%; height: 3%; left: 79.6%; top: 39.6%; background: #fff; box-shadow: 0 0 18px 8px #fff, 0 0 60px 22px rgba(255, 240, 200, .7); opacity: 0; animation: flash 1.1s ease-in-out 2.7s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(.4em); filter: blur(10px); } }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@keyframes transit { from { transform: translate(-80%, 24%); } }
+@keyframes show { to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes flash { from, to { opacity: 0; transform: scale(.3); } 40% { opacity: 1; transform: scale(1); } }
+@keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
+
+/* Where I'm starting */
+.start { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.wheel svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; overflow: visible; }
+.wedge { transition: transform 1.2s cubic-bezier(.2, .9, .3, 1.08) var(--d), filter .25s; }
+.wedge:hover { filter: brightness(1.2); }
+.band { transition: opacity .7s ease var(--d); }
+.lowest { margin-top: 2.2rem; font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.2; }
+.lowest + p { color: var(--haze); margin-top: .3rem; }
+.start .actions { margin-top: 2.2rem; }
+
+/* Goals in orbit */
+.goals { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.glist { margin-top: 2rem; display: grid; gap: .2rem; }
+.glist li, .theme-line { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 1.1rem; padding: .85rem 1.1rem; margin-inline: -1.1rem; border-radius: 20px; transition: background .3s; }
+.glist li:hover, .glist li:focus-visible { background: rgba(236, 234, 246, .06); }
+.glist .orb { margin-top: .3rem; transition: transform .8s cubic-bezier(.2, .9, .3, 1.4) calc(var(--i) * 110ms + .2s); }
+.area { color: var(--haze); font-size: .88rem; }
+.gtitle { font-family: var(--display); font-size: clamp(1.4rem, 2.1vw, 1.8rem); line-height: 1.15; margin: .05rem 0 .3rem; }
+.gline { color: var(--haze); }
+.theme-line { margin-top: 1.4rem; padding: 1.2rem 1.1rem; background: linear-gradient(110deg, rgba(242, 181, 68, .15), rgba(242, 181, 68, .02)); }
+.theme-line .orb { margin-top: .3rem; }
+.theme-line .gtitle { color: var(--corona); }
+.orrery svg { display: block; width: 100%; height: auto; overflow: visible; }
+.orbit { stroke-dasharray: 1; transition: stroke-dashoffset 2.2s var(--ease) var(--d), opacity .3s; }
+.planet { transition: opacity .3s; }
+.orrery svg.dim .planet:not(.hot), .orrery svg.dim .orbit:not(.hot) { opacity: .15; }
+.orrery figcaption { color: var(--haze); font-size: .92rem; text-align: center; max-width: 46ch; margin: 1.2rem auto 0; }
+
+/* Roadmap: goals as rows, months as columns */
+.road-wrap { overflow-x: auto; margin: 2.8rem calc(-1 * var(--pad)) 0; padding: 1rem var(--pad) 1.2rem; scrollbar-width: thin; }
+.road { display: grid; grid-template-columns: 10rem repeat(12, minmax(5.6rem, 1fr)); min-width: 76rem; row-gap: .65rem; }
+.road > * { position: relative; z-index: 1; }
+.road .qband { z-index: 0; margin: -1rem 4px; border-radius: 26px; background: linear-gradient(180deg, rgba(236, 234, 246, .055), rgba(236, 234, 246, .012)); }
+.road .now-col { z-index: 0; margin: -.3rem 8px -.6rem; border-radius: 18px; background: linear-gradient(180deg, rgba(242, 181, 68, .2), rgba(242, 181, 68, .04)); box-shadow: inset 0 0 30px -8px rgba(242, 181, 68, .5); animation: breathe 2.8s ease-in-out infinite alternate; }
+.road .lab { position: sticky; left: 0; z-index: 3; display: flex; align-items: center; padding-right: .8rem; font-size: .95rem; line-height: 1.25; background: linear-gradient(90deg, var(--night) 82%, transparent); }
+.road .qh { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; padding: .2rem .95rem 0; }
+.road .qh span { font-style: italic; color: var(--haze); font-size: 1.15rem; margin-left: .45rem; }
+.road .mh { font-size: .82rem; color: var(--haze); padding: 0 .95rem .2rem; }
+.road .mh.now { color: var(--corona); font-weight: 600; }
+.road .kd { font-size: .78rem; line-height: 1.3; padding: .1rem .7rem; color: var(--haze); display: grid; gap: .3rem; align-content: start; transition: opacity .6s ease var(--d); }
+.road .kd div { display: flex; align-items: baseline; }
+.road .kd b { color: var(--star); font-weight: 600; margin-right: .3em; white-space: nowrap; }
+.road .bar {
+  margin: 0 8px; padding: .55rem 1.05rem; min-height: 2.7rem; display: flex; align-items: center; border-radius: 999px;
+  background: linear-gradient(100deg, var(--c), color-mix(in oklab, var(--c), #fff 20%)); color: var(--ink);
+  font-size: .88rem; font-weight: 600; line-height: 1.2;
+  box-shadow: 0 12px 30px -14px var(--c), inset 0 1px 0 rgba(255, 255, 255, .22);
+  clip-path: inset(-40px); transition: clip-path 1.2s cubic-bezier(.65, 0, .35, 1) var(--d);
+}
+.road .idle { margin: 0 16px; align-self: center; border-top: 2px dotted var(--c); opacity: .6; transform-origin: left; transition: transform 1.2s var(--ease) var(--d); }
+.road .exp { font-size: .8rem; line-height: 1.3; padding: .2rem .7rem; display: flex; gap: .5rem; align-items: baseline; transition: opacity .6s ease var(--d); }
+.road .exp::before, .road-key i.exp { content: ""; width: .5rem; height: .5rem; flex: none; background: var(--corona); transform: rotate(45deg); box-shadow: 0 0 10px var(--corona); }
+.road-key { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 1.6rem; color: var(--haze); font-size: .9rem; }
+.road-key span { display: inline-flex; align-items: center; gap: .6rem; }
+.road-key i { display: inline-block; width: 1.9rem; height: .95rem; border-radius: 999px; background: linear-gradient(100deg, #6369c5, #b39b0e); }
+.road-key i.thin { height: 0; border-radius: 0; background: none; border-top: 2px dotted var(--haze); }
+.road-key i.now { background: rgba(242, 181, 68, .35); border-radius: 6px; }
+.road-key i.exp { width: .55rem; height: .55rem; border-radius: 0; background: var(--corona); }
+
+/* The month in focus */
+.month-top { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.month-top h2 { font-size: clamp(4rem, 10vw, 8.5rem); line-height: .9; letter-spacing: -.03em; margin-top: .4rem; }
+.month-title { font-family: var(--display); font-style: italic; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.15; color: var(--corona); margin-top: .7rem; }
+.mg { margin-top: 0; }
+.mg li p:last-child { font-size: 1.08rem; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+.soft li { position: relative; padding-left: 1.4rem; margin-bottom: .75rem; line-height: 1.45; }
+.soft li::before { content: ""; position: absolute; left: .1rem; top: .55em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--c, var(--haze)); box-shadow: 0 0 8px var(--c, transparent); }
+.soft.todo li::before { background: none; border: 1.5px solid var(--haze); width: .6rem; height: .6rem; top: .45em; left: 0; }
+.next { margin-top: 3rem; color: var(--haze); }
+
+/* Every night, every week */
+.chain { position: relative; display: grid; gap: 1.05rem; }
+.chain::before { content: ""; position: absolute; left: .47rem; top: .7rem; bottom: .7rem; width: 2px; border-radius: 1px; background: linear-gradient(var(--corona), rgba(242, 181, 68, .15)); transform-origin: top; transition: transform 1.8s var(--ease) .2s; }
+.chain li { position: relative; padding-left: 2.2rem; line-height: 1.4; transition: opacity .5s ease calc(var(--i) * 230ms + .3s); }
+.chain li::before {
+  content: ""; position: absolute; left: 0; top: .15rem; width: 1rem; height: 1rem; border-radius: 50%;
+  background: var(--corona); border: 2px solid var(--corona); box-shadow: 0 0 16px rgba(242, 181, 68, .65);
+  transition: background .5s ease calc(var(--i) * 230ms + .3s), box-shadow .5s ease calc(var(--i) * 230ms + .3s);
+}
+.chain time { display: block; color: var(--corona); font-size: .9rem; font-weight: 600; }
+.swaps { margin-top: 2rem; }
+.donut svg, .rings svg { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto 1.4rem; overflow: visible; }
+.seg { stroke-dasharray: var(--len) 999; transition: stroke-dasharray 1.3s var(--ease) var(--d); }
+.legend { display: grid; gap: .4rem; font-size: .95rem; }
+.legend li { display: flex; align-items: baseline; }
+.legend b { font-weight: 600; min-width: 2.9rem; }
+.rd { transition: opacity .5s ease calc(var(--f) * 1.8s); }
+.rev li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+.rev li:first-child { border-top: 1px solid var(--rule); }
+.rev b { font-weight: 600; }
+
+/* Closing */
+footer { text-align: center; }
+footer blockquote { font-size: clamp(2rem, 4.4vw, 3.6rem); font-style: italic; line-height: 1.15; max-width: 24ch; margin: 0 auto; }
+.w { transition: opacity .9s ease calc(var(--i) * 70ms); }
+footer h3 { margin-top: 4.5rem; }
+.keep { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; }
+.keep b { display: block; font-weight: 600; }
+.keep span { color: var(--haze); }
+.credit { margin-top: 4rem; color: var(--haze); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 2rem; }
+
+/* Reveal on scroll: only on screen, only when motion is welcome */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .rv:not(.in) .wedge { transform: scale(0); }
+  .js .rv:not(.in) .band { opacity: 0; }
+  .js .rv:not(.in) .orbit { stroke-dashoffset: 1; }
+  .js .rv:not(.in) .orb { transform: scale(0); }
+  .js .rv:not(.in) .bar { clip-path: inset(-40px 100% -40px -40px); }
+  .js .rv:not(.in) .idle { transform: scaleX(0); }
+  .js .rv:not(.in) .exp, .js .rv:not(.in) .kd { opacity: 0; }
+  .js .rv:not(.in) .chain::before { transform: scaleY(0); }
+  .js .rv:not(.in) .chain li { opacity: .3; }
+  .js .rv:not(.in) .chain li::before { background: var(--night); box-shadow: none; }
+  .js .rv:not(.in) .seg { stroke-dasharray: 0 999; }
+  .js .rv:not(.in) .rd, .js .rv:not(.in) .w { opacity: 0; }
+}
+@media (max-width: 1000px) {
+  .start, .goals, .month-top, .three { grid-template-columns: 1fr; }
+  .three > div { max-width: 560px; }
+}
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; align-content: center; gap: 1.5rem; }
+  .eclipse { order: -1; width: min(62vw, 270px); }
+  .keep { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 7.2rem repeat(12, minmax(5.6rem, 1fr)); }
+  .road .lab { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .halo, .rays { opacity: 1; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html { font-size: 12px; background: var(--night); }
+  body { background: var(--night); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #sky, button, .links { display: none !important; }
+  .halo, .rays { opacity: 1; }
+  main > * { min-height: 209mm; break-after: page; break-inside: avoid; } /* A4 landscape is 210mm tall; 100vh rounds over it */
+  main > section, main > footer { padding: 14mm 16mm; }
+  main > :last-child { break-after: auto; }
+  .hero { padding: 14mm 16mm; }
+  .wheel svg { max-width: 440px; }
+  .road-wrap { overflow: visible; margin: 2rem 0 0; padding: 1rem 0 0; }
+  .road { min-width: 0; grid-template-columns: 8.5rem repeat(12, minmax(0, 1fr)); }
+  .road .lab { position: static; background: none; }
+  /* PDF viewers draw blurred shadows and masks as solid boxes: drop them */
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; filter: none !important; }
+  .rays { display: none; }
+  .road .bar { clip-path: none; }
+  /* Keep the wide layout whatever paper width the print engine reports */
+  .hero { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .eclipse { order: 0 !important; width: 330px !important; }
+  .start, .goals { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .month-top { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; }
+  .three, .keep { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main></main>
+
+<script>
+/* The plan. Goal Companion fills this block; the code below draws everything from it.
+   Any part left out is skipped: with only "wheel", the page shows just the wheel. */
+const PLAN = {
+  year: 2027,
+  locale: "en-US",
+  person: "Sam",
+  word: "Steady",
+  tagline: "Small steps every week, and a year that feels like mine.",
+
+  wheel: {
+    note: "Satisfaction from 1 to 10, December 2026.",
+    areas: [
+      { name: "Health", score: 5 }, { name: "Work", score: 6 }, { name: "Finances", score: 3 },
+      { name: "Family", score: 8 }, { name: "Friends", score: 6 }, { name: "Romance", score: 7 },
+      { name: "Creativity", score: 4 }, { name: "Learning", score: 5 }, { name: "Fun", score: 5 },
+      { name: "Spirit", score: 6 }
+    ]
+  },
+
+  goals: [
+    { id: "health", area: "Health", title: "I feel strong",
+      line: "Running three times a week, a 10K in May, and asleep by eleven most nights." },
+    { id: "money", area: "Finances", title: "Debt-free by December",
+      line: "The credit card paid off, a budget I actually use, and three months saved." },
+    { id: "work", area: "Work", label: "Career", title: "Lead my first project",
+      line: "A project with my name on it, and a raise I asked for." },
+    { id: "film", area: "Creativity", label: "Short film", title: "Finish my short film",
+      line: "Written, shot and edited, and shown to twenty people." }
+  ],
+
+  theme: {
+    name: "Steady",
+    line: "Something new every month, and one big trip: a week in Valencia speaking only Spanish.",
+    months: ["Pottery class", "Night hike", "Cook a new cuisine", "Open mic", "Climbing gym", "Your pick",
+             "Camp under the stars", "Valencia trip", "Your pick", "Volunteer day", "Film festival", "Letter to next year"]
+  },
+
+  /* At most three big goals per season. */
+  seasons: [
+    { name: "Reset", goals: [["health", "Couch to 5K"], ["money", "Budget and debt plan"], ["work", "Pitch the project"]] },
+    { name: "Build", goals: [["health", "10K race"], ["work", "Lead the project"], ["film", "Write and cast"]] },
+    { name: "Make", goals: [["film", "Shoot the film"], ["money", "Card paid off"], ["work", "Ship the project"]] },
+    { name: "Show", goals: [["film", "Edit and screen it"], ["money", "Three months saved"], ["work", "Ask for the raise"]] }
+  ],
+
+  /* Review dates are added automatically. "when: true" marks a date that isn't fixed yet. */
+  dates: [
+    { date: "2027-01-03", text: "Kickoff" },
+    { date: "2027-05-16", text: "10K race", goal: "health" },
+    { date: "2027-08-14", when: true, text: "Valencia", theme: true },
+    { date: "2027-11-20", when: true, text: "Screening", goal: "film" }
+  ],
+
+  /* The month being planned now */
+  focus: {
+    month: 0,
+    title: "Start small",
+    line: "Three systems, set up before the season gets busy.",
+    goals: [
+      ["health", "Run three times a week, with a couch-to-5K plan."],
+      ["money", "A budget from last month's spending, and a plan to pay off the card."],
+      ["work", "A one-page pitch for the project I want to lead."]
+    ],
+    also: [
+      ["film", "Watch one short film a week and keep notes."],
+      ["theme", "A pottery class, and the first Spanish lessons."]
+    ],
+    starts: ["A run after work on Monday, Wednesday and Friday", "Ten minutes of Spanish with the morning coffee"],
+    oneoffs: ["Running shoes by the door", "Automatic transfer to savings on payday", "Shopping apps off the home screen"],
+    next: "Next: the monthly review on the first Sunday of February. Score January, then set February."
+  },
+
+  habits: {
+    chain: { name: "Every evening", steps: [
+      ["22:15", "Phone on the charger, in the kitchen"], ["", "Clothes out for tomorrow's run"],
+      ["", "10 pages in bed"], ["23:00", "Lights out"] ] },
+    swap: ["Tea instead of late-night snacks", "A walk instead of scrolling", "A 48-hour wait instead of an impulse buy"],
+    rules: "One or two new habits at a time. Never miss twice."
+  },
+
+  week: {
+    note: "Estimated. Replace with your real week.",
+    parts: [
+      { name: "Sleep", hours: 52, color: "#454d85" },
+      { name: "Work", hours: 42, area: "Work" },
+      { name: "Running", hours: 4, area: "Health" },
+      { name: "Film and writing", hours: 6, area: "Creativity" },
+      { name: "Spanish", hours: 3, area: "Learning" },
+      { name: "Family and friends", hours: 14, area: "Family" },
+      { name: "Everything else", hours: 47, color: "#2f3768" }
+    ]
+  },
+
+  reviews: {
+    weekly: ["15 min", "Score the week, plan the next."],
+    monthly: ["45 min", "Score the month, set the next month’s goals."],
+    quarterly: ["2 hours", "Keep, adjust or drop. Pick the next season’s three."],
+    yearly: ["Half a day", "The whole year, then the next one."]
+  },
+
+  keep: [
+    ["Family", "Sunday calls, and dinner with my parents once a month"],
+    ["Friends", "One evening a week with the people who matter"],
+    ["Romance", "A date night every week"]
+  ],
+  closing: "It’s December 2027, and this was a great year because I kept going, one steady week at a time.",
+  credit: { text: "Made with Goal Companion", url: "https://mohamedaminehamdi.github.io/goal-companion/" }
+};
+
+/* ---------- Drawing code: no libraries, no network requests ---------- */
+const P = PLAN, Y = P.year, LOC = P.locale || "en-US", F = P.focus;
+const PALETTE = ["#af4d80", "#b39b0e", "#008a9c", "#bb7fd8", "#ad5d00", "#00b68e", "#6369c5", "#e5756d", "#508524", "#39a4ea"];
+const GOLD = "#f2b544", STAR = "#eceaf6", HAZE = "#a6a9cf", NIGHT = "#0f1530";
+const FONT = 'font-family="Avenir Next, Avenir, Segoe UI, Gill Sans, sans-serif"';
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("--")) el.style.setProperty(k, v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false && kid !== "") el.append(kid);
+  return el;
+}
+
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const rgba = (hex, a) => `rgba(${rgb(hex).join(",")},${a})`;
+const mix = (hex, to, t) => "#" + rgb(hex).map((v, i) => Math.round(v * (1 - t) + rgb(to)[i] * t).toString(16).padStart(2, "0")).join("");
+const glow = (hex, x, y) => ({ "--glow": rgba(hex, .13), "--gx": x, "--gy": y });
+
+const areas = (P.wheel && P.wheel.areas) || [];
+const areaColor = name => { const i = areas.findIndex(a => a.name === name); return i < 0 ? HAZE : areas[i].color || PALETTE[i % PALETTE.length]; };
+const goal = id => (P.goals || []).find(g => g.id === id);
+const colorOf = id => id === "theme" ? GOLD : goal(id) ? areaColor(goal(id).area) : STAR;
+const labelOf = id => id === "theme" ? (P.theme && P.theme.name) || P.word : goal(id) ? goal(id).label || goal(id).area : "";
+
+/* Label ink: whichever of night or white contrasts more with the color */
+const lum = hex => rgb(hex).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+  .reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+const ink = hex => { const L = lum(hex); return (L + .05) / (lum(NIGHT) + .05) >= 1.05 / (L + .05) ? NIGHT : "#ffffff"; };
+
+/* Dates */
+const day = s => new Date(s + "T12:00");
+const SUNDAYS = (() => { const out = []; for (const d = new Date(Y, 0, 1, 12); d.getFullYear() === Y; d.setDate(d.getDate() + 1)) if (d.getDay() === 0) out.push(new Date(d)); return out; })();
+const lastSunday = m => SUNDAYS.filter(d => d.getMonth() === m).pop();
+const firstSunday = (y, m) => { const d = new Date(y, m, 1, 12); d.setDate(1 + (7 - d.getDay()) % 7); return d; };
+const frac = d => (d - new Date(Y, 0, 1)) / (new Date(Y + 1, 0, 1) - new Date(Y, 0, 1));
+const fmt = d => d.toLocaleDateString(LOC, { month: "short", day: "numeric" });
+const month = (m, style = "short") => new Date(Y, m, 1).toLocaleDateString(LOC, { month: style });
+const QUARTER_REVIEWS = [2, 5, 8].map(lastSunday), YEAR_REVIEW = lastSunday(11);
+
+function pdfButton() {
+  const b = h("button", { type: "button" }, "Save as PDF");
+  b.onclick = () => window.print();
+  return b;
+}
+
+/* ---------- Star field behind everything ---------- */
+function sky() {
+  const c = document.getElementById("sky"), g = c.getContext("2d");
+  let W = 0, H = 0, stars = [];
+  const size = () => {
+    const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight;
+    c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    stars = Array.from({ length: Math.round(W * H / 4200) }, () => ({ x: Math.random() * W, y: Math.random() * H * 1.6, r: Math.random() * 1.1 + .25, p: Math.random() * 6.28, s: .4 + Math.random() * 1.4, z: .1 + Math.random() * .45 }));
+  };
+  const draw = t => {
+    g.clearRect(0, 0, W, H); g.fillStyle = STAR;
+    const span = H * 1.6;
+    for (const s of stars) {
+      const y = ((s.y - scrollY * s.z) % span + span) % span;
+      if (y > H) continue;
+      g.globalAlpha = .25 + .6 * (STILL ? .6 : Math.sin(t / 1000 * s.s + s.p) * .5 + .5);
+      g.beginPath(); g.arc(s.x, y, s.r, 0, 6.283); g.fill();
+    }
+  };
+  size();
+  addEventListener("resize", () => { size(); draw(performance.now()); });
+  if (STILL) { draw(0); addEventListener("scroll", () => draw(0), { passive: true }); return; }
+  const loop = t => { draw(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Wheel of life ---------- */
+function wheelSVG(list) {
+  const N = list.length, step = 360 / N, r0 = 46, R = 330, RL = 404;
+  const rad = d => d * Math.PI / 180;
+  const pt = (r, a) => `${(r * Math.cos(rad(a))).toFixed(2)} ${(r * Math.sin(rad(a))).toFixed(2)}`;
+  const rS = s => r0 + (R - r0) * Math.max(0, Math.min(10, s)) / 10;
+  const sector = (ri, ro, a0, a1) => `M${pt(ro, a0)}A${ro} ${ro} 0 0 1 ${pt(ro, a1)}L${pt(ri, a1)}A${ri} ${ri} 0 0 0 ${pt(ri, a0)}Z`;
+  const arc = (r, a0, a1, rev) => rev ? `M${pt(r, a1)}A${r} ${r} 0 0 0 ${pt(r, a0)}` : `M${pt(r, a0)}A${r} ${r} 0 0 1 ${pt(r, a1)}`;
+  const label = "Wheel of life: " + list.map(a => `${a.name} ${a.score}`).join(", ");
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-460 -460 920 920" role="img" aria-label="${esc(label)}">`;
+  list.forEach((a, i) => {
+    const c = -90 + i * step, a0 = c - step / 2, a1 = c + step / 2, col = a.color || PALETTE[i % PALETTE.length];
+    const mid = ((c % 360) + 360) % 360, flip = mid > 0 && mid < 180; /* bottom half: reverse the path so labels read upright */
+    s += `<path d="${sector(r0, R, a0, a1)}" fill="${col}" fill-opacity=".13"/>`;
+    s += `<path class="wedge" style="--d:${i * 80}ms" d="${sector(r0, rS(a.score), a0, a1)}" fill="${col}"><title>${esc(a.name)}: ${a.score} of 10</title></path>`;
+    if (a.target) s += `<path d="${arc(rS(a.target), a0 + 2, a1 - 2)}" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="10 7"/>`;
+    s += `<g class="band" style="--d:${700 + i * 60}ms"><path id="wl${i}" d="${arc(RL, a0 + 5, a1 - 5, flip)}" fill="none" stroke="${col}" stroke-width="56" stroke-linecap="round"/>`;
+    s += `<text ${FONT} font-size="27" font-weight="600" fill="${ink(col)}" text-anchor="middle" dy="0.36em"><textPath href="#wl${i}" startOffset="50%">${esc(a.name)} ${a.score}</textPath></text></g>`;
+  });
+  for (let k = 1; k <= 10; k++) s += `<circle r="${rS(k)}" fill="none" stroke="${STAR}" stroke-opacity="${k === 10 ? .45 : .14}" stroke-width="${k === 10 ? 2 : 1.2}"/>`;
+  list.forEach((a, i) => { const b = -90 + i * step - step / 2; s += `<path d="M${pt(r0, b)}L${pt(R, b)}" stroke="${NIGHT}" stroke-width="4"/>`; });
+  s += `<circle r="${r0}" fill="#1a2148"/>`;
+  for (let k = 2; k <= 10; k += 2) {
+    const [x, y] = pt(rS(k), -90 - step / 2).split(" ");
+    s += `<text x="${x}" y="${y}" ${FONT} font-size="20" fill="${HAZE}" text-anchor="middle" dy="0.35em" stroke="${NIGHT}" stroke-width="5" paint-order="stroke">${k}</text>`;
+  }
+  return s + "</svg>";
+}
+
+function savePNG(svg, name) {
+  const size = 1800, clone = svg.cloneNode(true);
+  clone.setAttribute("width", size); clone.setAttribute("height", size);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d"); g.fillStyle = NIGHT; g.fillRect(0, 0, size, size); g.drawImage(img, 0, 0);
+    c.toBlob(b => h("a", { href: URL.createObjectURL(b), download: name }).click());
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+}
+
+/* ---------- Orrery: the theme as the sun, goals as planets ---------- */
+function orrerySVG(G) {
+  const tilt = .42, rx0 = 105, gap = 40;
+  let defs = "", orbits = "", planets = "";
+  G.forEach((g, i) => {
+    const c = areaColor(g.area), rx = rx0 + i * gap, ry = rx * tilt;
+    const T = 16 * (rx / rx0) ** 1.5; /* Kepler's third law: period grows with distance^1.5 */
+    defs += `<radialGradient id="pl${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${mix(c, "#ffffff", .55)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, "#000000", .45)}"/></radialGradient>`;
+    orbits += `<ellipse class="orbit" data-id="${esc(g.id)}" rx="${rx}" ry="${ry.toFixed(1)}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-width="1.4" pathLength="1" style="--d:${i * 160}ms"/>`;
+    planets += `<g class="planet" data-id="${esc(g.id)}" data-rx="${rx}" data-ry="${ry}" data-t="${T}" data-a="${i * 2.4}"><circle r="${11 + i}" fill="url(#pl${i})"><title>${esc(g.title)}</title></circle></g>`;
+  });
+  defs += `<radialGradient id="sunG" cx=".42" cy=".38"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd77e"/><stop offset="1" stop-color="${GOLD}"/></radialGradient>`;
+  defs += `<radialGradient id="sunGlow"><stop offset=".35" stop-color="${GOLD}" stop-opacity=".45"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></radialGradient>`;
+  const W = rx0 + (G.length - 1) * gap + 26, H = W * .42 + 34;
+  const label = `${G.length} goals orbiting the theme: ` + G.map(g => g.title).join(", ");
+  return `<svg viewBox="${-W} ${-H} ${2 * W} ${2 * H}" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${orbits}<g class="back"></g><circle r="92" fill="url(#sunGlow)"/><circle r="36" fill="url(#sunG)"/><g class="front">${planets}</g></svg>`;
+}
+
+function runOrrery(svg) {
+  const back = svg.querySelector(".back"), front = svg.querySelector(".front");
+  const ps = [...svg.querySelectorAll(".planet")].map(el => ({ el, rx: +el.dataset.rx, ry: +el.dataset.ry, T: +el.dataset.t, a0: +el.dataset.a }));
+  const place = t => ps.forEach(p => {
+    const a = p.a0 + t / 1000 * 2 * Math.PI / p.T, x = p.rx * Math.cos(a), y = p.ry * Math.sin(a), k = 1 + .22 * y / p.ry;
+    p.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+    const layer = y < 0 ? back : front; /* behind the sun on the far side */
+    if (p.el.parentNode !== layer) layer.append(p.el);
+  });
+  place(0);
+  if (STILL) return;
+  const loop = t => { place(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Sections ---------- */
+function hero() {
+  const word = P.word || String(Y);
+  const links = [["start", "Starting point"], ["goals", "Goals"], ["year", "The year"], ["month", F && month(F.month, "long")], ["rhythm", "Every week"]];
+  return h("header", { class: "hero" },
+    h("div", {},
+      h("p", { class: "who" }, P.person ? `${P.person}’s ${Y}` : String(Y)),
+      h("h1", { "aria-label": word }, [...word].map((ch, i) => h("span", { "--i": i, "aria-hidden": "true" }, ch))),
+      P.tagline && h("p", { class: "lede" }, P.tagline),
+      h("div", { class: "links" },
+        h("nav", { "aria-label": "Sections" }, links.filter(([, t]) => t).map(([id, t]) => h("a", { href: `#${id}` }, t))),
+        pdfButton())),
+    h("div", { class: "eclipse", "aria-hidden": "true" }, ["halo", "rays", "sun", "moon", "diamond"].map(c => h("div", { class: c }))));
+}
+
+function startSection() {
+  if (!areas.length) return null;
+  const min = Math.min(...areas.map(a => a.score)), lows = areas.filter(a => a.score === min);
+  const covered = lows.every(a => (P.goals || []).some(g => g.area === a.name));
+  const fig = h("figure", { class: "wheel rv" });
+  fig.innerHTML = wheelSVG(areas);
+  const btn = h("button", { type: "button" }, "Save the wheel as an image");
+  btn.onclick = () => savePNG(fig.querySelector("svg"), `wheel-of-life-${Y}.png`);
+  return h("section", { id: "start", ...glow(areaColor(lows[0].name), "18%", "50%") },
+    h("div", { class: "start" }, fig,
+      h("div", {},
+        h("h2", {}, "Where I’m starting"),
+        P.wheel.note && h("p", { class: "lede" }, P.wheel.note),
+        h("p", { class: "lowest" }, `Lowest: ${lows.map(a => `${a.name} ${a.score}`).join(" and ")}.`),
+        covered && h("p", {}, lows.length === 1 ? "It has a goal this year." : lows.length === 2 ? "Both have a goal this year." : "Each has a goal this year."),
+        h("p", { class: "actions" }, btn))));
+}
+
+function goalsSection() {
+  const G = P.goals || [];
+  if (!G.length) return null;
+  const words = ["One goal", "Two goals", "Three goals", "Four goals", "Five goals", "Six goals", "Seven goals"];
+  const fig = h("figure", { class: "orrery rv" });
+  fig.innerHTML = orrerySVG(G);
+  fig.append(h("figcaption", {}, "The theme at the center, the goals in orbit. Inner orbits are faster, as Kepler’s third law says."));
+  const svg = fig.querySelector("svg");
+  const focus = id => { svg.classList.toggle("dim", !!id); svg.querySelectorAll(".planet, .orbit").forEach(e => e.classList.toggle("hot", e.dataset.id === id)); };
+  const items = G.map((g, i) => {
+    const li = h("li", { "--c": areaColor(g.area), "--i": i, tabindex: "0" },
+      h("span", { class: "orb" }),
+      h("div", {}, h("p", { class: "area" }, g.label || g.area), h("p", { class: "gtitle" }, g.title), h("p", { class: "gline" }, g.line)));
+    li.onmouseenter = li.onfocus = () => focus(g.id);
+    li.onmouseleave = li.onblur = () => focus(null);
+    return li;
+  });
+  runOrrery(svg);
+  return h("section", { id: "goals", ...glow(GOLD, "78%", "50%") },
+    h("div", { class: "goals" },
+      h("div", {},
+        h("h2", {}, `${words[G.length - 1] || G.length + " goals"}, one theme`),
+        h("ul", { class: "glist rv" }, items),
+        P.theme && h("div", { class: "theme-line", "--c": GOLD },
+          h("span", { class: "orb" }),
+          h("div", {}, h("p", { class: "gtitle" }, `Theme: ${P.theme.name || P.word}`), h("p", { class: "gline" }, P.theme.line)))),
+      fig));
+}
+
+function allDates() {
+  const out = (P.dates || []).map(e => ({ d: day(e.date), when: e.when, text: e.text, c: e.theme ? GOLD : e.goal ? colorOf(e.goal) : STAR }));
+  QUARTER_REVIEWS.forEach((d, i) => out.push({ d, text: `Q${i + 1} review`, c: STAR }));
+  out.push({ d: YEAR_REVIEW, text: "Yearly review", c: STAR });
+  return out.sort((a, b) => a.d - b.d);
+}
+
+function roadmapSection() {
+  const S = P.seasons, road = h("div", { class: "road" });
+  const add = (el, row, col, span = 1) => { el.style.gridRow = row; el.style.gridColumn = `${col} / span ${span}`; road.append(el); return el; };
+  let r = 1;
+  S.forEach((s, q) => add(h("div", { class: "qh" }, `Q${q + 1}`, h("span", {}, s.name)), r, 2 + q * 3, 3));
+  r++;
+  for (let m = 0; m < 12; m++) add(h("div", { class: F && F.month === m ? "mh now" : "mh" }, month(m)), r, 2 + m);
+  r++;
+  const byMonth = Array.from({ length: 12 }, () => []);
+  allDates().forEach(e => byMonth[e.d.getMonth()].push(e));
+  add(h("div", { class: "lab muted" }, "Key dates"), r, 1);
+  byMonth.forEach((list, m) => add(h("div", { class: "kd", "--d": `${m * 60}ms` },
+    list.map(e => h("div", {}, h("span", { class: "dot", "--c": e.c }), h("span", {}, e.when ? "" : h("b", {}, String(e.d.getDate())), e.text)))), r, 2 + m));
+  r++;
+  P.goals.forEach((g, gi) => {
+    const c = areaColor(g.area);
+    add(h("div", { class: "lab" }, h("span", { class: "dot", "--c": c }), g.label || g.area), r, 1);
+    S.forEach((s, q) => {
+      const hit = s.goals.find(([id]) => id === g.id), d = `${q * 260 + gi * 70}ms`;
+      add(hit ? h("div", { class: "bar", "--c": c, "--ink": ink(c), "--d": d }, hit[1]) : h("div", { class: "idle", "--c": c, "--d": d, title: "Running on habits" }), r, 2 + q * 3, 3);
+    });
+    r++;
+  });
+  if (P.theme && P.theme.months) {
+    add(h("div", { class: "lab" }, h("span", { class: "dot", "--c": GOLD }), P.theme.name || P.word), r, 1);
+    P.theme.months.forEach((t, m) => add(h("div", { class: "exp", "--d": `${600 + m * 70}ms` }, t), r, 2 + m));
+    r++;
+  }
+  road.style.gridTemplateRows = `repeat(${r - 1}, auto)`;
+  S.forEach((s, q) => add(h("div", { class: "qband", "aria-hidden": "true" }), `1 / ${r}`, 2 + q * 3, 3));
+  if (F) add(h("div", { class: "now-col", "aria-hidden": "true" }), `2 / ${r}`, 2 + F.month);
+  return h("section", { id: "year", ...glow("#008a9c", "55%", "12%") },
+    h("h2", {}, "How the year unfolds"),
+    h("p", { class: "lede" }, `Each quarter is a season with at most three big goals${S.some(s => s.goals.length > 3) ? "; quick set-up work can share a slot" : ""}. When a goal isn’t active, it runs on habits.`),
+    h("div", { class: "road-wrap rv" }, road),
+    h("p", { class: "road-key" },
+      h("span", {}, h("i", {}), "Active this season"),
+      h("span", {}, h("i", { class: "thin" }), "Running on habits"),
+      P.theme && P.theme.months && h("span", {}, h("i", { class: "exp" }), "Something new each month"),
+      F && h("span", {}, h("i", { class: "now" }), "The month I’m planning")));
+}
+
+function monthSection() {
+  const block = (title, list, cls) => list && list.length && h("div", {}, h("h4", {}, title), h("ul", { class: cls }, list));
+  return h("section", { id: "month", ...glow("#6369c5", "15%", "30%") },
+    h("div", { class: "month-top" },
+      h("div", {},
+        h("p", { class: "muted" }, "The month I’m planning"),
+        h("h2", {}, month(F.month, "long")),
+        h("p", { class: "month-title" }, F.title),
+        F.line && h("p", { class: "lede" }, F.line)),
+      h("ul", { class: "glist mg rv" }, F.goals.map(([id, t], i) => h("li", { "--c": colorOf(id), "--i": i },
+        h("span", { class: "orb" }), h("div", {}, h("p", { class: "area" }, labelOf(id)), h("p", {}, t)))))),
+    h("div", { class: "three" },
+      block("Also this month", F.also && F.also.map(([id, t]) => h("li", { "--c": colorOf(id) }, t)), "soft"),
+      block("Habits that start", F.starts && F.starts.map(x => h("li", { "--c": GOLD }, x)), "soft"),
+      block("Done once, at the kickoff", F.oneoffs && F.oneoffs.map(x => h("li", {}, x)), "soft todo")),
+    F.next && h("p", { class: "next" }, F.next));
+}
+
+function donutSVG(parts, col) {
+  const total = parts.reduce((t, p) => t + p.hours, 0), R = 84, SW = 24;
+  let s = `<svg viewBox="-112 -112 224 224" role="img" aria-label="${esc(parts.map(p => `${p.name} ${p.hours} hours`).join(", "))}">`;
+  s += `<circle r="${R}" fill="none" stroke="${STAR}" stroke-opacity=".06" stroke-width="${SW}"/><g transform="rotate(-90)">`;
+  let at = 0;
+  parts.forEach((p, i) => {
+    s += `<circle class="seg" r="${R}" fill="none" stroke="${col(p)}" stroke-width="${SW}" pathLength="${total}" stroke-dashoffset="${-at}" style="--len:${Math.max(p.hours - .8, .4)};--d:${i * 140}ms"><title>${esc(p.name)}: ${p.hours} hours</title></circle>`;
+    at += p.hours;
+  });
+  return s + `</g><text text-anchor="middle" y="6" font-family="'Bodoni 72', Didot, Georgia, serif" font-size="44" fill="${STAR}">${total}</text><text text-anchor="middle" y="30" ${FONT} font-size="12" fill="${HAZE}">hours a week</text></svg>`;
+}
+
+function rhythmSection() {
+  const H = P.habits, W = P.week, R = P.reviews;
+  const nightCol = H && h("div", {},
+    h("h3", {}, H.chain.name),
+    h("div", { class: "rv" }, h("ol", { class: "chain" }, H.chain.steps.map(([t, s], i) => h("li", { "--i": i }, t && h("time", {}, t), s)))),
+    H.swap && h("div", { class: "swaps" }, h("h4", {}, "Swaps"), h("ul", { class: "soft" }, H.swap.map(x => h("li", {}, x)))),
+    H.rules && h("p", { class: "muted small" }, H.rules));
+  let weekCol = null;
+  if (W) {
+    const col = p => p.color || areaColor(p.area), d = h("div", { class: "donut rv" });
+    d.innerHTML = donutSVG(W.parts, col);
+    weekCol = h("div", {}, h("h3", {}, "My week"), d,
+      h("ul", { class: "legend" }, W.parts.map(p => h("li", {}, h("span", { class: "dot", "--c": col(p) }), h("b", {}, `${p.hours} h`), p.name))),
+      W.note && h("p", { class: "muted small", style: "margin-top:1rem" }, W.note));
+  }
+  let reviewCol = null;
+  if (R) {
+    const firsts = SUNDAYS.filter(d => d.getDate() <= 7);
+    const rings = [[SUNDAYS, 190, 3.4, HAZE], [firsts, 146, 6.5, STAR], [QUARTER_REVIEWS, 102, 9.5, STAR], [[YEAR_REVIEW], 58, 13, GOLD]];
+    let s = `<svg viewBox="-215 -215 430 430" role="img" aria-label="${esc(`${SUNDAYS.length} weekly, ${firsts.length} monthly, ${QUARTER_REVIEWS.length} quarterly and 1 yearly review, placed on the year`)}">`;
+    rings.forEach(([ds, r, size, c]) => {
+      s += `<circle r="${r}" fill="none" stroke="${STAR}" stroke-opacity=".12"/>`;
+      ds.forEach(d => { const a = frac(d) * 2 * Math.PI - Math.PI / 2; s += `<circle class="rd" style="--f:${frac(d).toFixed(3)}" cx="${(r * Math.cos(a)).toFixed(1)}" cy="${(r * Math.sin(a)).toFixed(1)}" r="${size}" fill="${c}"><title>${esc(fmt(d))}</title></circle>`; });
+    });
+    s += `<text text-anchor="middle" dy=".35em" font-family="'Bodoni 72', Didot, Georgia, serif" font-size="36" fill="${STAR}">${Y}</text></svg>`;
+    const fig = h("div", { class: "rings rv" }); fig.innerHTML = s;
+    const nextMonthly = F ? firstSunday(Y, F.month + 1) : firsts[0];
+    reviewCol = h("div", {}, h("h3", {}, "Looking back"), fig,
+      h("ul", { class: "rev" },
+        h("li", {}, h("b", {}, "Weekly"), h("span", {}, `Sundays, ${R.weekly[0]}. ${R.weekly[1]}`)),
+        h("li", {}, h("b", {}, "Monthly"), h("span", {}, `First Sunday, ${R.monthly[0]}. ${R.monthly[1]} Next: ${fmt(nextMonthly)}.`)),
+        h("li", {}, h("b", {}, "Quarterly"), h("span", {}, `${QUARTER_REVIEWS.map(fmt).join(", ")}, ${R.quarterly[0]}. ${R.quarterly[1]}`)),
+        h("li", {}, h("b", {}, "Yearly"), h("span", {}, `${fmt(YEAR_REVIEW)}, ${R.yearly[0].toLowerCase()}. ${R.yearly[1]}`))));
+  }
+  return h("section", { id: "rhythm", ...glow("#39a4ea", "85%", "55%") },
+    h("h2", {}, "Every night, every week"),
+    h("div", { class: "three" }, nightCol, weekCol, reviewCol));
+}
+
+function footerSection() {
+  const words = (P.closing || "").split(" ");
+  return h("footer", {},
+    P.closing && h("blockquote", { class: "rv" }, words.map((w, i) => [h("span", { class: "w", "--i": i }, w), i < words.length - 1 ? " " : ""])),
+    P.keep && h("div", {}, h("h3", {}, "Keep strong"),
+      h("ul", { class: "keep" }, P.keep.map(([k, v]) => h("li", {}, h("b", {}, k), h("span", {}, v))))),
+    h("div", { class: "credit" }, pdfButton(), P.credit && h("a", { href: P.credit.url }, P.credit.text)));
+}
+
+/* ---------- Render ---------- */
+document.title = `${P.person ? P.person + "’s " : ""}${Y}${P.word ? ": " + P.word : ""}`;
+document.querySelector("main").append(...[
+  hero(),
+  startSection(),
+  goalsSection(),
+  P.seasons && P.goals && roadmapSection(),
+  F && monthSection(),
+  (P.habits || P.week || P.reviews) && rhythmSection(),
+  (P.closing || P.keep) && footerSection()
+].filter(Boolean));
+sky();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>
