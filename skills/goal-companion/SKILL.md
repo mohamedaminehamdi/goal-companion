@@ -4,7 +4,7 @@ description: Personal goal-setting coach for the year ahead. Use when someone wa
 license: MIT
 metadata:
   author: Mohamed-Amine Hamdi
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://mohamedaminehamdi.github.io/goal-companion/
 ---
 
@@ -52,7 +52,7 @@ For each area ask for:
 - one line on why.
 
 Then:
-- **Draw the wheel right away.** It's the first "wow" moment. Use the `year-overview` skill, or fill only the `wheel` part of the PLAN block in its template.
+- **Draw the wheel right away.** It's the first "wow" moment. Use the `year-overview` skill: a page with only the wheel is a fine start, and the rest of the year fills in later.
 - Point out the lowest areas and any gap of 3 or more.
 - Expect the person to want something in almost every area. Don't fight it yet: step 5 does the cutting.
 - Pull one-off tasks out now (book a dentist, open an account). They're a fix-it list, not goals.

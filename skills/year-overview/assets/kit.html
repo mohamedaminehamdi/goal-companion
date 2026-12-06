@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My year</title>
+<link rel="icon" href="data:,">
+<!--
+  Goal Companion: the year-overview kit.
+  This page works, and it is plain on purpose. For each person, design a new look
+  (references/art-direction.md): rewrite the STYLE block and the SECTIONS freely.
+  Keep working: the PLAN block (other skills read and write it), the KIT helpers,
+  and the intent of the print rules (one A4 landscape page per section, nothing blurred).
+  No external requests of any kind: no web fonts, images, scripts or analytics.
+-->
+<style>
+/* ===== STYLE: yours to redesign for this person ===== */
+:root {
+  --bg: #ffffff; --ink: #1f1f1f; --muted: #5f5f5f; --line: #d9d9d9; --accent: #3b5bdb;
+  --display: Georgia, serif; --text: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 var(--text); }
+main > * { padding: 4rem 6vw; border-bottom: 1px solid var(--line); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2.6rem, 8vw, 6rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+p { max-width: 62ch; }
+.muted { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.wheel svg { width: min(100%, 520px); height: auto; }
+.road { overflow-x: auto; }
+.dates { columns: 3 12rem; padding-left: 1.2rem; }
+table { border-collapse: collapse; min-width: 640px; width: 100%; }
+th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+button { font: inherit; padding: .5rem 1rem; border: 1px solid var(--ink); background: none; color: var(--ink); border-radius: 999px; cursor: pointer; }
+
+/* ===== Motion: only on screen, only when it's welcome ===== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rv { transition: opacity .9s ease, transform .9s ease; }
+  .js .rv:not(.in) { opacity: 0; transform: translateY(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Print: keep the intent of these rules whatever the design ===== */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* PDF viewers draw blur, shadows and masks as solid boxes */
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important;
+    text-shadow: none !important; filter: none !important; backdrop-filter: none !important; }
+  button, .no-print { display: none !important; }
+  /* One section per page. A4 landscape is 210mm tall; 100vh rounds over it. */
+  main > * { min-height: 209mm; padding: 14mm 16mm; break-after: page; break-inside: avoid; border: 0; }
+  main > :last-child { break-after: auto; }
+  .rv { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  /* Print engines may report a narrow page: force wide layouts here with !important */
+}
+</style>
+</head>
+<body>
+<main></main>
+
+<script>
+/* ===== PLAN: the person's data. Field reference: references/plan-shape.md ===== */
+const PLAN = {
+  year: 2027,
+  locale: "en-US",
+  person: "Sam",
+  word: "Steady",
+  tagline: "Small steps every week, and a year that feels like mine.",
+
+  wheel: {
+    note: "Satisfaction from 1 to 10, December 2026.",
+    areas: [
+      { name: "Health", score: 5 }, { name: "Work", score: 6 }, { name: "Finances", score: 3 },
+      { name: "Family", score: 8 }, { name: "Friends", score: 6 }, { name: "Romance", score: 7 },
+      { name: "Creativity", score: 4 }, { name: "Learning", score: 5 }, { name: "Fun", score: 5 },
+      { name: "Spirit", score: 6 }
+    ]
+  },
+
+  goals: [
+    { id: "health", area: "Health", title: "I feel strong",
+      line: "Running three times a week, a 10K in May, and asleep by eleven most nights." },
+    { id: "money", area: "Finances", title: "Debt-free by December",
+      line: "The credit card paid off, a budget I actually use, and three months saved." },
+    { id: "work", area: "Work", label: "Career", title: "Lead my first project",
+      line: "A project with my name on it, and a raise I asked for." },
+    { id: "film", area: "Creativity", label: "Short film", title: "Finish my short film",
+      line: "Written, shot and edited, and shown to twenty people." }
+  ],
+
+  theme: {
+    name: "Firsts",
+    line: "Something new every month, and one big trip: a week in Valencia speaking only Spanish.",
+    months: ["Pottery class", "Night hike", "Cook a new cuisine", "Open mic", "Climbing gym", "Your pick",
+             "Camp under the stars", "Valencia trip", "Your pick", "Volunteer day", "Film festival", "Letter to next year"]
+  },
+
+  /* At most three big goals per season. */
+  seasons: [
+    { name: "Reset", goals: [["health", "Couch to 5K"], ["money", "Budget and debt plan"], ["work", "Pitch the project"]] },
+    { name: "Build", goals: [["health", "10K race"], ["work", "Lead the project"], ["film", "Write and cast"]] },
+    { name: "Make", goals: [["film", "Shoot the film"], ["money", "Card paid off"], ["work", "Ship the project"]] },
+    { name: "Show", goals: [["film", "Edit and screen it"], ["money", "Three months saved"], ["work", "Ask for the raise"]] }
+  ],
+
+  /* Review dates are added automatically. "when: true" marks a date that isn't fixed yet. */
+  dates: [
+    { date: "2027-01-03", text: "Kickoff" },
+    { date: "2027-05-16", text: "10K race", goal: "health" },
+    { date: "2027-08-14", when: true, text: "Valencia", theme: true },
+    { date: "2027-11-20", when: true, text: "Screening", goal: "film" }
+  ],
+
+  /* The month being planned now */
+  focus: {
+    month: 0,
+    title: "Start small",
+    line: "Three systems, set up before the season gets busy.",
+    goals: [
+      ["health", "Run three times a week, with a couch-to-5K plan."],
+      ["money", "A budget from last month's spending, and a plan to pay off the card."],
+      ["work", "A one-page pitch for the project I want to lead."]
+    ],
+    also: [
+      ["film", "Watch one short film a week and keep notes."],
+      ["theme", "A pottery class, and the first Spanish lessons."]
+    ],
+    starts: ["A run after work on Monday, Wednesday and Friday", "Ten minutes of Spanish with the morning coffee"],
+    oneoffs: ["Running shoes by the door", "Automatic transfer to savings on payday", "Shopping apps off the home screen"],
+    next: "Next: the monthly review on the first Sunday of February. Score January, then set February."
+  },
+
+  habits: {
+    chain: { name: "Every evening", steps: [
+      ["22:15", "Phone on the charger, in the kitchen"], ["", "Clothes out for tomorrow's run"],
+      ["", "10 pages in bed"], ["23:00", "Lights out"] ] },
+    swap: ["Tea instead of late-night snacks", "A walk instead of scrolling", "A 48-hour wait instead of an impulse buy"],
+    rules: "One or two new habits at a time. Never miss twice."
+  },
+
+  week: {
+    note: "Estimated. Replace with your real week.",
+    parts: [
+      { name: "Sleep", hours: 52, color: "#454d85" },
+      { name: "Work", hours: 42, area: "Work" },
+      { name: "Running", hours: 4, area: "Health" },
+      { name: "Film and writing", hours: 6, area: "Creativity" },
+      { name: "Spanish", hours: 3, area: "Learning" },
+      { name: "Family and friends", hours: 14, area: "Family" },
+      { name: "Everything else", hours: 47, color: "#2f3768" }
+    ]
+  },
+
+  reviews: {
+    weekly: ["15 min", "Score the week, plan the next."],
+    monthly: ["45 min", "Score the month, set the next month’s goals."],
+    quarterly: ["2 hours", "Keep, adjust or drop. Pick the next season’s three."],
+    yearly: ["half a day", "The whole year, then the next one."]
+  },
+
+  keep: [
+    ["Family", "Sunday calls, and dinner with my parents once a month"],
+    ["Friends", "One evening a week with the people who matter"],
+    ["Romance", "A date night every week"]
+  ],
+  closing: "It’s December 2027, and this was a great year because I kept going, one steady week at a time.",
+  credit: { text: "Made with Goal Companion", url: "https://mohamedaminehamdi.github.io/goal-companion/" }
+};
+
+/* ===== KIT: keep these helpers working ===== */
+const P = PLAN, Y = P.year, LOC = P.locale || "en-US", F = P.focus;
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+
+/* Build elements. Text from PLAN always goes in as text, never as HTML.
+   h() keeps 0 (a score can be 0), so write `list.length ? h(...) : null`, not `list.length && h(...)`. */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("--")) el.style.setProperty(k, v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false && kid !== "") el.append(kid);
+  return el;
+}
+/* SVG markup string to a node. Escape every PLAN value you put in it with esc(). */
+const svgNode = markup => { const t = document.createElement("template"); t.innerHTML = markup.trim(); return t.content.firstElementChild; };
+
+/* Colors */
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const mix = (hex, to, t) => "#" + rgb(hex).map((v, i) => Math.round(v * (1 - t) + rgb(to)[i] * t).toString(16).padStart(2, "0")).join("");
+const lum = hex => rgb(hex).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+/* Text color for a fill: whichever of dark or light reads better on it */
+const inkOn = (fill, dark = "#111111", light = "#ffffff") => contrast(fill, dark) >= contrast(fill, light) ? dark : light;
+
+/* Colors from PLAN go into markup: accept only #rrggbb, otherwise use the fallback */
+const hex = (c, fallback) => /^#[0-9a-f]{6}$/i.test(c || "") ? c : fallback;
+
+/* Plan lookups */
+const areas = (P.wheel && P.wheel.areas) || [];
+const goal = id => (P.goals || []).find(g => g.id === id);
+const labelOf = id => id === "theme" ? (P.theme && P.theme.name) || P.word || "Theme" : goal(id) ? goal(id).label || goal(id).area : id;
+
+/* Dates and the review calendar */
+const day = s => new Date(s + "T12:00");
+const SUNDAYS = (() => { const out = []; for (const d = new Date(Y, 0, 1, 12); d.getFullYear() === Y; d.setDate(d.getDate() + 1)) if (d.getDay() === 0) out.push(new Date(d)); return out; })();
+const lastSunday = m => SUNDAYS.filter(d => d.getMonth() === m).pop();
+const firstSunday = (y, m) => { const d = new Date(y, m, 1, 12); d.setDate(1 + (7 - d.getDay()) % 7); return d; };
+const frac = d => (d - new Date(Y, 0, 1)) / (new Date(Y + 1, 0, 1) - new Date(Y, 0, 1)); /* position in the year, 0 to 1 */
+const fmt = (d, o = { month: "short", day: "numeric" }) => d.toLocaleDateString(LOC, o);
+const monthName = (m, style = "short") => new Date(Y, m, 1).toLocaleDateString(LOC, { month: style });
+const REVIEWS = {
+  weekly: SUNDAYS,                                        /* every Sunday, 15 min */
+  monthly: [...Array(12)].map((_, m) => firstSunday(Y, m)), /* first Sunday of each month, 45 min */
+  quarterly: [2, 5, 8].map(lastSunday),                    /* last Sunday of March, June, September, 2 hours */
+  yearly: lastSunday(11)                                   /* last Sunday of December, half a day */
+};
+/* Key dates from the plan plus the big reviews, sorted. kind: "goal" | "theme" | "date" | "review".
+   when: true means only the month is known: place it mid-month and mark it as approximate (dashed, say). */
+const allDates = () => [
+  ...(P.dates || []).map(e => ({ d: day(e.date), text: e.text, when: !!e.when, goal: e.goal, kind: e.theme ? "theme" : e.goal ? "goal" : "date" })),
+  ...REVIEWS.quarterly.map((d, i) => ({ d, text: `Q${i + 1} review`, kind: "review" })),
+  { d: REVIEWS.yearly, text: "Yearly review", kind: "review" }
+].sort((a, b) => a.d - b.d);
+
+/* Wheel geometry: you choose how it looks. Angles in degrees, 0 at the top, clockwise.
+   wheelGeometry(areas, { r0: inner radius, R: radius of a 10 }) returns
+   { rOf(score), slices: [{ name, score, target, i, a0, a1, mid, flip }], pt(r, a) as "x y", xy(r, a) as [x, y],
+     sector(ri, ro, a0, a1), arc(r, a0, a1, flip) }.
+   flip is true on the bottom half: draw label arcs reversed so the text reads upright. */
+function wheelGeometry(list, { r0 = 40, R = 300 } = {}) {
+  const N = list.length || 1, step = 360 / N, rad = a => (a - 90) * Math.PI / 180;
+  const xy = (r, a) => [+(r * Math.cos(rad(a))).toFixed(2), +(r * Math.sin(rad(a))).toFixed(2)];
+  const pt = (r, a) => xy(r, a).join(" ");
+  const rOf = s => r0 + (R - r0) * Math.max(0, Math.min(10, +s || 0)) / 10;
+  const sector = (ri, ro, a0, a1) => `M${pt(ro, a0)}A${ro} ${ro} 0 0 1 ${pt(ro, a1)}L${pt(ri, a1)}A${ri} ${ri} 0 0 0 ${pt(ri, a0)}Z`;
+  const arc = (r, a0, a1, flip) => flip ? `M${pt(r, a1)}A${r} ${r} 0 0 0 ${pt(r, a0)}` : `M${pt(r, a0)}A${r} ${r} 0 0 1 ${pt(r, a1)}`;
+  const slices = list.map((a, i) => { const mid = i * step, a0 = mid - step / 2, a1 = mid + step / 2; return { ...a, i, a0, a1, mid, flip: mid > 90 && mid < 270 }; });
+  return { rOf, slices, pt, xy, sector, arc, step };
+}
+
+/* Export */
+function pdfButton(label = "Save as PDF") { const b = h("button", { type: "button", class: "no-print" }, label); b.onclick = () => window.print(); return b; }
+/* Save an <svg> as a PNG; background is the page color behind it. Fonts must be system fonts. */
+function savePNG(svg, filename, background = "#ffffff", size = 1800) {
+  const clone = svg.cloneNode(true); clone.setAttribute("width", size); clone.setAttribute("height", size);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d"); g.fillStyle = background; g.fillRect(0, 0, size, size); g.drawImage(img, 0, 0, size, size);
+    c.toBlob(b => h("a", { href: URL.createObjectURL(b), download: filename }).click());
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+}
+
+/* Reveal: adds .in to each .rv element as it scrolls into view */
+function reveal() {
+  if (STILL || !("IntersectionObserver" in window)) { document.querySelectorAll(".rv").forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+
+/* ===== SECTIONS: plain versions that show every part of the plan. Redesign them. ===== */
+const WHEEL_COLORS = ["#4c6ef5", "#f76707", "#2f9e44", "#ae3ec9", "#1098ad", "#e8590c", "#5c940d", "#d6336c", "#1971c2", "#f08c00"];
+
+function cover() {
+  return h("header", { id: "cover" },
+    h("p", { class: "muted" }, `${P.person ? P.person + "’s " : ""}${Y}`),
+    h("h1", {}, P.word || String(Y)),
+    P.tagline && h("p", {}, P.tagline),
+    pdfButton());
+}
+
+function wheelSection() {
+  if (!areas.length) return null;
+  const G = wheelGeometry(areas, { r0: 40, R: 300 });
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800" role="img" aria-label="${esc("Wheel of life: " + areas.map(a => `${a.name} ${a.score}`).join(", "))}">`;
+  for (let k = 1; k <= 10; k++) s += `<circle r="${G.rOf(k)}" fill="none" stroke="#d9d9d9"/>`;
+  G.slices.forEach(a => {
+    const col = hex(a.color, WHEEL_COLORS[a.i % WHEEL_COLORS.length]);
+    s += `<path d="${G.sector(40, G.rOf(a.score), a.a0 + .6, a.a1 - .6)}" fill="${col}"><title>${esc(a.name)}: ${esc(a.score)} of 10</title></path>`;
+    if (a.target) s += `<path d="${G.arc(G.rOf(a.target), a.a0 + 3, a.a1 - 3)}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="8 6"/>`;
+    s += `<path id="lab${a.i}" d="${G.arc(340, a.a0 + 2, a.a1 - 2, a.flip)}" fill="none"/>`;
+    s += `<text font-family="system-ui, sans-serif" font-size="20" fill="#1f1f1f" text-anchor="middle"><textPath href="#lab${a.i}" startOffset="50%">${esc(a.name)} ${esc(a.score)}</textPath></text>`;
+  });
+  s += "</svg>";
+  const svg = svgNode(s);
+  const save = h("button", { type: "button", class: "no-print" }, "Save the wheel as an image");
+  save.onclick = () => savePNG(svg, `wheel-${Y}.png`, "#ffffff");
+  return h("section", { id: "start", class: "rv" },
+    h("h2", {}, "Where I’m starting"),
+    P.wheel.note && h("p", { class: "muted" }, P.wheel.note),
+    h("div", { class: "wheel" }, svg), save);
+}
+
+function goalsSection() {
+  if (!(P.goals || []).length) return null;
+  return h("section", { id: "goals", class: "rv" },
+    h("h2", {}, "The goals"),
+    P.theme && h("p", {}, h("strong", {}, P.theme.name || ""), P.theme.line ? " " + P.theme.line : ""),
+    h("div", { class: "grid" }, P.goals.map(g => h("article", {}, h("p", { class: "muted" }, g.label || g.area), h("h3", {}, g.title), g.line && h("p", {}, g.line)))));
+}
+
+function roadmapSection() {
+  if (!(P.seasons || []).length) return null;
+  const ids = [...new Set(P.seasons.flatMap(s => s.goals.map(x => x[0])))];
+  const months = P.theme && P.theme.months;
+  return h("section", { id: "year", class: "rv" },
+    h("h2", {}, "How the year unfolds"),
+    h("p", { class: "muted" }, "Each quarter is a season with at most three big goals. When a goal isn’t active, it runs on habits."),
+    h("div", { class: "road" }, h("table", {},
+      h("tr", {}, h("th", {}, ""), P.seasons.map((s, i) => h("th", {}, `Q${i + 1} ${s.name || ""}`))),
+      ids.map(id => h("tr", {}, h("th", {}, labelOf(id)), P.seasons.map(s => { const x = s.goals.find(g => g[0] === id); return h("td", {}, x ? x[1] : h("span", { class: "muted" }, "habits")); }))),
+      months && h("tr", {}, h("th", {}, labelOf("theme")), [0, 1, 2, 3].map(q => h("td", {}, months.slice(q * 3, q * 3 + 3).join(", ")))))),
+    h("h3", {}, "Key dates"),
+    h("ul", { class: "dates" }, allDates().map(e => h("li", {}, `${fmt(e.d, e.when ? { month: "long" } : undefined)} ${e.text}`))));
+}
+
+function monthSection() {
+  if (!F) return null;
+  const list = (rows) => h("ul", {}, rows.map(([id, text]) => h("li", {}, h("strong", {}, labelOf(id) + ": "), text)));
+  return h("section", { id: "month", class: "rv" },
+    h("p", { class: "muted" }, monthName(F.month, "long")),
+    h("h2", {}, F.title || "This month"),
+    F.line && h("p", {}, F.line),
+    F.goals && list(F.goals),
+    h("div", { class: "grid" },
+      F.also && h("div", {}, h("h3", {}, "Also"), list(F.also)),
+      F.starts && h("div", {}, h("h3", {}, "Habits that start"), h("ul", {}, F.starts.map(t => h("li", {}, t)))),
+      F.oneoffs && h("div", {}, h("h3", {}, "Done once"), h("ul", {}, F.oneoffs.map(t => h("li", {}, t))))),
+    F.next && h("p", { class: "muted" }, F.next));
+}
+
+function rhythmSection() {
+  const H = P.habits, W = P.week, R = P.reviews;
+  if (!H && !W && !R) return null;
+  const hours = W ? W.parts.reduce((t, p) => t + p.hours, 0) : 0;
+  if (W && hours !== 168) console.warn(`The week adds up to ${hours} hours, not 168.`);
+  /* The review after the month in focus; without a focus, the next one from today */
+  const next = F && F.month < 11 ? REVIEWS.monthly[F.month + 1] : REVIEWS.monthly.find(d => d >= new Date()) || REVIEWS.yearly;
+  return h("section", { id: "rhythm", class: "rv" },
+    h("h2", {}, "Every day, every week"),
+    h("div", { class: "grid" },
+      H && H.chain && h("div", {}, h("h3", {}, H.chain.name), h("ol", {}, H.chain.steps.map(([t, s]) => h("li", {}, t ? h("strong", {}, t + " ") : "", s)))),
+      H && H.swap && h("div", {}, h("h3", {}, "Swaps"), h("ul", {}, H.swap.map(t => h("li", {}, t))), H.rules && h("p", { class: "muted" }, H.rules)),
+      W && h("div", {}, h("h3", {}, "My 168 hours"), W.note && h("p", { class: "muted" }, W.note), h("ul", {}, W.parts.map(p => h("li", {}, `${p.name}: ${p.hours} h`)))),
+      R && h("div", {}, h("h3", {}, "Reviews"), h("ul", {}, Object.entries(R).map(([k, [time, what]]) => h("li", {}, h("strong", {}, `${k[0].toUpperCase() + k.slice(1)} (${time}) `), what))),
+        h("p", { class: "muted" }, `Next monthly review: ${fmt(next, { weekday: "long", month: "long", day: "numeric" })}`))));
+}
+
+function closingSection() {
+  if (!P.keep && !P.closing) return null;
+  return h("footer", { id: "closing", class: "rv" },
+    P.keep && h("div", {}, h("h2", {}, "Keep strong"), h("ul", {}, P.keep.map(([area, line]) => h("li", {}, h("strong", {}, area + ": "), line)))),
+    P.closing && h("p", {}, P.closing),
+    pdfButton(),
+    P.credit && h("p", { class: "muted" }, h("a", { href: P.credit.url }, P.credit.text)));
+}
+
+/* ===== Render ===== */
+document.title = `${P.person ? P.person + "’s " : ""}${Y}${P.word ? ": " + P.word : ""}`;
+document.querySelector("main").append(...[cover(), wheelSection(), goalsSection(), roadmapSection(), monthSection(), rhythmSection(), closingSection()].filter(Boolean));
+reveal();
+</script>
+</body>
+</html>

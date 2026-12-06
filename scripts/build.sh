@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Keeps every skill self-contained: copies shared/ files into each skill and the
-# overview template to the demo page.
+# Keeps every skill self-contained: copies shared/ files into each skill.
 #   scripts/build.sh          sync the copies
 #   scripts/build.sh --check  fail if any copy is out of date (CI)
 #   scripts/build.sh --zip    sync, then build one ZIP per skill in dist/ (release)
@@ -13,7 +12,6 @@ pairs() {
     name=$(basename "$dir")
     for f in $(needs "$name"); do echo "shared/$f skills/$name/references/$f"; done
   done
-  echo "skills/year-overview/assets/year-overview.html docs/demo.html"
 }
 
 mode=${1:-sync}

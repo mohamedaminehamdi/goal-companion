@@ -1,11 +1,11 @@
 # Goal Companion
 
-An AI coach for your year. It helps you pick a few goals that matter, plan each month, review as you go, and build the habits that get you there. Then it draws your whole year on one animated page you can save as a PDF.
+An AI coach for your year. It helps you pick a few goals that matter, plan each month, review as you go, and build the habits that get you there. Then it designs your year as a page made only for you, drawn from your own life and what you're reaching for, that you can save as a PDF.
 
 Free and open source. Works in Claude, ChatGPT and other AI tools.
 
 - **Site:** <https://mohamedaminehamdi.github.io/goal-companion/>
-- **Example year:** <https://mohamedaminehamdi.github.io/goal-companion/demo.html>
+- **Example years**, each designed by the coach for a different person: [Lina, a trail runner](https://mohamedaminehamdi.github.io/goal-companion/examples/lina.html), [Yusuf, a physics student](https://mohamedaminehamdi.github.io/goal-companion/examples/yusuf.html), [Maya, a painter](https://mohamedaminehamdi.github.io/goal-companion/examples/maya.html)
 
 ## Install
 
@@ -45,7 +45,7 @@ Copy the prompt from [docs/prompt.md](docs/prompt.md) (or use the copy button on
 | [month-plan](skills/month-plan/SKILL.md) | "Plan my month" | Scores last month, then sets this month's goals and habits from the current season |
 | [goal-review](skills/goal-review/SKILL.md) | "Weekly review", "Quarterly review", "I fell off" | Weekly, quarterly and yearly reviews; a restart without shame |
 | [habit-coach](skills/habit-coach/SKILL.md) | "Help me stop scrolling at night" | Build and break habits: stacking, chains, swaps, friction, habit lab |
-| [year-overview](skills/year-overview/SKILL.md) | "Show my year" | One animated page: wheel, goals in orbit, roadmap, the month, habits, reviews; saves as PDF |
+| [year-overview](skills/year-overview/SKILL.md) | "Show my year" | Designs your year as one page in a look drawn from your life: wheel, goals, seasons, the month, habits, reviews; saves as PDF |
 
 The skills share one plan: a data block inside your overview page (`my-<year>.html`). Each skill updates only its own part. See [shared/plan-shape.md](shared/plan-shape.md).
 

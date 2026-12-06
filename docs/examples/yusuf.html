@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My year</title>
+<!--
+  Goal Companion: the year-overview page for Yusuf, 2027.
+  Concept: an optics lab notebook. Graph paper, blue-black fountain-pen ink,
+  figures in the manner of an old physics textbook, one chalkboard sum.
+  Keep working: the PLAN block (other skills read and write it), the KIT helpers,
+  and the print rules (one A4 landscape page per section, nothing blurred).
+  No external requests of any kind: no web fonts, images, scripts or analytics.
+-->
+<style>
+/* ===== STYLE: Yusuf's lab notebook ===== */
+:root {
+  --paper: #f6f3ea; --grid: #e4ebe5; --grid2: #d0ddd6; --ink: #1b2a44; --muted: #4e5a6b; --rule: #93a3a8;
+  --red: #b3352b; --pen: #2a4a9e; --slate: #26332e; --chalk: #eeeee6; --tint: #e3ebee;
+  --display: Didot, "Bodoni 72", "Bodoni MT", "Big Caslon", serif;
+  --text: Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --hand: "Bradley Hand", "Segoe Print", "Comic Neue", cursive;
+  --chalkf: "Chalkboard SE", Chalkduster, "Segoe Print", cursive;
+  --g: 24px;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.55 var(--text); counter-reset: fig tab; -webkit-font-smoothing: antialiased; }
+main > * {
+  display: block; position: relative; padding: 1.4rem max(1.25rem, 5vw, calc((100% - 1240px) / 2)) 4.5rem;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px, transparent 1px), linear-gradient(90deg, var(--grid2) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: calc(var(--g) * 5) calc(var(--g) * 5), calc(var(--g) * 5) calc(var(--g) * 5), var(--g) var(--g), var(--g) var(--g);
+  border-bottom: 1px solid var(--rule);
+}
+h1, h2, h3 { margin: 0; font-weight: 400; }
+h2 { font: 400 clamp(2.4rem, 4.6vw, 3.9rem)/1 var(--display); letter-spacing: -.01em; margin: 0 0 .5rem; }
+h3 { font: 700 1.02rem/1.3 var(--text); margin: 0 0 .6rem; }
+p { margin: 0 0 .8rem; max-width: 64ch; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
+figcaption { font-size: .9rem; color: var(--muted); font-style: italic; margin-top: .5rem; max-width: 70ch; }
+figcaption b { font-style: normal; color: var(--ink); }
+.fig::before { counter-increment: fig; content: "Fig. " counter(fig) "."; }
+.tab::before { counter-increment: tab; content: "Table " counter(tab) "."; }
+.lede { color: var(--muted); font-style: italic; max-width: 80ch; }
+.hand { font-family: var(--hand); color: var(--pen); font-size: 1.15rem; line-height: 1.3; }
+.scroll { overflow-x: auto; }
+svg { display: block; }
+
+/* The page strip at the top of every notebook page */
+.strip { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1.5px solid var(--ink);
+  padding-bottom: .35rem; margin-bottom: 2rem; font-size: .88rem; color: var(--muted); }
+.strip .k { font-style: italic; }
+
+/* Buttons: an ink-ruled label, like a stamp */
+button { font: 700 .9rem/1 var(--text); letter-spacing: .02em; padding: .7rem 1.1rem; border: 1.5px solid var(--ink);
+  background: var(--paper); color: var(--ink); border-radius: 2px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+button:hover { background: var(--ink); color: var(--paper); }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+/* 1. Cover */
+#cover { min-height: 100vh; display: flex; flex-direction: column; }
+.cover-top { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; }
+.eyebrow { font-style: italic; color: var(--muted); font-size: 1.1rem; margin: 0; }
+h1 { font: 400 clamp(5.2rem, 15.5vw, 14rem)/.82 var(--display); letter-spacing: -.025em; margin: .2rem 0 .34em -.04em; }
+.tagline { font-size: 1.35rem; font-style: italic; max-width: 44ch; }
+.label { border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 4px; background: var(--paper);
+  padding: .8rem 1.1rem .5rem; margin: .6rem 6px 0 0; min-width: 17rem; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
+.label .t { grid-column: 1 / -1; text-align: center; font: 400 1.35rem/1.2 var(--display); letter-spacing: .14em; margin: 0 0 .4rem;
+  padding-bottom: .45rem; border-bottom: 1px solid var(--ink); }
+.label dt { font-size: .82rem; font-style: italic; color: var(--muted); padding: .38rem 0 .15rem; }
+.label dd { margin: 0; padding: .3rem 0 .15rem; border-bottom: 1px solid var(--grid2); font-family: var(--hand); color: var(--pen); font-size: 1.1rem; }
+.label dd:last-of-type { border: 0; }
+.sig { margin-top: auto; padding-top: 1rem; }
+.cover-end { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-top: .4rem; }
+.cover-end figcaption { margin: 0; max-width: 90ch; }
+#year figcaption { max-width: 110ch; }
+
+/* 2. Wheel */
+.wheel-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .9fr); gap: 2.5rem; align-items: start; }
+.wheel svg { width: 100%; height: auto; max-width: 720px; }
+.readings { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.readings caption { text-align: left; font-size: .9rem; font-style: italic; color: var(--muted); padding-bottom: .5rem; caption-side: top; }
+.readings caption b { font-style: normal; color: var(--ink); }
+.readings th, .readings td { padding: .34rem .5rem; border-bottom: 1px solid var(--grid2); text-align: left; }
+.readings thead th { font-size: .82rem; font-weight: 400; font-style: italic; color: var(--muted); border-bottom: 1.5px solid var(--ink); }
+.readings td.n { text-align: right; font: 400 1.35rem/1 var(--display); width: 3.5rem; }
+.readings td.t { text-align: right; color: var(--red); width: 3.5rem; font-weight: 700; }
+.readings .sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); margin-right: .6rem; vertical-align: -.05rem; }
+.wheel-side .hand { margin: 1rem 0 1.2rem; transform: rotate(-1.5deg); transform-origin: left; }
+
+/* 3. Goals as experiments */
+.theme-note { display: flex; gap: .8rem; align-items: baseline; flex-wrap: wrap; margin: -.2rem 0 1.6rem; }
+.theme-note b { font: 400 1.4rem/1 var(--display); color: var(--red); }
+.exps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
+.exp { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: 1.4rem 1.6rem 1.4rem 0; border-bottom: 1px solid var(--rule); }
+.exp:nth-child(even) { padding-left: 1.6rem; border-left: 1px solid var(--rule); padding-right: 0; }
+.exp svg { width: 6.5rem; height: 6.5rem; }
+.exp .no { font-size: .88rem; font-style: italic; color: var(--muted); margin: 0 0 .15rem; display: flex; justify-content: space-between; gap: 1rem; }
+.exp .no b { font-style: normal; color: var(--c); }
+.exp h3 { font: 400 2rem/1.05 var(--display); margin: 0 0 .5rem; }
+.exp p { margin: 0; }
+.exp .crit { font-size: .82rem; font-style: italic; color: var(--muted); display: block; }
+
+/* 4. The year as a beam path */
+.road { overflow-x: auto; padding-bottom: .4rem; }
+.rm { display: grid; grid-template-columns: 9rem repeat(4, minmax(0, 1fr)); min-width: 960px; }
+.rm-h { padding: 0 .9rem .3rem; border-left: 1px solid var(--rule); }
+.rm-h .q { font-size: .85rem; font-style: italic; color: var(--muted); }
+.rm-h strong { display: block; font: 400 2rem/1 var(--display); margin: .1rem 0 .35rem; }
+.rm-h .ms { display: flex; justify-content: space-around; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--grid2); padding-top: .2rem; }
+.beam { grid-column: 2 / -1; padding: .2rem 0 .4rem; }
+.beam svg { width: 100%; height: auto; }
+.rm-l { padding: .75rem .8rem .7rem 0; border-top: 1px solid var(--grid2); font-weight: 700; font-size: .95rem; line-height: 1.25; color: var(--c, var(--ink)); }
+.rm-l small { display: block; font-weight: 400; font-style: italic; color: var(--muted); font-size: .8rem; }
+.rm-c { padding: .7rem .9rem .75rem; border-left: 1px solid var(--rule); border-top: 1px solid var(--grid2); font-size: .97rem; line-height: 1.3; }
+.rm-c .eb { display: block; height: 12px; margin-top: .45rem;
+  background: radial-gradient(circle, var(--c) 3.6px, transparent 4.4px) center / 12px 12px no-repeat, linear-gradient(var(--c), var(--c)) center / 100% 2.4px no-repeat;
+  border-left: 2.4px solid var(--c); border-right: 2.4px solid var(--c); }
+.rm-c.off { color: var(--muted); font-style: italic; font-size: .88rem; }
+.rm-c.off .eb { background: linear-gradient(90deg, var(--rule) 50%, transparent 50%) center / 8px 1.4px repeat-x; border: 0; }
+.rm-m { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid var(--grid2); }
+.rm-m span { padding: .6rem .4rem .6rem .5rem; font-size: .8rem; line-height: 1.25; border-left: 1px dotted var(--rule); }
+.rm-m span:nth-child(3n + 1) { border-left: 1px solid var(--rule); }
+.axis { grid-column: 2 / -1; position: relative; height: 4.6rem; border-top: 1.5px solid var(--ink); margin-top: .5rem;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(100% / 12)) top left / 100% 7px no-repeat; }
+.axis-l { border-top: 1.5px solid var(--ink); margin-top: .5rem; padding-top: .55rem; font-weight: 700; font-size: .95rem; }
+.mk { position: absolute; top: .7rem; transform: translateX(-50%); width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: .8rem; font-weight: 700; background: var(--c); color: var(--on); border: 1.5px solid var(--c); }
+.mk[data-lane="1"] { top: 2.6rem; }
+.mk[data-lane="1"]::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 1.2rem; border-left: 1px solid var(--rule); }
+.mk.review { background: var(--paper); color: var(--red); border-color: var(--red); }
+.mk.when { border-style: dashed; background: var(--paper); color: var(--c); }
+.keys { columns: 3 15rem; column-gap: 2rem; margin-top: .9rem; font-size: .92rem; }
+.keys li { break-inside: avoid; display: grid; grid-template-columns: 1.6rem 5.6rem 1fr; gap: .4rem; align-items: baseline; padding: .12rem 0; }
+.keys .mk { position: static; transform: none; width: 1.3rem; height: 1.3rem; font-size: .7rem; }
+.keys time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.keys small { color: var(--muted); font-style: italic; }
+
+/* 5. The month in focus */
+.mo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, .85fr); gap: 3rem; align-items: start; }
+.mo-name { font-size: clamp(3.4rem, 7vw, 6rem); margin: 0; }
+.mo-title { font: italic 400 1.6rem/1.2 var(--display); margin: .3rem 0 .4rem; }
+.proc { counter-reset: step; margin: 1.2rem 0 1.6rem; border-top: 1.5px solid var(--ink); }
+.proc li { counter-increment: step; display: grid; grid-template-columns: 2.6rem 1fr; padding: .6rem 0; border-bottom: 1px solid var(--grid2); }
+.proc li::before { content: counter(step) "."; font: 400 1.7rem/1 var(--display); color: var(--c); }
+.proc strong { color: var(--c); display: block; font-size: .85rem; }
+.mo-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; font-size: .95rem; line-height: 1.4; }
+.mo-3 li { padding: .25rem 0 .25rem 1rem; position: relative; }
+.mo-3 li::before { content: ""; position: absolute; left: 0; top: .78rem; width: .45rem; border-top: 1.5px solid var(--c, var(--ink)); }
+.mo-3 strong { color: var(--c); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); border-left: 1px solid var(--rule); background: var(--paper); }
+.cal > * { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-height: 3.6rem; padding: .25rem .35rem; font-size: .78rem; line-height: 1.15; }
+.cal .wd { min-height: 0; font-weight: 400; font-style: italic; color: var(--muted); padding: .3rem .35rem; }
+.cal em { font: normal 400 1.15rem/1 var(--display); display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: 0 0 .15rem -.2rem; }
+.cal .sun em { border: 1.5px solid var(--red); border-radius: 50%; color: var(--red); }
+.cal .has { background: var(--tint); }
+.cal small { display: block; font-size: .72rem; color: var(--ink); font-weight: 700; }
+.cal-key { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+.cal-key i { display: inline-block; width: .95rem; height: .95rem; border: 1.5px solid var(--red); border-radius: 50%; vertical-align: -.15rem; margin-right: .3rem; }
+.cal-key i.b { border: 1px solid var(--rule); border-radius: 0; background: var(--tint); }
+.next { margin-top: 1.8rem; padding-top: .7rem; border-top: 1px solid var(--rule); font-style: italic; color: var(--muted); max-width: none; }
+
+/* 6. Every day, every week */
+.rh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+.proto { position: relative; margin-bottom: 1.6rem; }
+.proto li { display: grid; grid-template-columns: 3.4rem 1.4rem 1fr; align-items: baseline; padding: .32rem 0; position: relative; }
+.proto li::after { content: ""; grid-column: 2; grid-row: 1; justify-self: center; width: .62rem; height: .62rem; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); align-self: center; z-index: 1; }
+.proto li.t::after { background: var(--ink); }
+.proto::before { content: ""; position: absolute; left: 4.1rem; top: .9rem; bottom: .9rem; border-left: 1.5px solid var(--ink); }
+.proto time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .92rem; }
+.proto span { grid-column: 3; }
+.swaps li { padding: .3rem 0 .3rem 1.4rem; position: relative; border-bottom: 1px solid var(--grid2); }
+.swaps li::before { content: "\21C4"; position: absolute; left: 0; color: var(--red); }
+.rh .hand { margin-top: 1.1rem; transform: rotate(-1.2deg); }
+.board { background: var(--slate); color: var(--chalk); border: 9px solid #6c5638; border-bottom-width: 14px; border-radius: 3px; padding: 1.1rem 1.3rem 1.2rem;
+  background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.06), transparent 55%), radial-gradient(ellipse at 80% 90%, rgba(255,255,255,.05), transparent 50%);
+  font-family: var(--chalkf); }
+.b-title { font-family: Chalkduster, var(--chalkf); font-size: 1.4rem; margin: 0 0 .1rem; }
+.b-note { font-size: .82rem; color: #c9cec8; margin: 0 0 .7rem; }
+.sum li, .total { display: grid; grid-template-columns: 1.2rem 2.6rem 1fr; align-items: baseline; padding: .06rem 0; margin: 0; font-size: .98rem; }
+.sum .op, .total .op { color: #c9cec8; }
+.sum .n, .total .n { text-align: right; padding-right: .7rem; font-variant-numeric: tabular-nums; color: var(--c, var(--chalk)); font-weight: 700; }
+.sum .nm::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); margin-right: .45rem; vertical-align: .08rem; }
+.total { border-top: 2px solid var(--chalk); margin-top: .35rem; padding-top: .35rem; font-size: 1.15rem; max-width: none; }
+.total .n { color: #f0d77a; font-family: Chalkduster, var(--chalkf); }
+.total .nm { color: #f0d77a; }
+.bar { display: flex; height: .9rem; margin-top: .8rem; gap: 2px; }
+.bar i { background: var(--c); opacity: .9; border-radius: 1px; }
+.revs li { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; padding: .55rem 0; border-bottom: 1px solid var(--grid2); }
+.revs li:first-child { border-top: 1.5px solid var(--ink); }
+.revs b { display: block; }
+.revs .tm { font-size: .85rem; color: var(--red); font-weight: 700; }
+.revs .wh { display: block; font-size: .82rem; font-style: italic; color: var(--muted); }
+.revs-next { margin-top: .9rem; font-size: .95rem; }
+.revs-next b { color: var(--red); }
+
+/* 7. Keep strong and the result */
+.keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.6rem; margin: 1rem 0 2.6rem; }
+.keep li { border-top: 3px solid var(--c); padding-top: .6rem; }
+.keep strong { display: block; font: 400 1.6rem/1.1 var(--display); color: var(--c); margin-bottom: .25rem; }
+.keep .eq { font-style: italic; color: var(--muted); font-size: .85rem; display: block; margin-bottom: .2rem; }
+.result { border: 1.5px solid var(--ink); outline: 1.5px solid var(--ink); outline-offset: 5px; padding: 1.6rem 2rem 1.4rem; margin: 0 6px 2.2rem; position: relative; }
+.result .rk { font-size: .88rem; font-style: italic; color: var(--muted); margin: 0 0 .5rem; }
+.result .res { font: italic 400 clamp(1.7rem, 3.1vw, 2.8rem)/1.15 var(--display); max-width: 34ch; margin: 0; }
+.result { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
+.result .pen { width: 22rem; height: auto; transform: rotate(-16deg); margin-right: 1rem; }
+.result .qed { position: absolute; right: 1.2rem; bottom: .9rem; width: .9rem; height: .9rem; background: var(--ink); }
+.sign { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-bottom: 2.4rem; }
+.sign div { border-bottom: 1px solid var(--ink); display: flex; align-items: baseline; gap: .8rem; min-height: 2.6rem; }
+.sign span { font-size: .85rem; font-style: italic; color: var(--muted); }
+.sign b { font-weight: 400; }
+.sign b.hand { font-size: 1.6rem; }
+.end { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.credit { margin: 0; font-size: .9rem; color: var(--muted); }
+
+/* Phone: one column; wide figures scroll inside their own box */
+@media (max-width: 760px) {
+  body { font-size: 1rem; }
+  .strip { margin-bottom: 1.4rem; font-size: .8rem; }
+  .strip .k { display: none; }
+  .cover-top, .wheel-grid, .mo, .rh { grid-template-columns: 1fr; }
+  .label { min-width: 0; }
+  .tagline { font-size: 1.15rem; }
+  .sig svg { min-width: 680px; }
+  .exps { grid-template-columns: 1fr; }
+  .exp, .exp:nth-child(even) { grid-template-columns: 4.6rem 1fr; padding: 1.1rem 0; border-left: 0; }
+  .exp svg { width: 4.6rem; height: 4.6rem; }
+  .exp h3 { font-size: 1.6rem; }
+  .mo-3, .sign { grid-template-columns: 1fr; gap: 1rem; }
+  .cal > * { padding: .2rem; }
+  .cal small { font-size: .58rem; }
+  .result { padding: 1.2rem 1.2rem 1.6rem; grid-template-columns: 1fr; }
+  .result .pen { display: none; }
+}
+
+/* ===== Motion: only on screen, only when it's welcome ===== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rv { transition: opacity .9s ease, transform .9s ease; }
+  .js .rv:not(.in) { opacity: 0; transform: translateY(14px); }
+  /* The one moment: the year's data points land, then the fit draws through them */
+  .sig .pt { animation: land .5s ease-out both; animation-delay: calc(var(--i) * 13ms + 150ms); }
+  .sig .fit { stroke-dasharray: 1; animation: draw 1.9s cubic-bezier(.45, 0, .2, 1) 1.35s both; }
+  .sig .note { animation: land .6s ease-out 3.1s both; }
+}
+@keyframes land { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Print: one A4 landscape page per section ===== */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html { font-size: 15px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* PDF viewers draw blur, shadows and masks as solid boxes */
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important;
+    text-shadow: none !important; filter: none !important; backdrop-filter: none !important; }
+  button, .no-print { display: none !important; }
+  main > * { min-height: 209mm; height: 209mm; overflow: hidden; padding: 9mm 15mm 8mm !important; break-after: page; break-inside: avoid; border: 0;
+    background-size: 25mm 25mm, 25mm 25mm, 5mm 5mm, 5mm 5mm; }
+  main > :last-child { break-after: auto; }
+  .rv { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .strip { margin-bottom: 6mm; }
+  .strip .k { display: inline !important; }
+  /* Print engines may report a narrow page: force the wide layouts */
+  #cover { min-height: 0 !important; }
+  .cover-top { grid-template-columns: 1fr auto !important; }
+  h1 { font-size: 46mm !important; }
+  .sig svg { min-width: 0 !important; }
+  .wheel-grid { grid-template-columns: 150mm 1fr !important; gap: 10mm !important; }
+  .wheel svg { width: 150mm !important; }
+  .exps { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .exp:nth-child(even) { padding-left: 1.6rem !important; border-left: 1px solid var(--rule) !important; }
+  .road { overflow: visible !important; }
+  .rm { min-width: 0 !important; }
+  .mo { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) !important; }
+  .mo-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .rh { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr) !important; }
+  .sign { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  /* Fill each page: let the main block grow, push footers down */
+  main > * { display: flex !important; flex-direction: column; }
+  .exps { flex: 1; }
+  .exp { padding-top: 1.8rem !important; padding-bottom: 1.8rem !important; }
+  .exp svg { width: 7.5rem; height: 7.5rem; }
+  .exp h3 { font-size: 2.3rem; }
+  .cal > * { min-height: 4.2rem; }
+  .next, .end { margin-top: auto; }
+  #year h2, #year .lede { margin-bottom: .2rem; }
+  #year h2 { font-size: 3.2rem; }
+  .beam { padding: 0; }
+  .exp { align-content: center; }
+  .result { padding: 2.2rem 2.6rem 2rem; margin-top: .6rem; }
+  .result .res { font-size: 3.1rem; }
+  .result .pen { width: 25rem; }
+  .keep { margin-bottom: 2.4rem; }
+  .keep strong { font-size: 1.9rem; }
+  .rm-h strong { font-size: 1.6rem; }
+  .rm-c { padding-top: .45rem; padding-bottom: .5rem; font-size: .9rem; }
+  .rm-l { padding-top: .45rem; padding-bottom: .4rem; font-size: .9rem; }
+  .rm-m span { font-size: .72rem; padding-top: .4rem; padding-bottom: .4rem; }
+  .axis { height: 3.6rem; }
+  .mk { top: .45rem; width: 1.45rem; height: 1.45rem; font-size: .72rem; }
+  .mk[data-lane="1"] { top: 2.05rem; }
+  .mk[data-lane="1"]::before { height: .75rem; }
+  .keys { columns: 3 !important; font-size: .8rem; margin-top: .3rem; }
+  .keys li { grid-template-columns: 1.4rem 4.8rem 1fr; padding: 0; }
+  .keys .mk { width: 1.15rem; height: 1.15rem; font-size: .62rem; }
+  #year figcaption { font-size: .8rem; margin-top: .3rem; }
+}
+</style>
+</head>
+<body>
+<main></main>
+
+<script>
+/* ===== PLAN: the person's data. Field reference: references/plan-shape.md ===== */
+const PLAN = {
+  year: 2027,
+  locale: "en-US",
+  person: "Yusuf",
+  word: "Signal",
+  tagline: "Less noise, more signal, and room to stay curious.",
+
+  wheel: {
+    note: "Satisfaction from 1 to 10, measured December 2026.",
+    areas: [
+      { name: "Health", score: 4, target: 7 }, { name: "Work", score: 7, target: 8 }, { name: "Finances", score: 5 },
+      { name: "Family", score: 8 }, { name: "Friends", score: 5, target: 7 }, { name: "Romance", score: 3 },
+      { name: "Creativity", score: 6, target: 8 }, { name: "Learning", score: 8 }, { name: "Fun", score: 4 },
+      { name: "Spirit", score: 5 }
+    ]
+  },
+
+  goals: [
+    { id: "paper", area: "Work", label: "First paper", title: "Submit my first paper",
+      line: "Submitted to a journal, with figures I’m proud of." },
+    { id: "health", area: "Health", title: "Rested and strong",
+      line: "Asleep before midnight most nights, and lifting twice a week." },
+    { id: "piano", area: "Creativity", label: "Piano", title: "Play at Kemi’s wedding",
+      line: "One full piece on the piano, start to finish, in August." },
+    { id: "quiz", area: "Friends", label: "Pub quiz", title: "Start the lab pub quiz",
+      line: "A physics quiz night every month, with friends from the lab." }
+  ],
+
+  theme: {
+    name: "Curiosity",
+    line: "One small experiment outside the lab, every month.",
+    months: ["Museum Boerhaave", "Build a radio kit", "Restore an old pen", "Calligraphy class", "Sailing lesson", "Cycle to the coast",
+             "Reread QED", "Learn a wedding dance", "Lens-grinding workshop", "Mix my own ink", "Delft pottery class", "Letter to next year"]
+  },
+
+  /* At most three big goals per season. */
+  seasons: [
+    { name: "Calibrate", goals: [["paper", "Clean data, first figures"], ["health", "Midnight rule, gym twice a week"], ["piano", "Choose the piece, hands apart"]] },
+    { name: "Measure", goals: [["paper", "Write the full draft"], ["piano", "Hands together, up to tempo"], ["quiz", "First quiz night in April"]] },
+    { name: "Resonate", goals: [["piano", "Play it at the wedding"], ["paper", "Revise with my supervisor"], ["quiz", "Rotate the quizmaster"]] },
+    { name: "Transmit", goals: [["paper", "Submit the paper"], ["health", "Keep lifting through winter"], ["quiz", "A December special"]] }
+  ],
+
+  /* Review dates are added automatically. "when: true" marks a date that isn't fixed yet. */
+  dates: [
+    { date: "2027-01-03", text: "Kickoff" },
+    { date: "2027-04-15", text: "First pub quiz", goal: "quiz" },
+    { date: "2027-06-01", when: true, text: "Draft to my supervisor", goal: "paper" },
+    { date: "2027-08-21", text: "Kemi’s wedding", goal: "piano" },
+    { date: "2027-09-01", when: true, text: "Go/no-go meeting", goal: "paper" },
+    { date: "2027-11-01", when: true, text: "Paper submitted", goal: "paper" }
+  ],
+
+  /* The month being planned now */
+  focus: {
+    month: 0,
+    title: "Set up the apparatus",
+    line: "Routines first, so the experiments have somewhere to land.",
+    goals: [
+      ["paper", "Clean the data set and agree on the paper’s story with my supervisor."],
+      ["health", "Lights out before midnight, and two lifting sessions a week."],
+      ["quiz", "Pick a pub and a night, and invite the lab."]
+    ],
+    also: [
+      ["piano", "Choose the piece with Kemi and learn the first page."],
+      ["theme", "A Saturday at Museum Boerhaave."]
+    ],
+    starts: ["Lifting on Tuesday and Friday mornings", "Lights out by 23:30"],
+    oneoffs: ["Gym membership near the lab", "Phone charger moved to the desk", "Quiz night in the lab calendar"],
+    next: "Next: the monthly review on Sunday, February 7. Score January, then set February."
+  },
+
+  habits: {
+    chain: { name: "Every evening", steps: [
+      ["22:45", "Laptop shut, tomorrow’s lab notes written"], ["", "Phone on the desk, outside the bedroom"],
+      ["", "Ten minutes of reading, on paper"], ["23:30", "Lights out"] ] },
+    swap: ["Tea after four instead of more coffee", "Reading on paper instead of scrolling in bed", "A walk along the canal instead of a late snack"],
+    rules: "One or two new habits at a time. Never miss twice."
+  },
+
+  week: {
+    note: "Estimated, from a normal week in term.",
+    parts: [
+      { name: "Sleep", hours: 56, color: "#3d4f7a" },
+      { name: "Lab and writing", hours: 45, area: "Work" },
+      { name: "Lifting", hours: 3, area: "Health" },
+      { name: "Piano", hours: 4, area: "Creativity" },
+      { name: "Reading and courses", hours: 4, area: "Learning" },
+      { name: "Friends and the quiz", hours: 6, area: "Friends" },
+      { name: "Calls home", hours: 2, area: "Family" },
+      { name: "Cooking and chores", hours: 12, color: "#8a6d3b" },
+      { name: "Everything else", hours: 36, color: "#8a8f86" }
+    ]
+  },
+
+  reviews: {
+    weekly: ["15 min", "Score the week, plan the next."],
+    monthly: ["45 min", "Score the month, set the next month’s goals."],
+    quarterly: ["2 hours", "Keep, adjust or drop. Pick the next season’s three."],
+    yearly: ["Half a day", "The whole year, then the next one."]
+  },
+
+  keep: [
+    ["Family", "Sunday calls with my parents and Kemi"],
+    ["Learning", "One paper a week from outside my field"],
+    ["Finances", "A stipend budget that leaves room to save"]
+  ],
+  closing: "It’s December 2027, and this was a great year because I followed the signal, not the noise.",
+  credit: { text: "Made with Goal Companion", url: "https://mohamedaminehamdi.github.io/goal-companion/" }
+};
+
+/* ===== KIT: keep these helpers working ===== */
+const P = PLAN, Y = P.year, LOC = P.locale || "en-US", F = P.focus;
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+
+/* Build elements. Text from PLAN always goes in as text, never as HTML. */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("--")) el.style.setProperty(k, v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false && kid !== "") el.append(kid);
+  return el;
+}
+/* SVG markup string to a node. Escape every PLAN value you put in it with esc(). */
+const svgNode = markup => { const t = document.createElement("template"); t.innerHTML = markup.trim(); return t.content.firstElementChild; };
+
+/* Colors */
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const mix = (hex, to, t) => "#" + rgb(hex).map((v, i) => Math.round(v * (1 - t) + rgb(to)[i] * t).toString(16).padStart(2, "0")).join("");
+const lum = hex => rgb(hex).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+/* Text color for a fill: whichever of dark or light reads better on it */
+const inkOn = (fill, dark = "#111111", light = "#ffffff") => contrast(fill, dark) >= contrast(fill, light) ? dark : light;
+
+/* Plan lookups */
+const areas = (P.wheel && P.wheel.areas) || [];
+const goal = id => (P.goals || []).find(g => g.id === id);
+const labelOf = id => id === "theme" ? (P.theme && P.theme.name) || P.word || "Theme" : goal(id) ? goal(id).label || goal(id).area : id;
+
+/* Dates and the review calendar */
+const day = s => new Date(s + "T12:00");
+const SUNDAYS = (() => { const out = []; for (const d = new Date(Y, 0, 1, 12); d.getFullYear() === Y; d.setDate(d.getDate() + 1)) if (d.getDay() === 0) out.push(new Date(d)); return out; })();
+const lastSunday = m => SUNDAYS.filter(d => d.getMonth() === m).pop();
+const firstSunday = (y, m) => { const d = new Date(y, m, 1, 12); d.setDate(1 + (7 - d.getDay()) % 7); return d; };
+const frac = d => (d - new Date(Y, 0, 1)) / (new Date(Y + 1, 0, 1) - new Date(Y, 0, 1)); /* position in the year, 0 to 1 */
+const fmt = (d, o = { month: "short", day: "numeric" }) => d.toLocaleDateString(LOC, o);
+const monthName = (m, style = "short") => new Date(Y, m, 1).toLocaleDateString(LOC, { month: style });
+const REVIEWS = {
+  weekly: SUNDAYS,                                        /* every Sunday, 15 min */
+  monthly: [...Array(12)].map((_, m) => firstSunday(Y, m)), /* first Sunday of each month, 45 min */
+  quarterly: [2, 5, 8].map(lastSunday),                    /* last Sunday of March, June, September, 2 hours */
+  yearly: lastSunday(11)                                   /* last Sunday of December, half a day */
+};
+/* Key dates from the plan plus the big reviews, sorted. kind: "goal" | "theme" | "date" | "review" */
+const allDates = () => [
+  ...(P.dates || []).map(e => ({ d: day(e.date), text: e.text, when: !!e.when, goal: e.goal, kind: e.theme ? "theme" : e.goal ? "goal" : "date" })),
+  ...REVIEWS.quarterly.map((d, i) => ({ d, text: `Q${i + 1} review`, kind: "review" })),
+  { d: REVIEWS.yearly, text: "Yearly review", kind: "review" }
+].sort((a, b) => a.d - b.d);
+
+/* Wheel geometry: you choose how it looks. Angles in degrees, 0 at the top, clockwise.
+   wheelGeometry(areas, { r0: inner radius, R: radius of a 10 }) returns
+   { rOf(score), slices: [{ name, score, target, i, a0, a1, mid, flip }], pt(r, a), sector(ri, ro, a0, a1), arc(r, a0, a1, flip) }.
+   flip is true on the bottom half: draw label arcs reversed so the text reads upright. */
+function wheelGeometry(list, { r0 = 40, R = 300 } = {}) {
+  const N = list.length || 1, step = 360 / N, rad = a => (a - 90) * Math.PI / 180;
+  const pt = (r, a) => `${(r * Math.cos(rad(a))).toFixed(2)} ${(r * Math.sin(rad(a))).toFixed(2)}`;
+  const rOf = s => r0 + (R - r0) * Math.max(0, Math.min(10, +s || 0)) / 10;
+  const sector = (ri, ro, a0, a1) => `M${pt(ro, a0)}A${ro} ${ro} 0 0 1 ${pt(ro, a1)}L${pt(ri, a1)}A${ri} ${ri} 0 0 0 ${pt(ri, a0)}Z`;
+  const arc = (r, a0, a1, flip) => flip ? `M${pt(r, a1)}A${r} ${r} 0 0 0 ${pt(r, a0)}` : `M${pt(r, a0)}A${r} ${r} 0 0 1 ${pt(r, a1)}`;
+  const slices = list.map((a, i) => { const mid = i * step, a0 = mid - step / 2, a1 = mid + step / 2; return { ...a, i, a0, a1, mid, flip: mid > 90 && mid < 270 }; });
+  return { rOf, slices, pt, sector, arc, step };
+}
+
+/* Export */
+function pdfButton(label = "Save as PDF") { const b = h("button", { type: "button", class: "no-print" }, label); b.onclick = () => window.print(); return b; }
+/* Save an <svg> as a PNG; background is the page color behind it. Fonts must be system fonts. */
+function savePNG(svg, filename, background = "#ffffff", size = 1800) {
+  const clone = svg.cloneNode(true); clone.setAttribute("width", size); clone.setAttribute("height", size);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d"); g.fillStyle = background; g.fillRect(0, 0, size, size); g.drawImage(img, 0, 0, size, size);
+    c.toBlob(b => h("a", { href: URL.createObjectURL(b), download: filename }).click());
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+}
+
+/* Reveal: adds .in to each .rv element as it scrolls into view */
+function reveal() {
+  if (STILL || !("IntersectionObserver" in window)) { document.querySelectorAll(".rv").forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+
+/* ===== SECTIONS: Yusuf's lab notebook ===== */
+/* Ten fountain-pen inks, one per area: emerald, blue-black, amber, oxblood, turquoise, rose, violet, sepia, royal blue, graphite */
+const WHEEL_COLORS = ["#2e7d4f", "#23406e", "#a3711a", "#7d2230", "#13808a", "#b24a6e", "#5c3d92", "#84552a", "#2f66c4", "#545b66"];
+const C = { paper: "#f6f3ea", ink: "#1b2a44", muted: "#4e5a6b", red: "#b3352b", pen: "#2a4a9e", grid: "#d0ddd6", tint: "#e3ebee" };
+const SERIF = "Charter, 'Bitstream Charter', Cambria, Georgia, serif";
+const DIDOT = "Didot, 'Bodoni 72', 'Bodoni MT', 'Big Caslon', serif";
+const HAND = "'Bradley Hand', 'Segoe Print', 'Comic Neue', cursive";
+const areaColor = name => { const i = areas.findIndex(a => a.name === name); return i < 0 ? C.muted : areas[i].color || WHEEL_COLORS[i % WHEEL_COLORS.length]; };
+const goalColor = id => id === "theme" ? C.red : goal(id) ? areaColor(goal(id).area) : C.ink;
+const num = (G, r, a) => G.pt(r, a).split(" ").map(Number);
+/* The strip at the top of each notebook page; page numbers are filled in after render */
+const strip = kicker => h("div", { class: "strip" },
+  h("span", {}, `${P.person ? P.person + "’s notebook" : "Notebook"}, ${Y}`), h("span", { class: "k" }, kicker), h("span", { class: "pno" }));
+const cap = (kind, text) => h("figcaption", {}, h("b", { class: kind }), " ", text);
+
+/* Fig. 1: a year of measurements, noisy in January, clean by December */
+function signalSVG() {
+  const W = 1200, H = 318, x0 = 70, x1 = 1180, base = 268, yc = 134, A = 48, N = 96;
+  let seed = 2027; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  const X = t => x0 + (x1 - x0) * t, f = t => Math.sin(2 * Math.PI * 6 * t + .3);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="A measured signal from January to December: noisy at first, cleaner as the year goes on.">`;
+  s += `<g font-family="${SERIF}" font-size="17" fill="${C.muted}">`;
+  s += `<line x1="${x0}" x2="${x1}" y1="${yc}" y2="${yc}" stroke="${C.grid}" stroke-width="1.2" stroke-dasharray="5 6"/>`;
+  s += `<path d="M${x0} 6V${base}H${x1}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
+  for (let m = 0; m <= 12; m++) s += `<line x1="${X(m / 12)}" x2="${X(m / 12)}" y1="${base}" y2="${base + (m % 3 ? 6 : 12)}" stroke="${C.ink}" stroke-width="1.2"/>`;
+  for (let m = 0; m < 12; m++) s += `<text x="${X((m + .5) / 12).toFixed(1)}" y="${base + 30}" text-anchor="middle">${esc(monthName(m))}</text>`;
+  for (let k = -1; k <= 1; k++) s += `<line x1="${x0 - 7}" x2="${x0}" y1="${yc - k * A}" y2="${yc - k * A}" stroke="${C.ink}" stroke-width="1.2"/>`;
+  s += `<text transform="translate(34 ${yc}) rotate(-90)" text-anchor="middle" font-style="italic">signal (arb. units)</text></g>`;
+  for (let i = 0; i < N; i++) {
+    const t = (i + .5) / N, sd = .85 * Math.exp(-3.4 * t) + .05, n = Math.max(-1.8, Math.min(1.8, gauss())) * sd;
+    const x = X(t), y = yc - A * (f(t) + n), e = A * sd;
+    s += `<g class="pt" style="--i:${i}"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(y - e).toFixed(1)}" y2="${(y + e).toFixed(1)}" stroke="${C.muted}" stroke-width="1.2"/>`;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.3" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.4"/></g>`;
+  }
+  let d = ""; for (let k = 0; k <= 600; k++) { const t = k / 600; d += `${k ? "L" : "M"}${X(t).toFixed(1)} ${(yc - A * f(t)).toFixed(1)}`; }
+  s += `<path class="fit" pathLength="1" d="${d}" fill="none" stroke="${C.red}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  s += `<g class="note"><text x="1076" y="30" font-family="${HAND}" font-size="25" fill="${C.pen}">there it is</text>`;
+  s += `<path d="M1086 40 Q1074 66 1046 72 M1046 72 l9 -6 M1046 72 l10 4" fill="none" stroke="${C.pen}" stroke-width="1.7" stroke-linecap="round"/></g>`;
+  return svgNode(s + "</svg>");
+}
+
+function cover() {
+  return h("header", { id: "cover" },
+    strip("Lab notebook"),
+    h("div", { class: "cover-top" },
+      h("div", {},
+        h("p", { class: "eyebrow" }, `${P.person ? P.person + "’s " : ""}year, ${Y}`),
+        h("h1", {}, P.word || String(Y)),
+        P.tagline && h("p", { class: "tagline" }, P.tagline)),
+      h("dl", { class: "label" },
+        h("dt", { class: "t" }, "Lab notebook"),
+        P.person && [h("dt", {}, "Name"), h("dd", {}, P.person)],
+        h("dt", {}, "Year"), h("dd", {}, String(Y)),
+        h("dt", {}, "Group"), h("dd", {}, "Quantum optics, Delft"),
+        h("dt", {}, "Ink"), h("dd", {}, "Blue-black, fine nib"))),
+    h("figure", { class: "sig" },
+      h("div", { class: "scroll" }, signalSVG()),
+      h("div", { class: "cover-end" },
+        cap("fig", "Signal against time, January to December. The error bars shrink as the weeks add up."),
+        pdfButton())));
+}
+
+/* Fig. 2: the wheel as a polar plot, one ink per area */
+function wheelSVG() {
+  const r0 = 30, R = 230, G = wheelGeometry(areas, { r0, R });
+  const aria = "Wheel of life: " + areas.map(a => `${a.name} ${a.score}` + (a.target ? ` (target ${a.target})` : "")).join(", ");
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -322 700 652" role="img" aria-label="${esc(aria)}">`;
+  /* polar graph paper: degree ticks, rings and spokes */
+  for (let d = 0; d < 360; d += 3) { const [ax, ay] = num(G, R + 3, d), [bx, by] = num(G, R + (d % 18 ? 8 : 14), d);
+    s += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${d % 18 ? C.grid : C.muted}" stroke-width="1"/>`; }
+  for (let k = 1; k <= 10; k++) s += `<circle r="${G.rOf(k)}" fill="none" stroke="${k % 5 ? C.grid : "#a9bab3"}" stroke-width="${k % 5 ? 1 : 1.4}"/>`;
+  G.slices.forEach(a => { const [x, y] = num(G, R + 3, a.a0); s += `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${C.grid}"/>`; });
+  /* wedges in ink */
+  G.slices.forEach(a => {
+    const col = a.color || WHEEL_COLORS[a.i % WHEEL_COLORS.length], ro = G.rOf(a.score);
+    s += `<path d="${G.sector(r0, ro, a.a0 + .8, a.a1 - .8)}" fill="${mix(col, C.paper, .1)}"><title>${esc(a.name)}: ${esc(a.score)} of 10${a.target ? `, target ${esc(a.target)}` : ""}</title></path>`;
+  });
+  /* the grid shows through the ink, as on paper */
+  for (let k = 1; k < 10; k++) s += `<circle r="${G.rOf(k)}" fill="none" stroke="${C.paper}" stroke-opacity="${k % 5 ? .22 : .45}" stroke-width="1"/>`;
+  G.slices.forEach(a => {
+    if (!a.target) return;
+    const above = +a.target > +a.score;
+    s += `<path d="${G.arc(G.rOf(a.target), a.a0 + 2.2, a.a1 - 2.2)}" fill="none" stroke="${above ? C.red : C.paper}" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+  });
+  /* scale, along the spoke between the last area and the first */
+  const sa = G.slices.length ? G.slices[0].a0 : 0;
+  for (const k of [2, 4, 6, 8, 10]) { const [x, y] = num(G, G.rOf(k), sa);
+    s += `<rect x="${x - 11}" y="${y - 9}" width="22" height="18" rx="2" fill="${C.paper}" stroke="${C.ink}" stroke-width=".8"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="${SERIF}" font-size="13" fill="${C.ink}">${k}</text>`; }
+  s += `<circle r="${r0}" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/><path d="M-9 0H9M0 -9V9" stroke="${C.ink}" stroke-width="1.2"/>`;
+  /* labels: name in ink, score in the area's own ink, target in red pencil */
+  G.slices.forEach(a => {
+    const col = a.color || WHEEL_COLORS[a.i % WHEEL_COLORS.length], [x, y] = num(G, R + 24, a.mid);
+    const c = Math.cos(a.mid * Math.PI / 180), anchor = Math.abs(x) < 30 ? "middle" : x > 0 ? "start" : "end";
+    const [y1, y2] = c > .85 ? [y - 32, y - 4] : c < -.85 ? [y + 18, y + 47] : [y - 6, y + 22];
+    s += `<text x="${x}" y="${y1}" text-anchor="${anchor}" font-family="${SERIF}" font-size="21" fill="${C.ink}">${esc(a.name)}</text>`;
+    s += `<text x="${x}" y="${y2}" text-anchor="${anchor}" font-family="${SERIF}"><tspan font-family="${DIDOT}" font-size="30" fill="${col}">${esc(a.score)}</tspan>`;
+    if (a.target) s += `<tspan font-size="18" font-weight="700" fill="${C.red}"> → ${esc(a.target)}</tspan>`;
+    s += `</text>`;
+  });
+  return svgNode(s + "</svg>");
+}
+
+function wheelSection() {
+  if (!areas.length) return null;
+  const svg = wheelSVG();
+  const hasT = areas.some(a => a.target);
+  const save = h("button", { type: "button", class: "no-print" }, "Save the wheel as an image");
+  save.onclick = () => savePNG(svg, `wheel-${Y}.png`, C.paper);
+  return h("section", { id: "start", class: "rv" },
+    strip("Initial conditions"),
+    h("h2", {}, "Where I’m starting"),
+    P.wheel.note && h("p", { class: "lede" }, P.wheel.note),
+    h("div", { class: "wheel-grid" },
+      h("figure", { class: "wheel" }, svg,
+        cap("fig", `The wheel of life as a polar plot. Radius: satisfaction, 1 to 10.${hasT ? " Dashed red: where I’m aiming by December." : ""}`)),
+      h("div", { class: "wheel-side" },
+        h("table", { class: "readings" },
+          h("caption", {}, h("b", { class: "tab" }), " Readings, one ink per area."),
+          h("thead", {}, h("tr", {}, h("th", {}, "Area"), h("th", { style: "text-align:right" }, "Now"), hasT && h("th", { style: "text-align:right" }, "Aim"))),
+          h("tbody", {}, areas.map((a, i) => h("tr", {},
+            h("td", {}, h("span", { class: "sw", "--c": a.color || WHEEL_COLORS[i % WHEEL_COLORS.length] }), a.name),
+            h("td", { class: "n" }, String(a.score)),
+            hasT && h("td", { class: "t" }, a.target ? String(a.target) : ""))))),
+        h("p", { class: "hand" }, "Self-reported. Uncertainty ±1."),
+        save)));
+}
+
+/* Small line drawings, in the manner of a textbook figure */
+const DRAW = {
+  paper: c => `<path d="M22 8H62L76 22V88H22Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/><path d="M62 8V22H76" fill="none" stroke="${C.ink}" stroke-width="1.6"/>
+    <path d="M30 20H54M30 27H68M30 34H64" stroke="${C.muted}" stroke-width="1.4"/><rect x="30" y="44" width="38" height="34" fill="${mix(c, C.paper, .86)}" stroke="${C.ink}" stroke-width="1.2"/>
+    <path d="M32 74C42 74 44 50 49 50S56 74 66 74" fill="none" stroke="${c}" stroke-width="2.2"/>`,
+  health: c => { let t = ""; for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; t += `M${(48 + 22 * Math.sin(a)).toFixed(1)} ${(38 - 22 * Math.cos(a)).toFixed(1)}L${(48 + 26 * Math.sin(a)).toFixed(1)} ${(38 - 26 * Math.cos(a)).toFixed(1)}`; }
+    return `<circle cx="48" cy="38" r="30" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/><path d="${t}" stroke="${C.ink}" stroke-width="1.2"/>
+    <path d="M48 38L43.6 22.5" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M48 38V61" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/><circle cx="48" cy="38" r="2.2" fill="${C.ink}"/>
+    <path d="M12 85H84" stroke="${C.ink}" stroke-width="2.4"/><rect x="18" y="76" width="6" height="18" fill="${c}"/><rect x="26" y="79" width="4" height="12" fill="${c}"/><rect x="72" y="76" width="6" height="18" fill="${c}"/><rect x="66" y="79" width="4" height="12" fill="${c}"/>`; },
+  piano: c => { let k = ""; for (let i = 1; i < 7; i++) k += `M${(10 + i * 76 / 7).toFixed(1)} 44V88`;
+    const b = [1, 2, 4, 5, 6].map(i => `<rect x="${(10 + i * 76 / 7 - 3.4).toFixed(1)}" y="44" width="6.8" height="26" fill="${C.ink}"/>`).join("");
+    return `<rect x="10" y="44" width="76" height="44" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/><path d="${k}" stroke="${C.ink}" stroke-width="1.1"/>${b}
+    <ellipse cx="38" cy="30" rx="6" ry="4.2" transform="rotate(-22 38 30)" fill="${c}"/><path d="M43.5 28V6Q52 10 54 20" fill="none" stroke="${c}" stroke-width="1.8"/>
+    <ellipse cx="62" cy="34" rx="6" ry="4.2" transform="rotate(-22 62 34)" fill="${c}"/><path d="M67.5 32V10" stroke="${c}" stroke-width="1.8"/><path d="M43.5 6L67.5 10" stroke="${c}" stroke-width="3"/>`; },
+  quiz: c => `<path d="M30 12H66L61 88H35Z" fill="#e8cf86"/><path d="M30 12H66L65 24Q60 28 55 24T44 25T31 24Z" fill="${C.paper}"/>
+    <path d="M31 24Q36 28 44 25T55 24T65 24" fill="none" stroke="${C.ink}" stroke-width="1"/>
+    <circle cx="38" cy="78" r="1.6" fill="none" stroke="${C.ink}"/><circle cx="40" cy="38" r="1.3" fill="none" stroke="${C.ink}"/><circle cx="58" cy="80" r="1.3" fill="none" stroke="${C.ink}"/>
+    <text x="48.5" y="71" text-anchor="middle" font-family="${DIDOT}" font-size="44" fill="${C.ink}">?</text>
+    <path d="M30 12H66L61 88H35Z" fill="none" stroke="${C.ink}" stroke-width="1.6"/><path d="M24 92H72" stroke="${c}" stroke-width="2"/>`
+};
+const drawing = (g, n) => svgNode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true">${DRAW[g.id] ? DRAW[g.id](areaColor(g.area))
+  : `<circle cx="48" cy="48" r="34" fill="none" stroke="${C.ink}" stroke-width="1.6"/><text x="48" y="62" text-anchor="middle" font-family="${DIDOT}" font-size="40" fill="${areaColor(g.area)}">${n}</text>`}</svg>`);
+
+function goalsSection() {
+  if (!(P.goals || []).length) return null;
+  return h("section", { id: "goals", class: "rv" },
+    strip("Experiments"),
+    h("h2", {}, "The goals"),
+    h("p", { class: "lede" }, `${["One experiment", "Two experiments", "Three experiments", "Four experiments", "Five experiments"][P.goals.length - 1] || P.goals.length + " experiments"} for ${Y}, each with a result I can check in December.`),
+    P.theme && h("div", { class: "theme-note" }, h("b", {}, P.theme.name || ""), P.theme.line && h("span", {}, P.theme.line)),
+    h("div", { class: "exps" }, P.goals.map((g, i) => {
+      const a = areas.find(x => x.name === g.area);
+      return h("article", { class: "exp", "--c": areaColor(g.area) }, drawing(g, i + 1),
+        h("div", {},
+          h("p", { class: "no" }, h("span", {}, `Exp. ${i + 1}  `, h("b", {}, g.label || g.area)),
+            a && h("span", {}, `${g.area} ${a.score}${a.target ? " → " + a.target : ""}`)),
+          h("h3", {}, g.title),
+          g.line && h("p", {}, h("span", { class: "crit" }, "Result expected:"), g.line)));
+    })));
+}
+
+/* Fig. 3: the year as a beam path. One optical element per season. */
+function beamSVG() {
+  const lab = (x, t) => `<text x="${x}" y="70" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="15" fill="${C.muted}">${t}</text>`;
+  return svgNode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 76" aria-hidden="true">
+    <path d="M0 34H1040" stroke="${C.red}" stroke-width="2.4"/><path d="M64 29l13 5l-13 5z" fill="${C.red}"/><path d="M290 29l13 5l-13 5z" fill="${C.red}"/>
+    <path d="M150 6Q173 34 150 62Q127 34 150 6Z" fill="${C.tint}" stroke="${C.ink}" stroke-width="1.5"/>${lab(178, "L")}
+    <rect x="430" y="14" width="40" height="40" fill="${C.tint}" stroke="${C.ink}" stroke-width="1.5"/><path d="M430 54L470 14" stroke="${C.ink}" stroke-width="1.3"/>
+    <path d="M450 34V2" stroke="${C.red}" stroke-width="1.6" stroke-dasharray="4 4"/>${lab(492, "BS")}
+    <path d="M728 8Q718 34 728 60M772 8Q782 34 772 60" fill="none" stroke="${C.ink}" stroke-width="3.2"/>
+    <path d="M722 12l-7 6M720 22l-7 6M719 32l-7 6M720 42l-7 6M722 52l-7 6M778 12l7 6M780 22l7 6M781 32l7 6M780 42l7 6M778 52l7 6" stroke="${C.ink}" stroke-width="1"/>
+    <path d="M728 30H772M728 38H772" stroke="${C.red}" stroke-width="1.2"/>${lab(750, "M")}
+    <path d="M1040 14H1050A20 20 0 0 1 1050 54H1040Z" fill="${C.ink}"/>${lab(1046, "D")}
+    <path d="M1070 34H1112L1118 20L1125 48L1131 26L1136 38L1140 34H1196" fill="none" stroke="${C.ink}" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>`);
+}
+
+function roadmapSection() {
+  if (!(P.seasons || []).length) return null;
+  const ids = [...new Set(P.seasons.flatMap(s => s.goals.map(x => x[0])))];
+  const months = P.theme && P.theme.months;
+  const ev = allDates();
+  const pos = e => e.when ? frac(new Date(e.d.getFullYear(), e.d.getMonth(), 15, 12)) : frac(e.d);
+  const colOf = e => e.kind === "review" ? C.red : e.kind === "theme" ? C.red : e.goal ? goalColor(e.goal) : C.ink;
+  let prev = -1, lane = 0;
+  const marks = ev.map((e, i) => { const x = pos(e); lane = x - prev < .04 ? 1 - lane : 0; prev = x; const c = colOf(e);
+    return h("span", { class: `mk ${e.kind}${e.when ? " when" : ""}`, style: `left:${(x * 100).toFixed(2)}%`, "data-lane": lane, "--c": c, "--on": inkOn(c, C.ink, C.paper) }, String(i + 1)); });
+  return h("section", { id: "year", class: "rv" },
+    strip("The beam path"),
+    h("h2", {}, "How the year unfolds"),
+    h("p", { class: "lede" }, "Four seasons, at most three big goals in each. When a goal isn’t in season, it runs on habits."),
+    h("figure", {},
+      h("div", { class: "road" }, h("div", { class: "rm" },
+        h("div", {}),
+        P.seasons.map((s, q) => h("div", { class: "rm-h" }, h("span", { class: "q" }, `Q${q + 1}`), h("strong", {}, s.name || ""),
+          h("span", { class: "ms" }, [0, 1, 2].map(k => h("span", {}, monthName(q * 3 + k)))))),
+        h("div", {}), h("div", { class: "beam" }, beamSVG()),
+        ids.map(id => { const c = goalColor(id), g = goal(id);
+          return [h("div", { class: "rm-l", "--c": c }, labelOf(id), g && g.label && h("small", {}, g.area)),
+            P.seasons.map(s => { const x = s.goals.find(v => v[0] === id);
+              return x ? h("div", { class: "rm-c", "--c": c }, x[1], h("i", { class: "eb" })) : h("div", { class: "rm-c off" }, "on habits", h("i", { class: "eb" })); })]; }),
+        months && [h("div", { class: "rm-l", "--c": C.red }, labelOf("theme"), h("small", {}, "one a month")), h("div", { class: "rm-m" }, months.map(t => h("span", {}, t)))],
+        h("div", { class: "axis-l" }, "Key dates"), h("div", { class: "axis" }, marks))),
+      h("ol", { class: "keys" }, ev.map((e, i) => { const c = colOf(e);
+        return h("li", {}, h("span", { class: `mk ${e.kind}${e.when ? " when" : ""}`, "--c": c, "--on": inkOn(c, C.ink, C.paper) }, String(i + 1)),
+          h("time", {}, fmt(e.d, e.when ? { month: "long" } : undefined)), h("span", {}, e.text, e.goal && h("small", {}, `  ${labelOf(e.goal)}`))); })),
+      cap("fig", "The year as a beam path: L, a lens to calibrate; BS, a beam splitter to measure; M, a cavity to resonate; D, a detector, and out goes the signal. Dashed markers: month known, day not yet.")));
+}
+
+/* Fig. 4: the month as a procedure and a calendar */
+function calendar(m) {
+  const first = new Date(Y, m, 1, 12), n = new Date(Y, m + 1, 0).getDate();
+  const same = (a, b) => a && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const big = [...REVIEWS.monthly.map(d => [d, "Monthly review"]), ...REVIEWS.quarterly.map((d, i) => [d, `Q${i + 1} review`]), [REVIEWS.yearly, "Yearly review"],
+    ...(P.dates || []).filter(e => !e.when).map(e => [day(e.date), e.text])];
+  const cells = [...Array(7)].map((_, i) => h("b", { class: "wd" }, new Date(2021, 0, 3 + i, 12).toLocaleDateString(LOC, { weekday: "short" })));
+  for (let i = 0; i < first.getDay(); i++) cells.push(h("span", {}));
+  for (let d = 1; d <= n; d++) {
+    const dt = new Date(Y, m, d, 12), notes = big.filter(([x]) => same(x, dt)).map(([, t]) => t);
+    cells.push(h("span", { class: (dt.getDay() === 0 ? "sun " : "") + (notes.length ? "has" : "") }, h("em", {}, String(d)), notes.map(t => h("small", {}, t))));
+  }
+  return h("div", { class: "cal" }, cells);
+}
+
+function monthSection() {
+  if (!F) return null;
+  const col = id => goalColor(id);
+  const side = (title, rows) => rows && rows.length ? h("div", {}, h("h3", {}, title),
+    h("ul", {}, rows.map(r => Array.isArray(r) ? h("li", { "--c": col(r[0]) }, h("strong", {}, labelOf(r[0]) + ": "), r[1]) : h("li", {}, r)))) : null;
+  const wk = P.reviews && P.reviews.weekly;
+  return h("section", { id: "month", class: "rv" },
+    strip("The month in focus"),
+    h("div", { class: "mo" },
+      h("div", {},
+        h("h2", { class: "mo-name" }, monthName(F.month, "long")),
+        F.title && h("p", { class: "mo-title" }, F.title),
+        F.line && h("p", { class: "lede" }, F.line),
+        F.goals && h("ol", { class: "proc" }, F.goals.map(([id, t]) => h("li", { "--c": col(id) }, h("div", {}, h("strong", {}, labelOf(id)), t)))),
+        h("div", { class: "mo-3" }, side("Also this month", F.also), side("Habits that start", F.starts), side("Set up once", F.oneoffs))),
+      h("figure", {},
+        calendar(F.month),
+        h("p", { class: "cal-key" }, h("span", {}, h("i", {}), `Weekly review${wk ? ", " + wk[0] : ""}`), h("span", {}, h("i", { class: "b" }), "Key date or bigger review")),
+        cap("fig", `${monthName(F.month, "long")} ${Y}, with the reviews marked in red pencil.`))),
+    F.next && h("p", { class: "next" }, F.next));
+}
+
+/* Fig. 5: habits as a protocol, the week as a sum on the board, reviews as a sampling rate */
+function rhythmSection() {
+  const H = P.habits, W = P.week, R = P.reviews;
+  if (!H && !W && !R) return null;
+  const hours = W ? W.parts.reduce((t, p) => t + p.hours, 0) : 0;
+  if (W && hours !== 168) console.warn(`The week adds up to ${hours} hours, not 168.`);
+  const next = REVIEWS.monthly.find(d => d >= new Date()) || REVIEWS.monthly[0];
+  const chalkOf = p => mix(p.color || (p.area ? areaColor(p.area) : "#8a8f86"), "#ffffff", .55);
+  const q = [2, 5, 8].map(m => monthName(m)).join(", ");
+  const WHEN = { weekly: "Every Sunday", monthly: "First Sunday of the month", quarterly: `Last Sunday of ${q}`, yearly: `Last Sunday of ${monthName(11)}` };
+  return h("section", { id: "rhythm", class: "rv" },
+    strip("Protocols and sampling"),
+    h("h2", {}, "Every day, every week"),
+    h("p", { class: "lede" }, "The small routines that carry the goals between reviews."),
+    h("div", { class: "rh" },
+      H && h("div", {},
+        H.chain && [h("h3", {}, H.chain.name), h("ol", { class: "proto" }, H.chain.steps.map(([t, s]) => h("li", { class: t ? "t" : "" }, h("time", {}, t || ""), h("span", {}, s))))],
+        H.swap && [h("h3", {}, "Swaps"), h("ul", { class: "swaps" }, H.swap.map(t => h("li", {}, t)))],
+        H.rules && h("p", { class: "hand" }, H.rules)),
+      W && h("figure", {},
+        h("div", { class: "board" },
+          h("p", { class: "b-title" }, "My 168 hours"),
+          W.note && h("p", { class: "b-note" }, W.note),
+          h("ol", { class: "sum" }, W.parts.map((p, i) => h("li", { "--c": chalkOf(p) }, h("span", { class: "op" }, i ? "+" : ""), h("span", { class: "n" }, String(p.hours)), h("span", { class: "nm" }, p.name)))),
+          h("p", { class: "total" }, h("span", { class: "op" }, "="), h("span", { class: "n" }, String(hours)), h("span", { class: "nm" }, hours === 168 ? "hours. Checks out." : "hours, not 168")),
+          h("div", { class: "bar" }, W.parts.map(p => h("i", { style: `flex:${p.hours}`, "--c": chalkOf(p) })))),
+        cap("fig", "One week, summed on the board.")),
+      R && h("div", {},
+        h("h3", {}, "Reviews"),
+        h("ul", { class: "revs" }, Object.entries(R).map(([k, [time, what]]) => h("li", {},
+          h("div", {}, h("b", {}, k[0].toUpperCase() + k.slice(1)), h("span", { class: "tm" }, time)),
+          h("div", {}, what, WHEN[k] && h("span", { class: "wh" }, WHEN[k]))))),
+        h("p", { class: "revs-next" }, "Next monthly review: ", h("b", {}, fmt(next, { weekday: "long", month: "long", day: "numeric" }))))));
+}
+
+/* A fountain pen, drawn like a figure in an old catalogue */
+const penSVG = () => svgNode(`<svg class="pen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 60" aria-hidden="true">
+  <rect x="8" y="17" width="226" height="26" rx="13" fill="${C.ink}"/><path d="M24 23H206" stroke="${C.paper}" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+  <rect x="150" y="17" width="7" height="26" fill="#b8913a"/><rect x="161" y="17" width="2.5" height="26" fill="#b8913a"/>
+  <path d="M40 13H132Q138 13 138 17V19H44Q36 19 36 15Q36 13 40 13Z" fill="#b8913a"/><circle cx="40" cy="16" r="4" fill="#b8913a"/>
+  <path d="M234 19L272 23.5V36.5L234 41Z" fill="#2c3a55"/><path d="M240 24H266M240 36H266" stroke="${C.paper}" stroke-opacity=".25"/>
+  <path d="M271 23C292 22.5 314 26 338 30C314 34 292 37.5 271 37Z" fill="#c9a24a" stroke="${C.ink}" stroke-width="1.1"/>
+  <path d="M300 30H338" stroke="${C.ink}" stroke-width="1.1"/><circle cx="298" cy="30" r="2.4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1"/>
+  <path d="M280 26.5Q286 30 280 33.5" fill="none" stroke="${C.ink}" stroke-width=".8"/>
+</svg>`);
+
+function closingSection() {
+  if (!P.keep && !P.closing) return null;
+  return h("footer", { id: "closing", class: "rv" },
+    strip("Held constant"),
+    P.keep && [h("h2", {}, "Keep strong"), h("p", { class: "lede" }, "No big goal for these this year. They stay where they are."),
+      h("ul", { class: "keep" }, P.keep.map(([area, line]) => h("li", { "--c": areaColor(area) }, h("strong", {}, area), h("span", {}, line))))],
+    P.closing && h("div", { class: "result" }, h("div", {}, h("p", { class: "rk" }, "Result"), h("p", { class: "res" }, P.closing)), penSVG(), h("i", { class: "qed", "aria-hidden": "true" })),
+    h("div", { class: "sign" },
+      h("div", {}, h("span", {}, "Signed"), P.person && h("b", { class: "hand" }, P.person)),
+      h("div", {}, h("span", {}, "Date"), h("b", {}, fmt(new Date(Y, 11, 31, 12), { month: "long", year: "numeric" }))),
+      h("div", {}, h("span", {}, "Witnessed"))),
+    h("div", { class: "end" }, pdfButton(), P.credit && h("p", { class: "credit" }, h("a", { href: P.credit.url }, P.credit.text))));
+}
+
+/* ===== Render ===== */
+document.title = `${P.person ? P.person + "’s " : ""}${Y}${P.word ? ": " + P.word : ""}`;
+document.querySelector("main").append(...[cover(), wheelSection(), goalsSection(), roadmapSection(), monthSection(), rhythmSection(), closingSection()].filter(Boolean));
+document.querySelectorAll(".pno").forEach((el, i) => { el.textContent = `p. ${i + 1}`; });
+reveal();
+</script>
+</body>
+</html>

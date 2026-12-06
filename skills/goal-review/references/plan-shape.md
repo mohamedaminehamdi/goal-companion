@@ -1,6 +1,6 @@
 # The plan data block
 
-Every Goal Companion skill reads and writes one JavaScript object, `PLAN`, kept inside the person's overview page (`my-<year>.html`, made from the `year-overview` template). The page draws everything from it. This file is the contract between the skills.
+Every Goal Companion skill reads and writes one JavaScript object, `PLAN`, kept inside the person's overview page (`my-<year>.html`, designed for them by the `year-overview` skill). The page draws everything from it. This file is the contract between the skills.
 
 ## Where the plan lives
 
@@ -35,7 +35,7 @@ const PLAN = {
   wheel: {
     note: "Satisfaction from 1 to 10, December 2026.",
     areas: [                       // 6 to 12 life areas, in wheel order
-      { name: "Health", score: 4, target: 7 }   // target optional; color optional (hex)
+      { name: "Health", score: 4, target: 7 }   // target optional: where they aim by December (a 10 sits on the rim); color optional (hex)
     ]
   },
 
@@ -45,7 +45,7 @@ const PLAN = {
   ],
 
   theme: {                         // optional
-    name: "Steady",
+    name: "Something new each month",   // differs from `word`, or labels just repeat it
     line: "What the theme means in practice.",
     months: ["12 short labels", "one per month", "..."]  // a small new experience each month
   },
@@ -55,8 +55,8 @@ const PLAN = {
   ],
 
   dates: [                         // key moments; review dates are added automatically
-    { date: "2027-05-10", text: "10K race", goal: "health" },   // or theme: true
-    { date: "2027-09-01", text: "Course starts", when: true }   // when: true = month is known, day isn't
+    { date: "2027-05-10", text: "10K race", goal: "health" },   // or theme: true; if a date is both, pick the goal
+    { date: "2027-09-01", text: "Course starts", when: true }   // when: true = month is known, day isn't; use the 15th
   ],
 
   focus: {                         // the month being planned; month-plan replaces it each month
@@ -85,7 +85,7 @@ const PLAN = {
     weekly: ["15 min", "Score the week, plan the next."],
     monthly: ["45 min", "Score the month, set the next month's goals."],
     quarterly: ["2 hours", "Keep, adjust or drop. Pick the next season's three."],
-    yearly: ["Half a day", "The whole year, then the next one."]
+    yearly: ["half a day", "The whole year, then the next one."]
   },
 
   keep: [["Family", "One line: keep it strong, no big goal"]],   // maintenance areas

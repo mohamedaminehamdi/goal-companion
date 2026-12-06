@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My year</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 2l7 12H1z%22 fill=%22%23b0382a%22/%3E%3C/svg%3E">
+<!--
+  Goal Companion: a year overview, designed for one person.
+  Concept: her own old paper hiking map, read at first light after a night shift.
+  Keep working: the PLAN block (other skills read and write it), the KIT helpers,
+  and the intent of the print rules (one A4 landscape page per section, nothing blurred).
+  No external requests of any kind: no web fonts, images, scripts or analytics.
+-->
+<style>
+/* ===== STYLE: an old 1:25 000 paper map, ridge and meadow colors ===== */
+:root {
+  --paper: #f2ebdb; --paper-2: #e8dfc7; --ink: #23282c; --muted: #575349;
+  --line: #c8a57f; --line-2: #a3764b; --red: #b0382a; --lake: #2d6a87; --sign: #e8b742; --post: #6c5f50;
+  --display: Didot, "Bodoni 72", "Bodoni MT", "Big Caslon", serif;
+  --label: "Avenir Next Condensed", "DIN Condensed", Bahnschrift, "Arial Narrow", sans-serif-condensed, sans-serif;
+  --text: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --hand: "Bradley Hand", "Segoe Print", "Comic Neue", cursive;
+  --px: clamp(1.4rem, 6vw, 6rem);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 1.0625rem/1.55 var(--text);
+  background-color: var(--paper);
+  /* the kilometric grid printed on the map */
+  background-image: linear-gradient(rgba(45,106,135,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(45,106,135,.075) 1px, transparent 1px);
+  background-size: 160px 160px; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+h2 { font: 400 clamp(2.4rem, 4.4vw, 4rem)/1 var(--display); letter-spacing: -.01em; margin-bottom: .9rem; }
+h3 { font: 600 1.15rem/1.2 var(--label); letter-spacing: .02em; margin: 0 0 .6rem; }
+p { margin: 0 0 .8rem; max-width: 62ch; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+.muted { color: var(--muted); }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 46ch; }
+
+/* Each section is one map sheet: neatline, graduated border, inner line */
+.sheet { position: relative; padding: clamp(3rem, 5.5vw, 5rem) var(--px); overflow: hidden; }
+.sheet::after { content: ""; position: absolute; inset: 10px; pointer-events: none; border: 1px solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 56px, transparent 56px 112px) top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 56px, transparent 56px 112px) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(180deg, var(--ink) 0 56px, transparent 56px 112px) left / 5px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--ink) 0 56px, transparent 56px 112px) right / 5px 100% no-repeat; }
+.sheet::before { content: ""; position: absolute; inset: 16px; border: 1px solid var(--ink); pointer-events: none; }
+.kicker { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font: 500 .95rem/1.3 var(--label); letter-spacing: .04em; color: var(--muted); margin: 0 0 1rem; }
+.kicker b { color: var(--red); font-weight: 600; }
+
+button { font: 600 .95rem/1 var(--label); letter-spacing: .04em; padding: .7rem 1.1rem; border: 1.5px solid var(--ink);
+  background: var(--paper); color: var(--ink); border-radius: 2px; cursor: pointer; }
+button:hover { background: var(--ink); color: var(--paper); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.chip { display: inline-block; width: .7rem; height: 1.15rem; background: var(--c); border-radius: 1px; vertical-align: -.2rem; margin-right: .45rem; flex: none; }
+
+/* 1. Cover: the whole sheet is the map; the title sits in a cartouche, like an old map */
+#cover { min-height: 100vh; display: flex; align-items: center; padding-top: 4rem; padding-bottom: 4rem; }
+#cover .map { position: absolute; inset: 17px; }
+#cover .map svg { display: block; width: 100%; height: 100%; }
+#cover .title { position: relative; z-index: 1; background: var(--paper); border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px;
+  padding: 2.4rem 2.6rem 2.2rem; width: min(100%, 35rem); }
+#cover h1 { font: 400 clamp(4.4rem, 10vw, 9.6rem)/.86 var(--display); letter-spacing: -.02em; margin: 0 0 1.3rem -.04em; }
+#cover .tagline { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; max-width: 26ch; margin-bottom: 1.8rem; }
+#cover .act { margin: 1.8rem 0 0; }
+.legend { display: grid; gap: .55rem; font: 500 .95rem/1.2 var(--label); letter-spacing: .03em; margin-bottom: 1.8rem; }
+.legend span { display: flex; align-items: center; gap: .7rem; }
+.legend svg { flex: none; }
+.scale { width: min(100%, 300px); }
+.scale .bar { display: grid; grid-template-columns: repeat(12, 1fr); height: 7px; border: 1px solid var(--ink); }
+.scale .bar i:nth-child(odd) { background: var(--ink); }
+.scale .ends { display: flex; justify-content: space-between; font: 500 .85rem/1.6 var(--label); color: var(--muted); }
+
+/* 2. The wheel: a summit orientation table */
+#start { display: grid; grid-template-columns: minmax(16rem, 34fr) minmax(0, 66fr); gap: 3rem; align-items: center; }
+#start .wheel svg { display: block; width: min(100%, 760px); height: auto; margin: 0 auto; }
+.key { display: grid; gap: .6rem; margin: 1.4rem 0 1.6rem; font-size: .98rem; }
+.key div { display: flex; gap: .8rem; align-items: center; }
+.key svg { flex: none; }
+.climbs { border-top: 1px solid var(--ink); margin-bottom: 1.6rem; max-width: 22rem; }
+.climbs li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .45rem 0; font: 500 1.05rem/1.2 var(--label); }
+.climbs b { font-weight: 600; }
+.climbs .to { color: var(--red); font-weight: 600; }
+
+/* 3. Goals: a trail signpost */
+#goals { display: grid; grid-template-columns: minmax(16rem, 32fr) minmax(0, 68fr); gap: 3rem 4rem; align-items: start; }
+.side { border: 1.5px solid var(--ink); background: #fbf7ee; padding: 1.1rem 1.2rem 1rem; margin-top: 1.8rem; max-width: 24rem; }
+.side .gr { display: block; width: 34px; height: 14px; margin-bottom: .7rem; background: linear-gradient(#fff 0 50%, var(--red) 50% 100%); border: 1px solid #d8cfbd; }
+.side p { margin: 0; }
+.post { position: relative; padding: 0 0 2.4rem; }
+.post::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 18px; background: var(--post); }
+.plate { position: relative; display: inline-flex; gap: .8rem; align-items: baseline; margin-left: 8px; background: #fbf7ee; border: 1.5px solid var(--ink); padding: .45rem .9rem; font: 600 1.05rem/1.1 var(--label); letter-spacing: .03em; }
+.plate span { color: var(--muted); font-weight: 500; }
+.signs { display: grid; gap: 1.1rem; margin-top: 1.2rem; }
+.sign { position: relative; margin-right: 46px; background: var(--sign); color: #1d1f1c; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 0 1.2rem; align-items: center; padding: .9rem 1rem .9rem 0; min-height: 6.2rem; }
+.sign .arrow { position: absolute; right: -45px; top: 0; height: 100%; width: 46px; }
+.sign .bz { align-self: stretch; background: var(--c); }
+.sign .lab { font: 600 .9rem/1.2 var(--label); letter-spacing: .05em; margin: 0 0 .15rem; }
+.sign h3 { font: 700 clamp(1.35rem, 2vw, 1.75rem)/1.08 var(--label); letter-spacing: 0; margin: 0 0 .25rem; }
+.sign p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.sign .when { text-align: right; font: 700 1.35rem/1 var(--label); white-space: nowrap; }
+.sign .when small { display: block; font: 500 .8rem/1.4 var(--label); letter-spacing: .05em; }
+
+/* 4. The year: the race roadbook profile */
+.road { overflow-x: auto; margin: 0 0 1.4rem; -webkit-overflow-scrolling: touch; }
+.road-in { min-width: 880px; }
+.road svg { display: block; width: 100%; height: auto; }
+.trips { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+.trips li { padding: .45rem .4rem 0; border-left: 1px dotted var(--line-2); font: 500 .85rem/1.25 var(--label); color: var(--muted); }
+.trips li:first-child { border-left: 0; }
+.trips-cap { font: 600 .85rem/1 var(--label); letter-spacing: .05em; color: var(--lake); margin: .9rem 0 0; }
+.stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 1.6rem; }
+.stage { padding: 0 1.1rem 0 1rem; border-left: 1.5px dashed var(--ink); }
+.stage:first-child { border-left: 0; padding-left: 0; }
+.stage .sn { font: 500 .85rem/1.2 var(--label); letter-spacing: .05em; color: var(--muted); margin: 0; }
+.stage h3 { font: 400 1.9rem/1.1 var(--display); margin: .1rem 0 .5rem; }
+.stage li { display: flex; gap: .1rem; font-size: .95rem; line-height: 1.35; margin-bottom: .45rem; }
+.stage li b { font: 600 .95rem/1.35 var(--label); margin-right: .3rem; white-space: nowrap; }
+.checks { columns: 3 14rem; column-gap: 2rem; }
+.checks li { display: flex; gap: .6rem; align-items: baseline; break-inside: avoid; font-size: .95rem; line-height: 1.3; padding: .22rem 0; }
+.cp { flex: none; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; font: 700 .78rem/1 var(--label); background: var(--c); color: var(--t); border: 1.5px solid var(--b, var(--c)); }
+.checks .d { font: 600 .95rem/1.3 var(--label); min-width: 3.6rem; }
+
+/* 5. The month: a route card */
+#month .card { display: grid; grid-template-columns: minmax(15rem, 30fr) minmax(0, 38fr) minmax(0, 32fr); gap: 2.4rem 3rem; border-top: 2px solid var(--ink); padding-top: 1.6rem; }
+#month h2 { margin: 0 0 .6rem; }
+#month h2 .mn { display: block; font-size: clamp(3.6rem, 7vw, 6.2rem); line-height: .9; }
+#month h2 .mt { display: block; font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin-top: .6rem; color: var(--red); }
+.cal { display: grid; grid-template-columns: repeat(7, 2.1rem); gap: .15rem; margin-top: 1.2rem; font: 500 .9rem/2.1rem var(--label); text-align: center; }
+.cal .wd { color: var(--muted); font-size: .78rem; line-height: 1.6rem; }
+.cal .sun { background: rgba(176,56,42,.12); }
+.cal .mark { outline: 2px solid var(--red); outline-offset: -3px; border-radius: 50%; font-weight: 700; }
+.cal-key { font: 500 .85rem/1.4 var(--label); color: var(--muted); margin-top: .6rem; }
+.steps { counter-reset: s; display: grid; gap: .9rem; margin-bottom: 1.8rem; }
+.steps li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; align-items: start; font-size: 1.06rem; line-height: 1.45; }
+.steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 2px solid var(--red); border-radius: 50%; font: 700 1rem/1 var(--label); color: var(--red); }
+.steps b, .also b { display: block; font: 600 .85rem/1.3 var(--label); letter-spacing: .05em; color: var(--muted); }
+.also li { margin-bottom: .7rem; font-size: 1rem; line-height: 1.45; display: flex; }
+.pack li { position: relative; padding-left: 1.7rem; margin-bottom: .55rem; line-height: 1.4; }
+.pack li::before { content: ""; position: absolute; left: 0; top: .2rem; width: .95rem; height: .95rem; border: 1.5px solid var(--ink); }
+.pack.habits li::before { border-radius: 50%; border-color: var(--red); background: rgba(176,56,42,.14); }
+.pack { margin-bottom: 1.6rem; }
+.next { border-top: 1px solid var(--ink); padding-top: .9rem; margin-top: 1.8rem; font: 500 1.02rem/1.4 var(--label); max-width: none; }
+
+/* 6. Rhythm: the way down after a shift, blazes, the week as a scale bar */
+#rhythm .cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 2.6rem 3.4rem; margin-bottom: 2.4rem; }
+.descent { position: relative; display: grid; gap: .85rem; }
+.descent li { display: grid; grid-template-columns: 3.4rem 1rem 1fr; gap: .7rem; align-items: start; line-height: 1.4; position: relative; }
+.descent .tm { font: 700 1rem/1.4 var(--label); text-align: right; }
+.descent .dot { width: 1rem; height: 1rem; margin-top: .2rem; border-radius: 50%; border: 2.5px solid var(--red); background: var(--paper); position: relative; z-index: 1; }
+.descent li:last-child .dot { background: var(--red); }
+.descent::before { content: ""; position: absolute; left: calc(3.4rem + .7rem + .5rem - 1.5px); top: .6rem; bottom: .9rem; width: 3px; background: var(--red); }
+.swaps li { margin-bottom: .55rem; line-height: 1.4; }
+.swaps b { font-weight: 600; }
+.swaps s { color: var(--muted); text-decoration-thickness: 1px; }
+.rule { font: italic 400 1.2rem/1.4 var(--display); margin-top: 1rem; border-left: 3px solid var(--sign); padding-left: .9rem; }
+.blazes li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .8rem; margin-bottom: .7rem; line-height: 1.35; }
+.blazes b { font: 600 1rem/1.35 var(--label); }
+.blaze { width: 1.5rem; display: grid; align-self: start; margin-top: .2rem; border: 1px solid rgba(35,40,44,.25); }
+.blaze i { display: block; height: .45rem; }
+.week .bar { display: flex; height: 2.6rem; border: 1.5px solid var(--ink); }
+.week .bar span { background: var(--c); color: var(--t); font: 600 .85rem/1.1 var(--label); display: flex; align-items: center; padding: 0 .4rem; overflow: hidden; white-space: nowrap; border-right: 1px solid var(--paper); }
+.week .bar span:last-child { border-right: 0; }
+.ticks { position: relative; height: 1.7rem; font: 500 .8rem/1 var(--label); color: var(--muted); }
+.ticks span { position: absolute; top: 0; transform: translateX(-50%); padding-top: .45rem; }
+.ticks span::before { content: ""; position: absolute; top: 0; left: 50%; height: .35rem; border-left: 1px solid var(--ink); }
+.wk-key { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; font-size: .95rem; margin-top: .3rem; }
+.wk-key li { display: flex; align-items: center; white-space: nowrap; }
+.wk-key b { font: 600 .95rem/1 var(--label); padding-left: .4rem; }
+
+/* 7. Keep strong and the summit register */
+#closing { --in: 17px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.4rem 4rem; padding-bottom: var(--in); }
+#closing .keep li { display: grid; grid-template-columns: .7rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+#closing .keep li .chip { width: .7rem; height: 100%; margin: 0; }
+#closing .keep b { display: block; font: 600 1.05rem/1.3 var(--label); }
+.register { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 1rem 2rem; align-items: end; }
+.register .lab { font: 500 .9rem/1 var(--label); letter-spacing: .05em; color: var(--muted); margin-bottom: 1rem; }
+.register blockquote { margin: 0; font: italic 400 clamp(1.7rem, 2.9vw, 2.6rem)/1.22 var(--display); }
+.register .sig { font: 400 1.6rem/1 var(--hand); color: var(--lake); margin-top: 1rem; }
+.register svg { width: 150px; height: auto; display: block; }
+.ridge { grid-column: 1 / -1; margin: 0 calc(var(--in) - var(--px)); }
+.ridge svg { display: block; width: 100%; height: auto; }
+.end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-bottom: -1.4rem; }
+.end a { font: 500 .95rem/1 var(--label); letter-spacing: .04em; color: var(--muted); }
+
+/* Phone: one column, wide graphics scroll in their own box */
+@media screen and (max-width: 820px) {
+  #cover, #start, #goals, #closing, #month .card, #rhythm .cols, .register { grid-template-columns: minmax(0, 1fr); }
+  #cover { min-height: 0; display: block; padding: 10px 1.4rem 2.4rem; }
+  #cover .map { position: relative; inset: auto; height: 440px; margin: 0 calc(10px - 1.4rem); }
+  #cover .title { padding: 1.6rem 1.4rem; margin-top: -3rem; }
+  .week .bar span { font-size: 0; padding: 0; }
+  .register svg { width: 96px; justify-self: end; margin-top: -4.5rem; }
+  .ridge svg { height: 110px; }
+  .stages { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .stage, .stage:first-child { border-left: 0; border-top: 1.5px dashed var(--ink); padding: .9rem 0 0; }
+  .sheet::after { inset: 6px; background-size: 100% 3px, 100% 3px, 3px 100%, 3px 100%; }
+  .sheet::before { inset: 10px; }
+  .sign { grid-template-columns: 10px minmax(0, 1fr); margin-right: 30px; }
+  .sign .arrow { right: -29px; width: 30px; }
+  .sign .when { grid-column: 2; text-align: left; margin-top: .5rem; }
+  .post::before { left: 18px; }
+  #closing { --in: 10px; }
+}
+
+/* ===== Motion: only on screen, only when it's welcome ===== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rv { transition: opacity .9s ease, transform .9s ease; }
+  .js .rv:not(.in) { opacity: 0; transform: translateY(14px); }
+  /* The one moment: the map draws itself, then the red pen climbs to the top */
+  #cover .ct { stroke-dasharray: 1; animation: draw 1.7s cubic-bezier(.3,.5,.2,1) both; animation-delay: calc(var(--k) * 75ms); }
+  #cover .tint, #cover .late { animation: fade 1.4s ease both; animation-delay: calc(.5s + var(--k, 0) * 90ms); }
+  #cover .route { stroke-dasharray: 1; animation: draw 2.4s 1.8s cubic-bezier(.5,.1,.3,1) both; }
+  #cover .top { animation: fade .8s 4s ease both; }
+  #cover .title > * { animation: rise 1s ease both; animation-delay: calc(.15s + var(--i, 0) * .12s); }
+  /* the one quiet loop: steam from the thermos cup */
+  .steam path { animation: steam 6s ease-in-out infinite; }
+  .steam path:nth-child(2) { animation-delay: 2s; }
+  .steam path:nth-child(3) { animation-delay: 4s; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== Print: keep the intent of these rules whatever the design ===== */
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body { background-color: var(--paper); }
+  html { font-size: 13.5px; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* PDF viewers draw blur, shadows and masks as solid boxes */
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important;
+    text-shadow: none !important; filter: none !important; backdrop-filter: none !important; }
+  button, .no-print { display: none !important; }
+  /* One section per page. A4 landscape is 210mm tall; 100vh rounds over it. */
+  main > * { min-height: 209mm; height: 209mm; padding: 15mm 18mm; break-after: page; break-inside: avoid; border: 0; }
+  main > :last-child { break-after: auto; }
+  .rv { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .sheet::after { inset: 5mm; }
+  .sheet::before { inset: 7mm; }
+  /* Print engines may report a narrow page: force wide layouts here with !important */
+  #cover { display: flex !important; padding: 15mm 18mm !important; }
+  #cover .map { position: absolute !important; inset: 7mm !important; height: auto !important; margin: 0 !important; }
+  #cover .title { width: 120mm !important; padding: 9mm 10mm !important; }
+  #cover h1 { font-size: 112px !important; }
+  #start, #goals { align-content: center !important; }
+  #month, #rhythm { display: flex !important; flex-direction: column; justify-content: center; }
+  #start { grid-template-columns: 34fr 66fr !important; }
+  #start .wheel svg { width: 168mm !important; }
+  #goals { grid-template-columns: 30fr 70fr !important; }
+  .sign { min-height: 0 !important; padding: .7rem 1rem .7rem 0 !important; grid-template-columns: 12px minmax(0, 1fr) auto !important; margin-right: 46px !important; }
+  .sign .arrow { right: -45px !important; width: 46px !important; }
+  .sign .when { grid-column: auto !important; text-align: right !important; margin: 0 !important; }
+  .signs { gap: .8rem !important; }
+  #year h2, #rhythm h2 { font-size: 2.6rem !important; margin-bottom: .4rem !important; }
+  #year .lede { margin-bottom: .6rem !important; max-width: none !important; }
+  .road { overflow: visible !important; margin-bottom: .8rem !important; }
+  .road-in { min-width: 0 !important; }
+  .stages { grid-template-columns: repeat(4, 1fr) !important; margin-bottom: .8rem !important; }
+  .stage { border-left: 1.5px dashed var(--ink) !important; border-top: 0 !important; padding: 0 .8rem 0 .8rem !important; }
+  .stage:first-child { border-left: 0 !important; padding-left: 0 !important; }
+  .checks { columns: 4 !important; }
+  .checks li { padding: .1rem 0 !important; }
+  #month .card { grid-template-columns: 30fr 38fr 32fr !important; }
+  #rhythm .cols { grid-template-columns: 1.15fr 1fr 1fr !important; margin-bottom: 1.4rem !important; }
+  #closing { grid-template-columns: 1fr 1.25fr !important; }
+  .register { grid-template-columns: minmax(0, 1fr) 130px !important; }
+  #closing { --in: 7mm; padding-bottom: 7mm !important; grid-template-rows: auto 1fr auto; }
+  .end { align-self: end; }
+  .ridge svg { height: 64mm; }
+}
+</style>
+</head>
+<body>
+<main></main>
+
+<script>
+/* ===== PLAN: the person's data. Field reference: references/plan-shape.md ===== */
+const PLAN = {
+  year: 2027,
+  locale: "en-US",
+  person: "Lina",
+  word: "Ascent",
+  tagline: "A steady, strong year, climbed one first light at a time.",
+
+  wheel: {
+    note: "Satisfaction from 1 to 10, December 2026.",
+    areas: [
+      { name: "Health", score: 6, target: 8 }, { name: "Work", score: 5, target: 7 }, { name: "Finances", score: 4, target: 7 },
+      { name: "Family", score: 7 }, { name: "Friends", score: 6 }, { name: "Romance", score: 5 },
+      { name: "Creativity", score: 3 }, { name: "Learning", score: 5, target: 7 }, { name: "Fun", score: 6 },
+      { name: "Spirit", score: 7 }
+    ]
+  },
+
+  goals: [
+    { id: "race", area: "Health", label: "Trail", title: "Finish my first 50 km",
+      line: "Across the line in September, strong and uninjured." },
+    { id: "money", area: "Finances", title: "Car paid, cushion saved",
+      line: "The car loan gone, and three months of costs set aside." },
+    { id: "days", area: "Work", label: "Day shifts", title: "Charge nurse on days",
+      line: "Leading a day shift, with night shifts behind me." },
+    { id: "italian", area: "Learning", label: "Italian", title: "Italian for the huts",
+      line: "Enough to order, ask the way and chat at every rifugio." }
+  ],
+
+  theme: {
+    name: "Ascent",
+    line: "Something new each month, and one big trip: hut to hut across the Dolomites, in Italian.",
+    months: ["Snowshoes at sunrise", "Italian cooking night", "Old-map hunt at the flea market", "Climbing gym class",
+             "First via ferrata", "Lake swim at dawn", "Dolomites hut trek", "Bilberries on the ridge",
+             "Thermal baths after the race", "Larch walk in gold", "Draw my own map", "Letter to next year"]
+  },
+
+  /* At most three big goals per season. */
+  seasons: [
+    { name: "Base", goals: [["race", "Easy miles, sleep first"], ["money", "Budget and extra loan payments"], ["days", "Ask for the charge-nurse course"]] },
+    { name: "Climb", goals: [["race", "Long runs up to 30 km"], ["days", "Charge-nurse course"], ["italian", "Lessons and a tandem partner"]] },
+    { name: "Summit", goals: [["italian", "The hut trek, in Italian"], ["race", "The 50 km in September"], ["money", "Last car payment"]] },
+    { name: "Steady", goals: [["days", "First day shifts in charge"], ["money", "Three months saved"]] }
+  ],
+
+  /* Review dates are added automatically. "when: true" marks a date that isn't fixed yet. */
+  dates: [
+    { date: "2027-01-03", text: "Kickoff" },
+    { date: "2027-04-12", when: true, text: "Charge-nurse course", goal: "days" },
+    { date: "2027-05-16", text: "25 km tune-up race", goal: "race" },
+    { date: "2027-07-10", when: true, text: "Dolomites hut trek", goal: "italian" },
+    { date: "2027-08-05", text: "Last car payment", goal: "money" },
+    { date: "2027-09-11", text: "50 km race day", goal: "race" },
+    { date: "2027-10-11", when: true, text: "First day shift in charge", goal: "days" },
+    { date: "2027-12-01", when: true, text: "Three months saved", goal: "money" }
+  ],
+
+  /* The month being planned now */
+  focus: {
+    month: 0,
+    title: "Build the base",
+    line: "Sleep first, then easy miles, a budget and the first Italian words.",
+    goals: [
+      ["race", "Four easy dawn runs a week, mostly on the flat lake path."],
+      ["money", "A budget from December’s spending, and an extra loan payment set up."],
+      ["days", "Tell my manager I want days, and ask about the charge-nurse course."]
+    ],
+    also: [
+      ["italian", "Ten minutes of Italian a day, on the bus home."],
+      ["theme", "Snowshoes at sunrise, with a thermos at the top."]
+    ],
+    starts: ["The wind-down after every night shift", "Ten minutes of Italian on the bus home"],
+    oneoffs: ["Blackout curtains and a fan for day sleep", "Automatic transfer to savings on payday", "Race entry paid and in the calendar"],
+    next: "Next: the monthly review on Sunday, February 7. Score January, then set February."
+  },
+
+  habits: {
+    chain: { name: "After every night shift", steps: [
+      ["07:30", "Handover done, the shift left at the door"], ["", "Run or walk in the first light, an hour at most"],
+      ["", "Shower and a light breakfast, no coffee"], ["", "Phone on silent, in the kitchen"],
+      ["09:30", "Blackout curtains, earplugs, asleep"] ] },
+    swap: ["Herbal tea instead of coffee after 3 a.m.", "A packed meal instead of the vending machine", "My thermos instead of café coffee"],
+    rules: "One or two new habits at a time. Never miss twice. Sleep comes before miles."
+  },
+
+  week: {
+    note: "Estimated, on a three-night-shift week.",
+    parts: [
+      { name: "Sleep", hours: 56, color: "#39415e" },
+      { name: "Night shifts", hours: 36, area: "Work" },
+      { name: "Commute and wind-down", hours: 7, color: "#8a7fa8" },
+      { name: "Trail running", hours: 8, area: "Health" },
+      { name: "Italian", hours: 3, area: "Learning" },
+      { name: "Family and friends", hours: 14, area: "Family" },
+      { name: "Everything else", hours: 44, color: "#ddd3bb" }
+    ]
+  },
+
+  reviews: {
+    weekly: ["15 min", "Score the week, plan the next."],
+    monthly: ["45 min", "Score the month, set the next month’s goals."],
+    quarterly: ["2 hours", "Keep, adjust or drop. Pick the next season’s three."],
+    yearly: ["Half a day", "The whole year, then the next one."]
+  },
+
+  keep: [
+    ["Family", "Sunday lunch with my parents, twice a month"],
+    ["Friends", "A run or a drink with the ward crew every month"],
+    ["Spirit", "A quiet minute at every summit, thermos in hand"]
+  ],
+  closing: "It’s December 2027, and this was a great year because I climbed steadily, slept well, and still had coffee left at the top.",
+  credit: { text: "Made with Goal Companion", url: "https://mohamedaminehamdi.github.io/goal-companion/" }
+};
+
+/* ===== KIT: keep these helpers working ===== */
+const P = PLAN, Y = P.year, LOC = P.locale || "en-US", F = P.focus;
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+
+/* Build elements. Text from PLAN always goes in as text, never as HTML. */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("--")) el.style.setProperty(k, v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false && kid !== "") el.append(kid);
+  return el;
+}
+/* SVG markup string to a node. Escape every PLAN value you put in it with esc(). */
+const svgNode = markup => { const t = document.createElement("template"); t.innerHTML = markup.trim(); return t.content.firstElementChild; };
+
+/* Colors */
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const mix = (hex, to, t) => "#" + rgb(hex).map((v, i) => Math.round(v * (1 - t) + rgb(to)[i] * t).toString(16).padStart(2, "0")).join("");
+const lum = hex => rgb(hex).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+/* Text color for a fill: whichever of dark or light reads better on it */
+const inkOn = (fill, dark = "#111111", light = "#ffffff") => contrast(fill, dark) >= contrast(fill, light) ? dark : light;
+
+/* Plan lookups */
+const areas = (P.wheel && P.wheel.areas) || [];
+const goal = id => (P.goals || []).find(g => g.id === id);
+const labelOf = id => id === "theme" ? (P.theme && P.theme.name) || P.word || "Theme" : goal(id) ? goal(id).label || goal(id).area : id;
+
+/* Dates and the review calendar */
+const day = s => new Date(s + "T12:00");
+const SUNDAYS = (() => { const out = []; for (const d = new Date(Y, 0, 1, 12); d.getFullYear() === Y; d.setDate(d.getDate() + 1)) if (d.getDay() === 0) out.push(new Date(d)); return out; })();
+const lastSunday = m => SUNDAYS.filter(d => d.getMonth() === m).pop();
+const firstSunday = (y, m) => { const d = new Date(y, m, 1, 12); d.setDate(1 + (7 - d.getDay()) % 7); return d; };
+const frac = d => (d - new Date(Y, 0, 1)) / (new Date(Y + 1, 0, 1) - new Date(Y, 0, 1)); /* position in the year, 0 to 1 */
+const fmt = (d, o = { month: "short", day: "numeric" }) => d.toLocaleDateString(LOC, o);
+const monthName = (m, style = "short") => new Date(Y, m, 1).toLocaleDateString(LOC, { month: style });
+const REVIEWS = {
+  weekly: SUNDAYS,                                        /* every Sunday, 15 min */
+  monthly: [...Array(12)].map((_, m) => firstSunday(Y, m)), /* first Sunday of each month, 45 min */
+  quarterly: [2, 5, 8].map(lastSunday),                    /* last Sunday of March, June, September, 2 hours */
+  yearly: lastSunday(11)                                   /* last Sunday of December, half a day */
+};
+/* Key dates from the plan plus the big reviews, sorted. kind: "goal" | "theme" | "date" | "review" */
+const allDates = () => [
+  ...(P.dates || []).map(e => ({ d: day(e.date), text: e.text, when: !!e.when, goal: e.goal, kind: e.theme ? "theme" : e.goal ? "goal" : "date" })),
+  ...REVIEWS.quarterly.map((d, i) => ({ d, text: `Q${i + 1} review`, kind: "review" })),
+  { d: REVIEWS.yearly, text: "Yearly review", kind: "review" }
+].sort((a, b) => a.d - b.d);
+
+/* Wheel geometry: you choose how it looks. Angles in degrees, 0 at the top, clockwise.
+   wheelGeometry(areas, { r0: inner radius, R: radius of a 10 }) returns
+   { rOf(score), slices: [{ name, score, target, i, a0, a1, mid, flip }], pt(r, a), sector(ri, ro, a0, a1), arc(r, a0, a1, flip) }.
+   flip is true on the bottom half: draw label arcs reversed so the text reads upright. */
+function wheelGeometry(list, { r0 = 40, R = 300 } = {}) {
+  const N = list.length || 1, step = 360 / N, rad = a => (a - 90) * Math.PI / 180;
+  const pt = (r, a) => `${(r * Math.cos(rad(a))).toFixed(2)} ${(r * Math.sin(rad(a))).toFixed(2)}`;
+  const rOf = s => r0 + (R - r0) * Math.max(0, Math.min(10, +s || 0)) / 10;
+  const sector = (ri, ro, a0, a1) => `M${pt(ro, a0)}A${ro} ${ro} 0 0 1 ${pt(ro, a1)}L${pt(ri, a1)}A${ri} ${ri} 0 0 0 ${pt(ri, a0)}Z`;
+  const arc = (r, a0, a1, flip) => flip ? `M${pt(r, a1)}A${r} ${r} 0 0 0 ${pt(r, a0)}` : `M${pt(r, a0)}A${r} ${r} 0 0 1 ${pt(r, a1)}`;
+  const slices = list.map((a, i) => { const mid = i * step, a0 = mid - step / 2, a1 = mid + step / 2; return { ...a, i, a0, a1, mid, flip: mid > 90 && mid < 270 }; });
+  return { rOf, slices, pt, sector, arc, step };
+}
+
+/* Export */
+function pdfButton(label = "Save as PDF") { const b = h("button", { type: "button", class: "no-print" }, label); b.onclick = () => window.print(); return b; }
+/* Save an <svg> as a PNG; background is the page color behind it. Fonts must be system fonts. */
+function savePNG(svg, filename, background = "#ffffff", size = 1800) {
+  const clone = svg.cloneNode(true); clone.setAttribute("width", size); clone.setAttribute("height", size);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d"); g.fillStyle = background; g.fillRect(0, 0, size, size); g.drawImage(img, 0, 0, size, size);
+    c.toBlob(b => h("a", { href: URL.createObjectURL(b), download: filename }).click());
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+}
+
+/* Reveal: adds .in to each .rv element as it scrolls into view */
+function reveal() {
+  if (STILL || !("IntersectionObserver" in window)) { document.querySelectorAll(".rv").forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+
+/* ===== SECTIONS: Lina's map ===== */
+/* Ten colors from her mountains: alpenglow, granite, larch gold, the lake, meadow,
+   alpenrose, gentian, Dolomite dawn, pine, the sky before sunrise. */
+const WHEEL_COLORS = ["#c25a3c", "#5e6e7a", "#d6a23a", "#2f6d8a", "#7a9a4a", "#c76b86", "#4f5da6", "#de8d63", "#2f5c48", "#9a86c0"];
+const C = { paper: "#f2ebdb", ink: "#23282c", muted: "#575349", line: "#c8a57f", line2: "#a3764b", red: "#b0382a", lake: "#2d6a87" };
+const FONT = { label: `"Avenir Next Condensed", "DIN Condensed", Bahnschrift, "Arial Narrow", sans-serif`, display: `Didot, "Bodoni 72", "Bodoni MT", "Big Caslon", serif` };
+/* PLAN colors go into SVG markup and color math, so only a 6-digit hex is accepted */
+const hex = c => /^#[0-9a-f]{6}$/i.test(c || "") ? c : null;
+const colorOf = name => { const i = areas.findIndex(a => a.name === name); return i < 0 ? C.muted : hex(areas[i].color) || WHEEL_COLORS[i % WHEEL_COLORS.length]; };
+const goalColor = id => id === "theme" ? C.lake : goal(id) ? colorOf(goal(id).area) : C.muted;
+const chip = c => h("span", { class: "chip", "--c": c, "aria-hidden": "true" });
+const kicker = (...rest) => h("p", { class: "kicker" }, h("b", { class: "sheetno" }), ...rest);
+
+/* Deterministic randomness, so the map is the same every time it opens */
+const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/* A smooth path through points (Catmull-Rom as cubic Beziers) */
+function smooth(pts, closed) {
+  const n = pts.length, f = v => v.toFixed(1), at = i => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return d + (closed ? "Z" : "");
+}
+
+/* 1. Cover: the map sheet. One terrain (a heightfield) gives the contours, the lake shore and the route. */
+function terrain() {
+  const W = 1500, H = 900, cs = 7.5, nx = Math.ceil(W / cs) + 5, ny = Math.ceil(H / cs) + 5, x0 = -2 * cs, y0 = -2 * cs, rnd = seeded(447);
+  const gs = (x, y, cx, cy, sx, sy, r) => { const c = Math.cos(r), s = Math.sin(r), dx = x - cx, dy = y - cy, u = dx * c + dy * s, v = -dx * s + dy * c; return Math.exp(-(u * u / (2 * sx * sx) + v * v / (2 * sy * sy))); };
+  const waves = [...Array(9)].map((_, i) => { const a = rnd() * 6.283, k = 2 * Math.PI / (70 + rnd() * 260); return { kx: k * Math.cos(a), ky: k * Math.sin(a), p: rnd() * 6.283, amp: i < 4 ? 1 : .45 }; });
+  const noise = (x, y) => waves.reduce((t, w) => t + w.amp * Math.sin(w.kx * x + w.ky * y + w.p), 0) / 4;
+  const raw = (x, y) => {
+    const m = 1500 * gs(x, y, 1010, 330, 150, 92, -.45) + 420 * gs(x, y, 1010, 330, 55, 40, -.45) + 420 * gs(x, y, 980, 430, 380, 240, -.4) + 760 * gs(x, y, 1300, 190, 120, 85, .5)
+      + 620 * gs(x, y, 760, 170, 120, 80, -.2) + 380 * gs(x, y, 870, 250, 80, 60, 0) + 520 * gs(x, y, 1270, 720, 140, 100, .7)
+      + 360 * gs(x, y, 300, 220, 170, 120, .2) + 300 * gs(x, y, 280, 760, 160, 110, -.3);
+    return m + noise(x, y) * (55 + m * .07);
+  };
+  /* Lac d'Annecy: a long trough, narrowing at its waist */
+  const A = [650, 990], Bk = [850, 640], ax = Bk[0] - A[0], ay = Bk[1] - A[1], al = Math.hypot(ax, ay);
+  const trough = (x, y) => {
+    const t = ((x - A[0]) * ax + (y - A[1]) * ay) / (al * al), d = Math.abs((x - A[0]) * ay - (y - A[1]) * ax) / al;
+    const w = 70 * (1 - .4 * Math.exp(-(((t - .5) / .13) ** 2))) * (t > .8 ? Math.max(.35, 1 - (t - .8) * 2.2) : 1);
+    return 430 * Math.exp(-((d / w) ** 2)) * (t > .78 ? Math.exp(-(((t - .78) / .16) ** 2)) : 1) * (t < -.2 ? 0 : 1);
+  };
+  let mx = -1e9;
+  const Z = new Float64Array(nx * ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = raw(x0 + i * cs, y0 + j * cs); Z[j * nx + i] = v; if (v > mx) mx = v; }
+  const base = 560, k = (2027 - base) / (mx - base);
+  const E = (x, y) => base + raw(x, y) * k - trough(x, y);
+  let top = [0, 0];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const edge = i === 0 || j === 0 || i === nx - 1 || j === ny - 1, x = x0 + i * cs, y = y0 + j * cs;
+    const v = edge ? -1e9 : base + Z[j * nx + i] * k - trough(x, y); Z[j * nx + i] = v;
+    if (!edge && (top[2] === undefined || v > top[2])) top = [x, y, v];
+  }
+  /* Marching squares, chained into closed rings (the padded edge closes them off the sheet) */
+  const lines = level => {
+    const pts = new Map(), adj = new Map();
+    const key = (i, j, d) => { const id = d + i + "_" + j; if (!pts.has(id)) { const a = Z[j * nx + i], b = d === "h" ? Z[j * nx + i + 1] : Z[(j + 1) * nx + i], t = (level - a) / (b - a); pts.set(id, d === "h" ? [x0 + (i + t) * cs, y0 + j * cs] : [x0 + i * cs, y0 + (j + t) * cs]); } return id; };
+    const link = (p, q) => { (adj.get(p) || adj.set(p, []).get(p)).push(q); (adj.get(q) || adj.set(q, []).get(q)).push(p); };
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const v = [Z[j * nx + i], Z[j * nx + i + 1], Z[(j + 1) * nx + i + 1], Z[(j + 1) * nx + i]], c = (v[0] > level) * 8 + (v[1] > level) * 4 + (v[2] > level) * 2 + (v[3] > level);
+      if (!c || c === 15) continue;
+      const T = () => key(i, j, "h"), Bo = () => key(i, j + 1, "h"), L = () => key(i, j, "v"), R = () => key(i + 1, j, "v");
+      if (c === 1 || c === 14) link(L(), Bo()); else if (c === 2 || c === 13) link(Bo(), R()); else if (c === 3 || c === 12) link(L(), R());
+      else if (c === 4 || c === 11) link(T(), R()); else if (c === 6 || c === 9) link(T(), Bo()); else if (c === 7 || c === 8) link(L(), T());
+      else if ((c === 5) === ((v[0] + v[1] + v[2] + v[3]) / 4 > level)) { link(L(), T()); link(Bo(), R()); } else { link(T(), R()); link(L(), Bo()); }
+    }
+    const seen = new Set(), rings = [];
+    for (const st of adj.keys()) {
+      if (seen.has(st)) continue;
+      const ring = []; let prev = null, cur = st;
+      while (cur && !seen.has(cur)) { seen.add(cur); ring.push(pts.get(cur)); const nxt = adj.get(cur).find(q => q !== prev && !seen.has(q)); prev = cur; cur = nxt; }
+      if (ring.length > 8) rings.push(ring.filter((_, n) => n % 2 === 0));
+    }
+    return rings;
+  };
+  /* Her route: from the head of the lake, in switchbacks that tighten as it steepens */
+  let start = Bk;
+  for (let t = .9; t < 1.5; t += .004) { const q = [A[0] + ax * t, A[1] + ay * t]; if (E(...q) > 452) { start = q; break; } }
+  const dx = top[0] - start[0], dy = top[1] - start[1], dl = Math.hypot(dx, dy), nx2 = -dy / dl, ny2 = dx / dl;
+  const route = [start, [start[0] + dx * .04 + nx2 * 20, start[1] + dy * .04 + ny2 * 20]];
+  for (let i = 1; i < 11; i++) { const u = 1 - (1 - (i + (rnd() - .5) * .35) / 11) ** 1.35, off = (i % 2 ? 1 : -1) * 52 * (1 - .6 * u) * (.7 + .6 * rnd()); route.push([start[0] + dx * u + nx2 * off, start[1] + dy * u + ny2 * off]); }
+  route.push([top[0], top[1]]);
+  /* the lake's axis, for its label */
+  const lab = [A[0] + ax * .55, A[1] + ay * .55, Math.atan2(ay, ax) * 180 / Math.PI];
+  return { W, H, lines, top, route, lab, start };
+}
+
+function coverMap() {
+  const T = terrain(), levels = [...Array(16)].map((_, i) => 500 + i * 100);
+  const ringsAt = Object.fromEntries([447, ...levels].map(l => [l, T.lines(l)]));
+  const path = rings => rings.map(r => smooth(r, true)).join("");
+  const tints = [[500, "#dfe4c0"], [1100, "#e9e0bf"], [1600, "#e3dccf"], [1900, "#f8f4ec"]];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${T.W} ${T.H}" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="${esc(`A topographic map: a red route climbs in switchbacks from the lake to a summit marked ${Y}.`)}">`;
+  const land = path(ringsAt[447]);
+  s += `<defs><clipPath id="lake"><path clip-rule="evenodd" d="M-50 -50H${T.W + 50}V${T.H + 50}H-50Z${land}"/></clipPath></defs>`;
+  s += `<rect width="${T.W}" height="${T.H}" fill="#cfe0e4"/><path d="${land}" fill="${C.paper}" fill-rule="evenodd"/>`;
+  s += tints.map(([l, c], i) => `<path class="tint" style="--k:${i}" d="${path(ringsAt[l])}" fill="${c}" fill-rule="evenodd"/>`).join("");
+  for (let x = 75; x < T.W; x += 150) s += `<path d="M${x} 0V${T.H}" stroke="${C.lake}" stroke-opacity=".2" stroke-width=".8"/>`;
+  for (let y = 0; y < T.H; y += 150) s += `<path d="M0 ${y}H${T.W}" stroke="${C.lake}" stroke-opacity=".2" stroke-width=".8"/>`;
+  s += `<g clip-path="url(#lake)" fill="none" class="late">`;
+  [[14, 12], [32, 30], [56, 54]].forEach(([o, i]) => { s += `<path d="${land}" stroke="${C.lake}" stroke-opacity=".45" stroke-width="${o}"/><path d="${land}" stroke="#cfe0e4" stroke-width="${i}"/>`; });
+  s += `</g>`;
+  levels.forEach((l, k) => { const ix = l % 500 === 0; ringsAt[l].forEach(r => { s += `<path class="ct" style="--k:${k}" pathLength="1" d="${smooth(r, true)}" fill="none" stroke="${ix ? C.line2 : C.line}" stroke-width="${ix ? 1.5 : .85}"/>`; }); });
+  s += `<path d="${land}" fill="none" stroke="${C.lake}" stroke-width="1.4"/>`;
+  s += `<text class="late" transform="translate(${T.lab[0].toFixed(0)} ${T.lab[1].toFixed(0)}) rotate(${T.lab[2].toFixed(1)})" font-family='${FONT.display}' font-style="italic" font-size="24" letter-spacing="1" fill="${C.lake}" text-anchor="middle" dy="8">Lac d’Annecy</text>`;
+  /* printed numbers on the index contours */
+  [1000, 1500].forEach(l => {
+    const r = ringsAt[l].slice().sort((a, b) => b.length - a.length)[0]; if (!r) return;
+    const i = r.findIndex(([x, y], n) => n > r.length * .35 && x > 820 && x < 1440 && y > 60 && y < 840); if (i < 1) return;
+    const [x, y] = r[i], [x2, y2] = r[(i + 1) % r.length]; let a = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI; if (a > 90) a -= 180; if (a < -90) a += 180;
+    s += `<text class="late" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})" dy="5" font-family='${FONT.label}' font-size="15" fill="${C.line2}" text-anchor="middle" paint-order="stroke" stroke="${C.paper}" stroke-width="5">${l}</text>`;
+  });
+  const route = smooth(T.route, false);
+  s += `<path class="late" d="M0 560C160 600 330 610 470 660S${(T.start[0] - 80).toFixed(0)} ${(T.start[1] + 40).toFixed(0)} ${T.start[0].toFixed(0)} ${T.start[1].toFixed(0)}" fill="none" stroke="${C.ink}" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="7 5"/>`;
+  s += `<path class="route" pathLength="1" d="${route}" fill="none" stroke="${C.paper}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85"/>`;
+  s += `<path class="route" pathLength="1" d="${route}" fill="none" stroke="${C.red}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<circle class="late" cx="${T.start[0].toFixed(1)}" cy="${T.start[1].toFixed(1)}" r="6.5" fill="${C.paper}" stroke="${C.red}" stroke-width="2.6"/>`;
+  s += `<g transform="translate(1440 92)" font-family='${FONT.label}'><path d="M0 -34L9 6L0 0L-9 6Z" fill="${C.ink}"/><path d="M0 -34L0 0L-9 6Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/><text y="28" font-size="18" font-weight="600" fill="${C.ink}" text-anchor="middle">N</text></g>`;
+  const [tx, ty] = T.top;
+  s += `<g class="top"><path d="M${tx.toFixed(1)} ${(ty - 14).toFixed(1)}l12 20h-24z" fill="${C.ink}"/>`;
+  s += `<text x="${(tx + 20).toFixed(1)}" y="${(ty + 5).toFixed(1)}" font-family='${FONT.label}' font-weight="700" font-size="28" fill="${C.ink}" paint-order="stroke" stroke="${C.paper}" stroke-width="6">${esc(Y)}</text></g>`;
+  return s + "</svg>";
+}
+
+function cover() {
+  const map = svgNode(coverMap());
+  const legend = h("div", { class: "legend" },
+    h("span", {}, svgNode(`<svg width="34" height="12" aria-hidden="true"><path d="M2 8C10 2 20 11 32 4" fill="none" stroke="${C.red}" stroke-width="3" stroke-linecap="round"/></svg>`), "My route through the year"),
+    h("span", {}, svgNode(`<svg width="34" height="16" aria-hidden="true"><path d="M17 2l8 13H9z" fill="${C.ink}"/></svg>`), `The top: December ${Y}`));
+  const scale = h("div", { class: "scale", "aria-hidden": "true" },
+    h("div", { class: "bar" }, [...Array(12)].map(() => h("i"))),
+    h("div", { class: "ends" }, h("span", {}, monthName(0)), h("span", {}, "Scale: one year"), h("span", {}, monthName(11))));
+  const kids = [
+    h("p", { class: "kicker" }, h("b", {}, `${P.person ? P.person + "’s " : ""}${Y}`), h("span", {}, h("span", { class: "sheetno" }), ", scale 1 : 365")),
+    h("h1", {}, P.word || String(Y)),
+    P.tagline && h("p", { class: "tagline" }, P.tagline),
+    legend, scale, h("p", { class: "act" }, pdfButton())
+  ].filter(Boolean);
+  kids.forEach((k, i) => k.style.setProperty("--i", i));
+  return h("header", { id: "cover", class: "sheet" }, h("div", { class: "map" }, map), h("div", { class: "title" }, kids));
+}
+
+/* 2. The wheel as a summit orientation table: every area a peak, as high as its score */
+function wheelSection() {
+  if (!areas.length) return null;
+  const r0 = 46, R = 296, G = wheelGeometry(areas, { r0, R }), lab = `font-family='${FONT.label}'`;
+  const halo = `paint-order="stroke" stroke="${C.paper}" stroke-width="6" stroke-linejoin="round"`;
+  const aria = "Wheel of life: " + areas.map(a => `${a.name} ${a.score}${a.target ? `, target ${a.target}` : ""}`).join("; ");
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-420 -420 840 840" role="img" aria-label="${esc(aria)}">`;
+  s += `<circle r="404" fill="${C.paper}"/><circle r="404" fill="none" stroke="${C.ink}" stroke-width="2"/><circle r="368" fill="none" stroke="${C.ink}" stroke-width="1.2"/>`;
+  for (let d = 0; d < 360; d += 5) if (d < 128 || d > 232) { const long = d % 30 === 0; s += `<path d="M${G.pt(368, d)}L${G.pt(long ? 384 : 376, d)}" stroke="${C.ink}" stroke-width="${long ? 1.5 : .8}"/>`; }
+  s += `<path id="bz" d="${G.arc(388, 132, 228, true)}" fill="none"/><text ${lab} font-size="18" letter-spacing="1.5" fill="${C.muted}" text-anchor="middle"><textPath href="#bz" startOffset="50%">${esc(`${P.person ? P.person + " · " : ""}where I’m starting, ${Y}`)}</textPath></text>`;
+  for (let k = 1; k <= 10; k++) s += `<circle r="${G.rOf(k)}" fill="none" stroke="${k % 5 ? C.line : C.line2}" stroke-width="${k % 5 ? 1 : 1.8}"/>`;
+  s += `<circle r="${r0}" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.2"/>`;
+  G.slices.forEach(a => {
+    const col = colorOf(a.name), shade = mix(col, "#1b1f22", .34), j = (a.i * 7 % 10) / 10;
+    const top = G.rOf(a.score), st = G.step, g = 1.1, dd = Math.min(42, (top - r0) * .5), p = (r, ang) => G.pt(r, ang);
+    const ridge = [[top - dd * (.95 + .1 * j), a.a0 + g], [top - dd * (.42 + .12 * j), a.a0 + st * (.24 + .06 * j)], [top - dd * (.6 - .1 * j), a.a0 + st * .36], [top, a.mid],
+      [top - dd * (.5 + .1 * j), a.mid + st * .16], [top - dd * (.32 + .1 * (1 - j)), a.a1 - st * .24], [top - dd * (1 + .08 * (1 - j)), a.a1 - g]];
+    const split = a.mid + st * .05, L = ridge.slice(0, 4), Rt = ridge.slice(3);
+    const lit = `M${p(r0, a.a0 + g)}${L.map(q => "L" + p(...q)).join("")}L${p(r0, split)}A${r0} ${r0} 0 0 0 ${p(r0, a.a0 + g)}Z`;
+    const dark = `M${Rt.map(q => p(...q)).join("L")}L${p(r0, a.a1 - g)}A${r0} ${r0} 0 0 0 ${p(r0, split)}Z`;
+    s += `<g><title>${esc(a.name)}: ${esc(a.score)} of 10${a.target ? `, target ${esc(a.target)}` : ""}</title><path d="${lit}" fill="${col}"/><path d="${dark}" fill="${shade}"/></g>`;
+    if (a.target) {
+      s += `<path d="${G.arc(G.rOf(a.target), a.a0 + 4, a.a1 - 4)}" fill="none" stroke="${C.red}" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+      s += `<text x="${G.pt(G.rOf(a.target), a.mid).split(" ")[0]}" y="${+G.pt(G.rOf(a.target), a.mid).split(" ")[1] + 7}" ${lab} font-weight="700" font-size="20" fill="${C.red}" text-anchor="middle" ${halo}>${esc(a.target)}</text>`;
+    }
+    const [sx, sy] = G.pt(top + 21, a.mid).split(" ").map(Number);
+    s += `<text x="${sx}" y="${sy + 10}" ${lab} font-weight="700" font-size="31" fill="${C.ink}" text-anchor="middle" ${halo}>${esc(a.score)}</text>`;
+    s += `<path id="lab${a.i}" d="${G.arc(a.flip ? 354 : 336, a.a0 + 1, a.a1 - 1, a.flip)}" fill="none"/>`;
+    s += `<text ${lab} font-size="28" font-weight="600" fill="${C.ink}" text-anchor="middle"><textPath href="#lab${a.i}" startOffset="50%">${esc(a.name)}</textPath></text>`;
+  });
+  /* the 1 to 10 scale, along the valley between the first and last peak */
+  [2, 4, 6, 8, 10].forEach(k => { const [x, y] = G.pt(G.rOf(k), -G.step / 2).split(" ").map(Number); s += `<text x="${x}" y="${y + 5}" ${lab} font-size="15" fill="${C.line2}" text-anchor="middle" ${halo}>${k}</text>`; });
+  s += "</svg>";
+  const svg = svgNode(s);
+  const save = h("button", { type: "button", class: "no-print" }, "Save the wheel as an image");
+  save.onclick = () => savePNG(svg, `wheel-${Y}.png`, C.paper);
+  const climbs = areas.filter(a => a.target);
+  const icon = m => svgNode(`<svg width="30" height="22" aria-hidden="true">${m}</svg>`);
+  return h("section", { id: "start", class: "sheet rv" },
+    h("div", {},
+      kicker("The summit table"),
+      h("h2", {}, "Where I’m starting"),
+      P.wheel.note && h("p", { class: "lede" }, P.wheel.note),
+      h("div", { class: "key" },
+        h("div", {}, icon(`<path d="M3 21V11l5-4 3 2 6-7v19z" fill="${WHEEL_COLORS[0]}"/><path d="M17 2l4 6 3-1 3 5v9H17z" fill="${mix(WHEEL_COLORS[0], "#1b1f22", .34)}"/>`), "Each area is a mountain; its summit is the score."),
+        h("div", {}, icon(`<circle cx="15" cy="11" r="9" fill="none" stroke="${C.line2}" stroke-width="1.6"/><circle cx="15" cy="11" r="4" fill="none" stroke="${C.line}"/>`), "Each contour ring is one point, from 1 to 10."),
+        climbs.length && h("div", {}, icon(`<path d="M2 11H28" stroke="${C.red}" stroke-width="2.6" stroke-dasharray="7 5"/>`), "Red dashes: where I’m climbing to this year.")),
+      climbs.length && h("ul", { class: "climbs" }, climbs.map(a => h("li", {}, h("span", {}, chip(colorOf(a.name)), h("b", {}, a.name)), h("span", {}, `${a.score} `, h("span", { class: "to" }, `to ${a.target}`))))),
+      save),
+    h("div", { class: "wheel" }, svg));
+}
+
+/* 3. The goals as a trail signpost: one yellow sign per goal */
+function goalsSection() {
+  if (!(P.goals || []).length) return null;
+  const arrival = id => (P.dates || []).filter(e => e.goal === id).map(e => ({ d: day(e.date), when: e.when })).sort((a, b) => a.d - b.d).pop();
+  return h("section", { id: "goals", class: "sheet rv" },
+    h("div", {},
+      kicker("The signpost"),
+      h("h2", {}, "The goals"),
+      h("p", { class: "lede" }, `${P.goals.length} routes from here. Each sign says where it ends.`),
+      P.theme && h("div", { class: "side" }, h("span", { class: "gr", "aria-hidden": "true" }),
+        h("h3", {}, `The theme: ${P.theme.name || P.word || ""}`), P.theme.line && h("p", {}, P.theme.line))),
+    h("div", { class: "post" },
+      h("div", { class: "plate" }, "Annecy", h("span", {}, "447 m")),
+      h("div", { class: "signs" }, P.goals.map(g => {
+        const end = arrival(g.id);
+        return h("article", { class: "sign", "--c": colorOf(g.area) },
+          h("span", { class: "bz", "aria-hidden": "true" }),
+          h("div", {}, h("p", { class: "lab" }, g.label || g.area), h("h3", {}, g.title), g.line && h("p", {}, g.line)),
+          end && h("p", { class: "when" }, h("small", {}, "by"), end.when ? fmt(end.d, { month: "long" }) : fmt(end.d)),
+          svgNode(`<svg class="arrow" viewBox="0 0 46 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L46 50L0 100z" fill="#e8b742"/></svg>`));
+      }))));
+}
+
+/* 4. The year as the profile of a race roadbook: four stages, numbered checkpoints */
+function roadmapSection() {
+  if (!(P.seasons || []).length) return null;
+  const W = 1200, top = 60, base = 236, H = 274, rnd = seeded(11), ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+  const elev = x => .1 + .74 * x + .05 * Math.sin(x * 21 + ph[0]) + .03 * Math.sin(x * 47 + ph[1]) + .015 * Math.sin(x * 103 + ph[2]);
+  const yOf = e => base - e * (base - top), lab = `font-family='${FONT.label}'`;
+  const pts = [...Array(241)].map((_, i) => [i / 240 * W, yOf(elev(i / 240))]);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc("The year as a climbing route profile, with numbered checkpoints for key dates")}">`;
+  s += `<defs><linearGradient id="hyp" x1="0" y1="${base}" x2="0" y2="${top}" gradientUnits="userSpaceOnUse">`;
+  [["#dfe4c0", 0], ["#dfe4c0", .3], ["#e9e1c1", .3], ["#e9e1c1", .6], ["#e2dbcf", .6], ["#e2dbcf", .85], ["#f6f2e9", .85], ["#f6f2e9", 1]].forEach(([c, o]) => s += `<stop offset="${o}" stop-color="${c}"/>`);
+  s += `</linearGradient></defs>`;
+  s += `<path d="${line}L${W} ${base}L0 ${base}Z" fill="url(#hyp)"/>`;
+  for (let e = .1; e < 1; e += .1) {
+    let seg = "", on = false;
+    pts.forEach(([x, y]) => { const inside = y < yOf(e) - .5; if (inside && !on) seg += `M${x.toFixed(1)} ${yOf(e).toFixed(1)}`; if (!inside && on) seg += `H${x.toFixed(1)}`; on = inside; });
+    if (on) seg += `H${W}`;
+    if (seg) s += `<path d="${seg}" stroke="${Math.round(e * 10) % 5 ? C.line : C.line2}" stroke-width="${Math.round(e * 10) % 5 ? .8 : 1.3}" fill="none"/>`;
+  }
+  [0, 1, 2, 3].forEach(q => {
+    const x0 = frac(new Date(Y, q * 3, 1)) * W;
+    if (q) s += `<path d="M${x0} 0V${base}" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+  });
+  s += `<path d="${line}" fill="none" stroke="${C.red}" stroke-width="3.2" stroke-linejoin="round"/>`;
+  s += `<path d="M0 ${base}H${W}" stroke="${C.ink}" stroke-width="1.5"/>`;
+  for (let m = 0; m < 12; m++) {
+    const x0 = frac(new Date(Y, m, 1)) * W, x1 = frac(new Date(Y, m + 1, 1)) * W;
+    s += `<path d="M${x0} ${base}v8" stroke="${C.ink}"/><text x="${(x0 + x1) / 2}" y="${base + 28}" ${lab} font-size="17" font-weight="500" fill="${C.ink}" text-anchor="middle">${esc(monthName(m))}</text>`;
+  }
+  const dates = allDates();
+  const style = e => e.kind === "review" ? { c: C.paper, t: C.ink, b: C.ink } : e.kind === "date" ? { c: C.ink, t: "#ffffff", b: C.ink } : { c: goalColor(e.kind === "theme" ? "theme" : e.goal), t: "", b: "" };
+  dates.forEach((e, i) => {
+    const st = style(e), fill = st.c, tc = st.t || inkOn(fill, C.ink), x = Math.max(16, Math.min(W - 16, frac(e.when ? new Date(e.d.getFullYear(), e.d.getMonth(), 15) : e.d) * W));
+    const y = yOf(elev(x / W));
+    s += `<path d="M${x.toFixed(1)} ${(y - 14).toFixed(1)}V${(y - 34).toFixed(1)}" stroke="${C.ink}" stroke-width="1.2"/>`;
+    s += `<circle cx="${x.toFixed(1)}" cy="${(y - 46).toFixed(1)}" r="13" fill="${fill}" stroke="${st.b || fill}" stroke-width="1.8"/>`;
+    s += `<text x="${x.toFixed(1)}" y="${(y - 41).toFixed(1)}" ${lab} font-size="14" font-weight="700" fill="${tc}" text-anchor="middle">${i + 1}</text>`;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${C.paper}" stroke="${C.ink}" stroke-width="1.6"/>`;
+  });
+  s += "</svg>";
+  const months = P.theme && P.theme.months;
+  return h("section", { id: "year", class: "sheet rv" },
+    kicker("The route profile"),
+    h("h2", {}, "How the year unfolds"),
+    h("p", { class: "lede" }, "One long climb in four stages, each with at most three big goals. When a goal isn’t active, it runs on habits."),
+    h("div", { class: "road" }, h("div", { class: "road-in" }, svgNode(s),
+      months && h("p", { class: "trips-cap" }, `${labelOf("theme")}: something new each month`),
+      months && h("ol", { class: "trips" }, months.map(t => h("li", {}, t))))),
+    h("div", { class: "stages" }, P.seasons.map((st, q) => h("div", { class: "stage" },
+      h("p", { class: "sn" }, `Stage ${q + 1}, ${monthName(q * 3)} to ${monthName(q * 3 + 2)}`),
+      h("h3", {}, st.name || `Q${q + 1}`),
+      h("ul", {}, st.goals.map(([id, text]) => h("li", {}, chip(goalColor(id)), h("span", {}, h("b", {}, labelOf(id)), text))))))),
+    h("h3", {}, "Checkpoints"),
+    h("ol", { class: "checks" }, dates.map((e, i) => {
+      const st = style(e), fill = st.c;
+      return h("li", {}, h("span", { class: "cp", "--c": fill, "--t": st.t || inkOn(fill, C.ink), "--b": st.b || fill }, String(i + 1)),
+        h("span", { class: "d" }, e.when ? fmt(e.d, { month: "long" }) : fmt(e.d)), h("span", {}, e.text));
+    })));
+}
+
+/* 5. The month in focus as a route card, with its own little calendar */
+function monthSection() {
+  if (!F) return null;
+  const m = F.month, first = new Date(Y, m, 1, 12), n = new Date(Y, m + 1, 0).getDate();
+  const marked = new Set((P.dates || []).filter(e => !e.when && day(e.date).getMonth() === m).map(e => day(e.date).getDate()));
+  const cal = h("div", { class: "cal", "aria-hidden": "true" },
+    [...Array(7)].map((_, i) => h("span", { class: "wd" }, new Date(2023, 0, 1 + i).toLocaleDateString(LOC, { weekday: "narrow" }))),
+    [...Array(first.getDay())].map(() => h("span")),
+    [...Array(n)].map((_, i) => { const d = new Date(Y, m, i + 1, 12); return h("span", { class: [d.getDay() === 0 && "sun", marked.has(i + 1) && "mark"].filter(Boolean).join(" ") }, String(i + 1)); }));
+  const list = rows => h("ul", { class: "also" }, rows.map(([id, text]) => h("li", {}, chip(goalColor(id)), h("span", {}, h("b", {}, labelOf(id)), text))));
+  return h("section", { id: "month", class: "sheet rv" },
+    kicker("The route card"),
+    h("div", { class: "card" },
+      h("div", {},
+        h("h2", {}, h("span", { class: "mn" }, monthName(m, "long")), F.title && h("span", { class: "mt" }, F.title)),
+        F.line && h("p", { class: "lede" }, F.line),
+        cal,
+        h("p", { class: "cal-key" }, "Shaded: Sundays, the weekly review. Circled: a fixed date.")),
+      h("div", {},
+        F.goals && h("h3", {}, "The route this month"),
+        F.goals && h("ol", { class: "steps" }, F.goals.map(([id, text]) => h("li", { style: `--c:${goalColor(id)}` }, h("span", {}, h("b", {}, labelOf(id)), text)))),
+        F.also && h("h3", {}, "Also on the way"),
+        F.also && list(F.also)),
+      h("div", {},
+        F.starts && h("h3", {}, "Habits that start"),
+        F.starts && h("ul", { class: "pack habits" }, F.starts.map(t => h("li", {}, t))),
+        F.oneoffs && h("h3", {}, "Done once, before setting off"),
+        F.oneoffs && h("ul", { class: "pack" }, F.oneoffs.map(t => h("li", {}, t))))),
+    F.next && h("p", { class: "next" }, F.next));
+}
+
+/* 6. The way down after a shift, the trail blazes of the review calendar, the week as a scale bar */
+function rhythmSection() {
+  const H = P.habits, W = P.week, R = P.reviews;
+  if (!H && !W && !R) return null;
+  const hours = W ? W.parts.reduce((t, p) => t + p.hours, 0) : 0;
+  if (W && hours !== 168) console.warn(`The week adds up to ${hours} hours, not 168.`);
+  const next = REVIEWS.monthly.find(d => d >= new Date()) || REVIEWS.monthly[0];
+  const BLAZE = { weekly: ["#f1c84a"], monthly: ["#f1c84a", C.red], quarterly: ["#ffffff", C.red], yearly: [C.red, "#ffffff", C.red] };
+  const swap = t => { const k = t.indexOf(" instead of "); return k < 0 ? t : [h("b", {}, t.slice(0, k)), " instead of ", h("s", {}, t.slice(k + 12))]; };
+  const partColor = p => hex(p.color) || (p.area ? colorOf(p.area) : C.muted);
+  return h("section", { id: "rhythm", class: "sheet rv" },
+    kicker("The daily ground"),
+    h("h2", {}, "Every day, every week"),
+    h("div", { class: "cols" },
+      H && H.chain && h("div", {}, h("h3", {}, H.chain.name),
+        h("ol", { class: "descent" }, H.chain.steps.map(([t, step]) => h("li", {}, h("span", { class: "tm" }, t || ""), h("span", { class: "dot" }), h("span", {}, step))))),
+      H && (H.swap || H.rules) && h("div", {}, H.swap && h("h3", {}, "Swaps"), H.swap && h("ul", { class: "swaps" }, H.swap.map(t => h("li", {}, swap(t)))), H.rules && h("p", { class: "rule" }, H.rules)),
+      R && h("div", {}, h("h3", {}, "Reviews, like trail blazes"),
+        h("ul", { class: "blazes" }, Object.entries(R).map(([k, [time, what]]) => h("li", {},
+          h("span", { class: "blaze", "aria-hidden": "true" }, (BLAZE[k] || [C.ink]).map(c => h("i", { style: `background:${c}` }))),
+          h("span", {}, h("b", {}, `${k[0].toUpperCase() + k.slice(1)}, ${time}. `), what)))),
+        h("p", { class: "muted" }, `Next monthly review: ${fmt(next, { weekday: "long", month: "long", day: "numeric" })}`))),
+    W && h("div", { class: "week" },
+      h("h3", {}, `My ${hours} hours`, W.note && h("span", { class: "muted", style: "font-weight:500" }, `  ${W.note}`)),
+      h("div", { class: "bar", role: "img", "aria-label": W.parts.map(p => `${p.name} ${p.hours} hours`).join(", ") },
+        W.parts.map(p => { const c = partColor(p), wide = p.hours / hours > .12; return h("span", { style: `flex:${p.hours}`, "--c": c, "--t": inkOn(c, C.ink) }, wide ? `${p.name} ${p.hours}` : ""); })),
+      h("div", { class: "ticks", "aria-hidden": "true" }, [...Array(Math.floor(hours / 24) + 1)].map((_, i) => h("span", { style: `left:${i * 24 / hours * 100}%` }, String(i * 24)))),
+      h("ul", { class: "wk-key" }, W.parts.map(p => h("li", {}, chip(partColor(p)), p.name, h("b", {}, `${p.hours} h`))))));
+}
+
+/* 7. Keep strong, and the closing line written in the summit register */
+function closingSection() {
+  if (!P.keep && !P.closing) return null;
+  /* three ranges, back to front, by midpoint displacement; a cross on the highest summit */
+  const range = (seed, y0, amp, peaks) => {
+    const r = seeded(seed), n = 64, ys = Array(n + 1).fill(0);
+    for (let step = n; step > 1; step /= 2) for (let i = step / 2; i < n; i += step) ys[i] = (ys[i - step / 2] + ys[i + step / 2]) / 2 + (r() - .5) * amp * (step / n) ** .55;
+    return ys.map((v, i) => { const x = -20 + i * 1240 / n; return [x, y0 + v - peaks.reduce((t, [cx, hh, w]) => t + hh * Math.exp(-(((x - cx) / w) ** 2)), 0)]; });
+  };
+  const back = range(3, 150, 90, [[880, 100, 120], [330, 45, 150]]), mid = range(9, 180, 80, [[640, 50, 110], [1090, 40, 100]]), front = range(5, 208, 50, [[180, 26, 130], [980, 22, 140]]);
+  const shape = (pts, fill) => `<path d="M-20 230${pts.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join("")}L1220 230Z" fill="${fill}"/>`;
+  const si = back.reduce((m, q, i) => q[1] < back[m][1] ? i : m, 0), summit = back[si];
+  let lo = si, hi = si; while (lo > 0 && back[lo - 1][1] < summit[1] + 30) lo--; while (hi < back.length - 1 && back[hi + 1][1] < summit[1] + 30) hi++;
+  const snow = back.slice(lo, hi + 1);
+  const ridge = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    ${shape(back, "#c3c2b6")}<path d="M${[...snow, ...snow.slice(1, -1).reverse().map(([x, y], i) => [x, y + 7 + 11 * Math.abs(Math.sin(i * 2.3))])].map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}Z" fill="#f8f4ec"/>
+    ${shape(mid, "#8a9294")}${shape(front, "#4a5359")}
+    <path d="M${summit[0].toFixed(1)} ${(summit[1] + 1).toFixed(1)}v-30M${(summit[0] - 9).toFixed(1)} ${(summit[1] - 19).toFixed(1)}h18" stroke="${C.ink}" stroke-width="2.6"/></svg>`;
+  const thermos = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 210" aria-hidden="true">
+    <rect x="18" y="40" width="58" height="160" rx="12" fill="#2f5c48"/><rect x="18" y="40" width="58" height="160" rx="12" fill="none" stroke="${C.ink}" stroke-width="2"/>
+    <rect x="24" y="22" width="46" height="22" rx="4" fill="#9aa3a6" stroke="${C.ink}" stroke-width="2"/><rect x="18" y="92" width="58" height="10" fill="#244a39"/>
+    <path d="M30 60v110" stroke="#ffffff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
+    <path d="M92 152h44l-4 46h-36z" fill="#9aa3a6" stroke="${C.ink}" stroke-width="2"/><path d="M93 160h42" stroke="#5a3a24" stroke-width="5"/>
+    <g class="steam" fill="none" stroke="${C.muted}" stroke-width="2" stroke-linecap="round">
+      <path d="M104 142c-6-10 6-14 0-26"/><path d="M114 142c-6-10 6-14 0-26"/><path d="M124 142c-6-10 6-14 0-26"/></g></svg>`;
+  return h("footer", { id: "closing", class: "sheet rv" },
+    P.keep && h("div", { class: "keep" }, kicker("At the top"), h("h2", {}, "Keep strong"),
+      h("ul", {}, P.keep.map(([area, line]) => h("li", {}, chip(colorOf(area)), h("span", {}, h("b", {}, area), line))))),
+    P.closing && h("div", { class: "register" },
+      h("div", {}, h("p", { class: "lab" }, "From the summit register"), h("blockquote", {}, P.closing), P.person && h("p", { class: "sig" }, P.person)),
+      svgNode(thermos)),
+    h("div", { class: "end" }, pdfButton(), P.credit && h("a", { href: P.credit.url }, P.credit.text)),
+    h("div", { class: "ridge" }, svgNode(ridge)));
+}
+
+/* ===== Render ===== */
+document.title = `${P.person ? P.person + "’s " : ""}${Y}${P.word ? ": " + P.word : ""}`;
+document.querySelector("main").append(...[cover(), wheelSection(), goalsSection(), roadmapSection(), monthSection(), rhythmSection(), closingSection()].filter(Boolean));
+document.querySelectorAll("main > *").forEach((el, i, all) => el.querySelectorAll(".sheetno").forEach(b => b.textContent = `Sheet ${i + 1} of ${all.length}`));
+reveal();
+</script>
+</body>
+</html>

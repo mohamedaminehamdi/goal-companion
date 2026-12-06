@@ -4,7 +4,7 @@ description: Monthly goal review and planning for someone working on their perso
 license: MIT
 metadata:
   author: Mohamed-Amine Hamdi
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://mohamedaminehamdi.github.io/goal-companion/
 ---
 

@@ -4,7 +4,7 @@ description: Runs personal goal reviews and gets people back on track. Use when 
 license: MIT
 metadata:
   author: Mohamed-Amine Hamdi
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: https://mohamedaminehamdi.github.io/goal-companion/
 ---
 

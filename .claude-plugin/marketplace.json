@@ -7,7 +7,7 @@
       "name": "goal-companion",
       "source": "./",
       "description": "Set up your year, plan each month, review as you go, build and break habits, and see your year on one animated page.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "productivity",
       "homepage": "https://mohamedaminehamdi.github.io/goal-companion/"
     }
