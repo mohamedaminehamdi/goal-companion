@@ -11,118 +11,169 @@
 <meta property="og:url" content="https://mohamedaminehamdi.github.io/goal-companion/">
 <meta property="og:image" content="https://mohamedaminehamdi.github.io/goal-companion/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcfcfa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 0L0-9A9 9 0 0 1 8 -4Z' fill='%23ff5a36'/%3E%3Cpath d='M0 0L8-4A9 9 0 0 1 5 7Z' fill='%23ffb000'/%3E%3Cpath d='M0 0L5 7A9 9 0 0 1-6 6Z' fill='%232bb673'/%3E%3Cpath d='M0 0L-6 6A9 9 0 0 1-8-3Z' fill='%233d5afe'/%3E%3Cpath d='M0 0L-8-3A9 9 0 0 1 0-9Z' fill='%23e0457b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("fonts/bricolage-grotesque.woff2") format("woff2");
   font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
 }
+/* Shapes: panels and tiles are 28px round, page previews 18px, anything you press is a pill. */
 :root {
-  --ink: #000; --muted: #5b5b66; --line: #e6e6eb; --soft: #f4f4f7;
-  --accent: #ff5a36; --on-accent: #000;
-  --ease: cubic-bezier(.65, 0, .35, 1);
+  --paper: #fcfcfa; --ink: #15151b; --muted: #55555f; --line: #e3e2dc; --soft: #f1f1ed;
+  --tint: #d9eedf;
+  --sun: #ffd75e; --mint: #a8e6c3; --sky: #b3d4ff; --coral: #ffb199; --lilac: #d2c4ff; --pink: #ffc6d6;
+  --strike: #ff5a36;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --ease: cubic-bezier(.65, 0, .35, 1); --out: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 1.125rem/1.55 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 1220px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.55 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .07em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; margin: 0; }
+h2 { font-size: clamp(2.4rem, 5vw, 4.3rem); line-height: 1; max-width: 18ch; }
+h1, h2 { text-wrap: balance; }
+p, li, blockquote { text-wrap: pretty; }
+.intro { font-size: clamp(1.15rem, 1.5vw, 1.3rem); color: var(--muted); max-width: 46ch; margin: 1.1rem 0 0; }
+.sec { padding: clamp(4rem, 7vw, 6.5rem) 0; }
 
-/* Header */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; }
-.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .9rem 1.5rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-family: inherit; font-weight: 600; font-size: 1.05rem; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform .25s var(--out), background-color .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.98); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .55); }
+.btn.sm { padding: .6rem 1.1rem; font-size: .95rem; }
+
+/* Hero: one color field that turns into each person's world */
+.hero { margin: 12px; border-radius: 28px; background: var(--tint); transition: background-color 1.2s var(--ease); min-height: min(calc(100dvh - 24px), 1000px); display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1.25rem, 3vw, 2.5rem); }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; text-decoration: none; }
 .brand svg { width: 1.7rem; height: 1.7rem; }
-.top nav { display: flex; gap: 1.8rem; font-size: 1rem; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--ink); }
+.top nav { display: flex; align-items: center; gap: 1.6rem; font-size: 1rem; }
+.top nav a:not(.btn) { text-decoration: none; }
+.top nav a:not(.btn):hover { text-decoration: underline; }
+.hero-in { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: center; padding: .5rem clamp(1.25rem, 3.5vw, 3rem) 2.5rem; }
+h1 { font-size: clamp(3.1rem, 6.6vw, 6.4rem); line-height: .94; letter-spacing: -.035em; max-width: 9.5ch; }
+.lede { font-size: clamp(1.15rem, 1.5vw, 1.35rem); color: #2b2b33; max-width: 33ch; margin: 1.5rem 0 0; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; padding: 2.5rem 0 6rem; }
-h1 { font-size: clamp(3.2rem, 8vw, 7.2rem); line-height: .9; font-weight: 760; font-stretch: 80%; letter-spacing: -.022em; margin: 0 0 1.8rem; }
-.lede { font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: var(--muted); max-width: 33ch; margin: 0; }
-.ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2.2rem 0 1.1rem; }
-.btn { display: inline-flex; align-items: center; padding: .85rem 1.55rem; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: #fff; font-family: inherit; font-weight: 600; font-size: 1.05rem; line-height: 1; text-decoration: none; cursor: pointer; transition: background .5s, border-color .5s, color .5s; }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.ghost { background: none; color: var(--ink); }
-.btn.ghost:hover { background: var(--accent); }
-.note { font-size: .98rem; color: var(--muted); margin: 0; }
-
-.stage svg { display: block; width: 100%; height: auto; overflow: visible; }
-.wedge { transition: fill .9s var(--ease); }
-.people { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 1.1rem; padding: 0; list-style: none; }
-.people button { display: inline-flex; align-items: center; gap: .55rem; font-family: inherit; font-weight: 500; font-size: 1rem; line-height: 1; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: .55rem .95rem; cursor: pointer; transition: border-color .3s; }
-.people button:hover { border-color: #b9b9c4; }
-.people button[aria-pressed="true"] { border-color: var(--ink); }
+.stage { display: flex; flex-direction: column; align-items: center; }
+.people { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.people button { display: inline-flex; align-items: center; gap: .5rem; font-family: inherit; font-weight: 550; font-size: .98rem; line-height: 1; color: var(--ink); background: rgba(255, 255, 255, .5); border: 1.5px solid transparent; border-radius: 999px; padding: .55rem .95rem; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.people button:hover { background: rgba(255, 255, 255, .85); }
+.people button[aria-pressed="true"] { background: var(--paper); border-color: var(--ink); }
 .people .dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); }
-.who { min-height: 9.5rem; }
-.who h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
-.who .role { color: var(--muted); margin: .1rem 0 .7rem; }
-.who ul { margin: 0 0 .8rem; padding: 0; list-style: none; }
-.who li { padding-left: 1.2rem; position: relative; }
-.who li::before { content: ""; position: absolute; left: 0; top: .55em; width: .55rem; height: .55rem; background: var(--accent); border-top-right-radius: 100%; transition: background .9s var(--ease); }
-.who a { font-weight: 600; }
+.people .yours { font-weight: 650; }
+#wheel { display: block; width: min(100%, 520px); height: auto; margin: .6rem 0 .4rem; overflow: visible; cursor: pointer; -webkit-user-select: none; user-select: none; }
+#wheel.yours { touch-action: none; cursor: crosshair; }
+#wheel path[role="slider"]:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+.who { width: min(100%, 520px); min-height: 8.8rem; text-align: center; font-size: 1.02rem; }
+.who p { margin: 0; }
+.who-h strong { font-weight: 700; }
+.goals { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin: .7rem 0 .8rem; padding: 0; list-style: none; }
+.goals li { background: rgba(255, 255, 255, .6); border-radius: 999px; padding: .3rem .75rem; font-size: .92rem; }
+.who-a { font-weight: 600; }
+.who .btn { margin-top: .8rem; }
 
-/* Sections */
-.band { border-top: 1px solid var(--line); padding: 6rem 0; }
-.band > .wrap > h2, .band h2.big { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: .95; font-weight: 760; font-stretch: 82%; letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 16ch; }
-.band .intro { font-size: 1.25rem; color: var(--muted); max-width: 44ch; margin: 0 0 3rem; }
+/* Examples: whole year pages that scroll when you point at them */
+.rail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.rail-nav { display: flex; gap: .5rem; flex: none; }
+.rail-nav button { width: 3.1rem; height: 3.1rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; transition: border-color .2s; }
+.rail-nav button:hover { border-color: var(--ink); }
+.rail { --inset: max(var(--pad), (100% - 1240px) / 2 + var(--pad)); display: grid; grid-auto-flow: column; grid-auto-columns: min(80vw, 940px); gap: clamp(1rem, 2.5vw, 2rem); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--inset); padding: 2.75rem var(--inset) 1rem; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.ex { margin: 0; scroll-snap-align: start; }
+.frame { display: block; aspect-ratio: 1440 / 790; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px var(--line), 0 30px 50px -34px rgba(21, 21, 27, .45); }
+.frame img { display: block; width: 100%; height: auto; transition: transform 1.1s var(--ease); }
+.ex figcaption { margin-top: 1rem; color: var(--muted); }
+.ex figcaption strong { color: var(--ink); font-weight: 650; }
 
-/* Examples */
-.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.shot { display: block; text-decoration: none; }
-.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 790; object-fit: cover; object-position: center; border-radius: 14px; border: 1px solid var(--line); margin-bottom: .9rem; transition: transform .4s var(--ease); }
-.shot:hover img { transform: translateY(-4px); }
-.shot strong { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
-.shot span { color: var(--muted); }
+/* How it works */
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 6vw, 6rem); align-items: start; }
+.steps { list-style: none; margin: 2.5rem 0 0; padding: 0; counter-reset: s; display: grid; gap: 1.5rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1rem; }
+.steps li::before { content: counter(s); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: 1rem; margin-top: .1rem; }
+.steps strong { display: block; font-size: 1.3rem; font-weight: 650; letter-spacing: -.015em; }
+.steps span { color: var(--muted); }
+.after { margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 44ch; }
+.chat { background: var(--soft); border-radius: 28px; padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: .65rem; }
+.chat .lbl { font-size: .9rem; color: var(--muted); margin: 0 0 .3rem; }
+.chat p:not(.lbl) { margin: 0; max-width: 86%; padding: .8rem 1.1rem; border-radius: 22px; font-size: 1.05rem; line-height: 1.45; }
+.chat .c { align-self: flex-start; background: var(--paper); border-bottom-left-radius: 6px; box-shadow: 0 1px 0 var(--line); }
+.chat .u { align-self: flex-end; background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
+.chat.anim p:not(.lbl) { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--out), transform .5s var(--out); transition-delay: calc(var(--i) * 420ms); }
+.chat.anim.in p:not(.lbl) { opacity: 1; transform: none; }
 
-/* Quotes */
-.q { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 4rem; align-items: end; padding: 3.2rem 0; border-top: 1px solid var(--line); margin: 0; }
-.q blockquote { margin: 0; font-size: clamp(1.75rem, 3.2vw, 2.9rem); line-height: 1.06; font-weight: 620; font-stretch: 88%; letter-spacing: -.012em; }
-.q.short blockquote { font-size: clamp(2.8rem, 7vw, 6.2rem); line-height: .95; font-weight: 720; font-stretch: 80%; letter-spacing: -.015em; }
-.q.long blockquote { font-size: clamp(1.4rem, 2.3vw, 2.05rem); font-weight: 540; line-height: 1.15; }
-.q figcaption { margin-top: 1.1rem; font-size: 1rem; color: var(--muted); }
-.q cite { font-style: normal; }
-.so { margin: 0; font-size: 1.15rem; padding-left: 1.6rem; position: relative; }
-.so::before { content: ""; position: absolute; left: 0; top: .3em; width: .95rem; height: .95rem; background: var(--c); border-top-right-radius: 100%; }
+/* The ideas */
+.tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); margin-top: 3rem; }
+.tile { grid-column: span 7; background: var(--bg); border-radius: 28px; padding: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1.5rem; }
+.tile.w5 { grid-column: span 5; }
+.tile.w6 { grid-column: span 6; }
+.tile figure { margin: 0; }
+.tile blockquote { margin: 0 0 1rem; font-size: clamp(1.45rem, 2.3vw, 2.1rem); line-height: 1.12; font-weight: 620; letter-spacing: -.025em; }
+.tile.big blockquote { font-size: clamp(2.5rem, 4.2vw, 3.8rem); line-height: .98; font-weight: 700; letter-spacing: -.035em; }
+.tile figcaption { font-size: .95rem; color: rgba(21, 21, 27, .74); }
+.tile cite { font-style: normal; }
+.tile .so { margin: auto 0 0; padding-top: 1rem; border-top: 1.5px solid rgba(21, 21, 27, .18); font-weight: 520; }
 
-/* Steps */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding: 0; margin: 0; list-style: none; counter-reset: s; }
-.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 1.2rem; }
-.steps li::before { content: counter(s); display: block; font-size: 3.6rem; font-weight: 760; font-stretch: 78%; line-height: 1; margin-bottom: 1rem; }
-.steps h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.1; margin: 0 0 .6rem; }
-.steps p { margin: 0; color: var(--muted); }
-.after { margin: 3rem 0 0; font-size: 1.25rem; max-width: 52ch; }
-
-/* Evidence */
-.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: start; }
-.facts p { margin: 0 0 1rem; font-size: 1.2rem; }
-.facts .no { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.08; font-weight: 680; font-stretch: 85%; letter-spacing: -.02em; }
-.facts .no s { text-decoration-thickness: .08em; text-decoration-color: var(--accent); color: var(--muted); }
+/* Myths */
+.myths .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.myths ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: 2.4rem; }
+.myths li { font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.08; font-weight: 650; letter-spacing: -.035em; max-width: 26ch; }
+.myths s { color: var(--muted); text-decoration: none; background: linear-gradient(var(--strike), var(--strike)) no-repeat 0 58% / 100% .1em; transition: background-size .9s var(--ease); }
+.myths.anim s { background-size: 0 .1em; }
+.myths.anim.in s { background-size: 100% .1em; }
+.myths li:nth-child(2) s { transition-delay: .25s; }
+.myths li:nth-child(3) s { transition-delay: .5s; }
+.myths li span { display: block; }
 
 /* Install */
-.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-.way { padding: 1.6rem 2rem 0 0; }
-.way + .way { border-left: 1px solid var(--line); padding-left: 2rem; }
-.way h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.015em; margin: 0 0 .6rem; }
-.way p { color: var(--muted); margin: 0 0 1rem; }
-.way .small { font-size: .95rem; margin-top: 1rem; }
-pre { position: relative; margin: 0 0 1.1rem; padding: .85rem 4.8rem .85rem 1rem; background: var(--soft); border-radius: 12px; font: .86rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-pre button { position: absolute; top: .5rem; right: .5rem; font-family: inherit; font-weight: 600; font-size: .8rem; line-height: 1; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: .4rem .75rem; cursor: pointer; }
+.install { position: relative; overflow: hidden; margin: 12px; border-radius: 28px; background: #ffeeb0; padding: clamp(4rem, 8vw, 6.5rem) 0; }
+.install .wrap { position: relative; }
+.big-wheel { position: absolute; right: -150px; bottom: -170px; width: 640px; height: 640px; pointer-events: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2.5rem 0 0; }
+.tabs button { font-family: inherit; font-weight: 600; font-size: 1rem; line-height: 1; color: var(--ink); background: rgba(255, 255, 255, .55); border: 1.5px solid transparent; border-radius: 999px; padding: .75rem 1.15rem; cursor: pointer; transition: background-color .2s; }
+.tabs button:hover { background: rgba(255, 255, 255, .9); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.panel { margin-top: 1rem; background: var(--paper); border-radius: 28px; padding: clamp(1.5rem, 3.5vw, 2.75rem); max-width: 820px; }
+.panel[hidden] { display: none; }
+.panel p { margin: 0 0 1rem; }
+.panel ol { margin: 0 0 1.5rem; padding-left: 1.3rem; }
+.panel li { margin-bottom: .35rem; }
+.panel .small { font-size: .98rem; color: var(--muted); margin: 1.2rem 0 0; }
+pre { position: relative; margin: 0 0 1rem; padding: .95rem 5.2rem .95rem 1.1rem; background: var(--soft); border-radius: 14px; font: .9rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+pre code { font-size: 1em; }
+pre button { position: absolute; top: .55rem; right: .55rem; font-family: inherit; font-weight: 600; font-size: .85rem; line-height: 1; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: .45rem .8rem; cursor: pointer; }
 pre button:hover { border-color: var(--ink); }
 
-footer { border-top: 1px solid var(--line); padding: 3rem 0 4rem; color: var(--muted); font-size: 1rem; }
+footer { padding: 2.5rem 0 3.5rem; color: var(--muted); font-size: 1rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
 footer p { margin: 0; }
 
-@media (max-width: 960px) {
-  .hero, .q, .facts, .gallery { grid-template-columns: 1fr; }
-  .hero { padding-bottom: 4rem; }
-  .stage { max-width: 560px; }
-  .steps, .ways { grid-template-columns: 1fr; }
-  .way + .way { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 1.6rem; }
-  .top nav a:not(:last-child) { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .frame:hover img, .frame:focus-visible img { transform: translateY(var(--shift)); transition: transform 14s cubic-bezier(.4, 0, .3, 1); }
+}
+@media (max-width: 920px) {
+  .hero { min-height: 0; }
+  .hero-in, .how { grid-template-columns: minmax(0, 1fr); }
+  h1 { max-width: 11ch; }
+  .top nav a:not(.btn) { display: none; }
+  .tile, .tile.w5, .tile.w6 { grid-column: span 12; }
+  .myths .wrap { grid-template-columns: minmax(0, 1fr); }
+  .myths ul { margin-top: 1.5rem; }
+  .big-wheel { display: none; }
+  .rail { grid-auto-columns: 86vw; }
+  .rail-nav { display: none; }
+}
+@media (max-width: 600px) {
+  #wheel .lab { font-size: 21px; }
+  .hero, .install { margin: 8px; border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -132,112 +183,145 @@ footer p { margin: 0; }
 </head>
 <body>
 
-<div class="wrap">
-  <header class="top">
+<header class="hero" id="hero">
+  <div class="top">
     <a class="brand" href="./" aria-label="Goal Companion, home"><svg id="logo" viewBox="-10 -10 20 20" aria-hidden="true"></svg>Goal Companion</a>
     <nav aria-label="Main">
       <a href="#examples">Examples</a>
       <a href="#how">How it works</a>
       <a href="#ideas">The ideas</a>
-      <a href="#install">Install</a>
       <a href="https://github.com/mohamedaminehamdi/goal-companion">GitHub</a>
+      <a class="btn sm" href="#install">Install it</a>
     </nav>
-  </header>
-</div>
-
-<main>
-<div class="wrap">
-  <section class="hero">
+  </div>
+  <div class="hero-in">
     <div>
       <h1>A year that looks like you.</h1>
-      <p class="lede">Goal Companion is a free AI coach for your goals. It helps you choose the few that matter, plan each month and build the habits that carry them. Then it designs your year as a page made only for you.</p>
-      <p class="ctas"><a class="btn" href="#install">Install it</a> <a class="btn ghost" href="#how">How it works</a></p>
-      <p class="note">Free and open source. Works in Claude, ChatGPT and other AI tools.</p>
+      <p class="lede">A free AI coach for Claude, ChatGPT and more. It helps you pick a few goals, then designs your year as a page made only for you.</p>
+      <p class="ctas"><a class="btn" href="#install">Install it</a> <a class="btn ghost" href="#examples">See the examples</a></p>
     </div>
-    <div>
-      <div class="stage"><svg id="wheel" viewBox="-330 -330 660 660" role="img" aria-label="Wheel of life"></svg></div>
-      <ul class="people" id="people" aria-label="Example years"></ul>
+    <div class="stage" id="stage">
+      <ul class="people" id="people" aria-label="Whose wheel to show"></ul>
+      <svg id="wheel" viewBox="-290 -290 580 580" role="img" aria-label="Wheel of life"></svg>
       <div class="who" id="who"></div>
     </div>
-  </section>
-</div>
-
-<section class="band" id="examples">
-  <div class="wrap">
-    <h2>No two years look alike.</h2>
-    <p class="intro">The coach designs each page from the person’s own life. Three made-up people, three pages:</p>
-    <div class="gallery">
-      <a class="shot" href="examples/lina.html"><img src="examples/lina.jpg" width="960" height="600" loading="lazy" alt="Cover of Lina’s year: an old hiking map with a red route climbing to a summit marked 2027."><strong>Lina, trail runner</strong><span>Her year as an old hiking map</span></a>
-      <a class="shot" href="examples/yusuf.html"><img src="examples/yusuf.jpg" width="960" height="526" loading="lazy" alt="Cover of Yusuf’s year: a lab notebook page titled Signal, with a plotted wave through the months."><strong>Yusuf, physics student</strong><span>His year as a lab notebook</span></a>
-      <a class="shot" href="examples/maya.html"><img src="examples/maya.jpg" width="960" height="526" loading="lazy" alt="Cover of Maya’s year: the word Brave in bold blue, with cut-paper shapes on wax-print cloth."><strong>Maya, painter</strong><span>Her year as kitchen-table cut-outs</span></a>
-    </div>
   </div>
-</section>
+</header>
 
-<section class="band" id="ideas">
-  <div class="wrap">
-    <h2>Built on ideas that work.</h2>
-    <p class="intro">What the people who study goals and habits have found, and how the coach puts each idea to work for you.</p>
-    <div id="quotes"></div>
-  </div>
-</section>
-
-<section class="band" id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <p class="intro">You talk with your AI the way you would with a good coach. It asks one question at a time.</p>
-    <ol class="steps">
-      <li><h3>Talk it through</h3><p>Say “Help me set up my year.” The coach asks how last year went and how each part of your life feels today. Quick takes about 20 minutes; deep takes an hour or two.</p></li>
-      <li><h3>Choose a few goals</h3><p>Two or three that matter to you, each with weekly actions, habits and a plan for the hard days. Everything else gets one line to keep it strong.</p></li>
-      <li><h3>See your year</h3><p>The coach designs a page from your own life: your wheel, goals, seasons and habits. Open it in a browser, save it as a PDF, put it where you’ll see it.</p></li>
-    </ol>
-    <p class="after">Then it stays with you: plan each month, review each week, and restart without shame when you fall off.</p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap facts">
+<main>
+<section class="sec" id="examples">
+  <div class="wrap rail-head">
     <div>
-      <h2 class="big">No myths.</h2>
-      <p>Plenty of goal advice rests on studies that never happened. The coach uses only findings that hold up, and tells you how strong each one is.</p>
-      <p><a href="https://github.com/mohamedaminehamdi/goal-companion/blob/main/shared/science.md">Read the evidence</a></p>
+      <h2>No two years look alike.</h2>
+      <p class="intro">The coach designs each page from the person’s own life. Here are three made-up people. Point at a page to scroll through their whole year, or open it.</p>
     </div>
+    <div class="rail-nav">
+      <button type="button" data-dir="-1" aria-label="Previous example">←</button>
+      <button type="button" data-dir="1" aria-label="Next example">→</button>
+    </div>
+  </div>
+  <div class="rail" id="rail">
+    <figure class="ex">
+      <a class="frame" href="examples/lina.html" style="--shift:-86.5%"><img src="examples/lina-year.webp" width="1000" height="4064" loading="lazy" alt="Lina’s whole year page, styled as an old hiking map: a route climbing to a summit on the cover, her wheel as a table of peaks, signposts for her goals, an elevation profile of the seasons and a route card for her habits."></a>
+      <figcaption><strong>Lina, night-shift nurse and trail runner.</strong> Her year as an old hiking map.</figcaption>
+    </figure>
+    <figure class="ex">
+      <a class="frame" href="examples/yusuf.html" style="--shift:-86.5%"><img src="examples/yusuf-year.webp" width="1000" height="4052" loading="lazy" alt="Yusuf’s whole year page, styled as a lab notebook: a plotted signal on the cover, his wheel as a polar plot, his seasons as a beam path and his week on a chalkboard."></a>
+      <figcaption><strong>Yusuf, physics PhD student.</strong> His year as a lab notebook.</figcaption>
+    </figure>
+    <figure class="ex">
+      <a class="frame" href="examples/maya.html" style="--shift:-87%"><img src="examples/maya-year.webp" width="1000" height="4219" loading="lazy" alt="Maya’s whole year page in cut paper on wax-print cloth: the word Brave on the cover, a petal wheel, her seasons as cloth, her habits as a paper chain and her week as a quilt of 168 squares."></a>
+      <figcaption><strong>Maya, painter and mother of two.</strong> Her year as kitchen-table cut-outs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap how">
     <div>
-      <p class="no"><s>The Harvard study of written goals.</s> It never existed.</p>
-      <p class="no"><s>21 days to build a habit.</s> About two months on average, often longer.</p>
-      <p class="no"><s>92% of resolutions fail.</s> No source. Nearly half of resolvers were still going at six months.</p>
+      <h2>How it works</h2>
+      <p class="intro">You talk with your AI the way you would with a good coach, one question at a time.</p>
+      <ol class="steps">
+        <li><div><strong>Talk it through</strong><span>How last year went, and how each part of your life feels today. Quick takes 20 minutes; deep, an hour or two.</span></div></li>
+        <li><div><strong>Choose a few goals</strong><span>Two or three that matter to you. Everything else gets one line to keep it strong.</span></div></li>
+        <li><div><strong>Plan for the hard days</strong><span>Weekly actions, small habits, and an if-then plan for whatever usually stops you.</span></div></li>
+        <li><div><strong>See your year</strong><span>A page designed from your own life. Save it as a PDF and put it where you’ll see it.</span></div></li>
+      </ol>
+      <p class="after">Then it stays with you: a plan each month, 15 minutes of review each Sunday, and a kind restart when you fall off.</p>
+    </div>
+    <div class="chat" id="chat" aria-label="A sample conversation with the coach">
+      <p class="lbl">A few minutes into a session</p>
+      <p class="c">How did last year go, in one word?</p>
+      <p class="u">Scattered. I started six things and finished one.</p>
+      <p class="c">Then let’s choose fewer. If only three things could move this year, which would make the biggest difference?</p>
+      <p class="u">Running, paying off my card, and drawing again.</p>
+      <p class="c">What usually gets in the way of running?</p>
+      <p class="u">Night shifts. I come home wrecked.</p>
+      <p class="c">Let’s plan for that. If you get home from a night shift, then you walk for 20 minutes instead. Could you do that?</p>
+      <p class="u">That I can do.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="install">
+<section class="sec" id="ideas">
   <div class="wrap">
-    <h2>Install it</h2>
-    <p class="intro">Pick where you use AI. Then say “Help me set up my year.”</p>
-    <div class="ways">
-      <div class="way">
-        <h3>Claude app</h3>
-        <p>Download the year-setup skill. In Claude, open Customize, then Skills, and upload the ZIP.</p>
-        <a class="btn" href="https://github.com/mohamedaminehamdi/goal-companion/releases/latest/download/goal-companion.zip">Download the skill</a>
-        <p class="small">The other four skills (month plan, reviews, habits and the year page) are on the <a href="https://github.com/mohamedaminehamdi/goal-companion/releases/latest">release page</a>. Upload each the same way.</p>
-      </div>
-      <div class="way">
-        <h3>Claude Code and other AI tools</h3>
-        <p>Claude Code:</p>
-        <pre><code>/plugin install goal-companion --marketplace mohamedaminehamdi/goal-companion</code></pre>
-        <p>Cursor, Codex, Copilot, Gemini CLI and more:</p>
-        <pre><code>npx skills add mohamedaminehamdi/goal-companion</code></pre>
-      </div>
-      <div class="way">
-        <h3>ChatGPT or any chatbot</h3>
-        <p>Copy the coach prompt, paste it into a new chat, and answer the first question.</p>
-        <button class="btn" type="button" id="copy-prompt">Copy the prompt</button>
-        <p class="small" id="copy-status" role="status">Or <a href="prompt.md">read the prompt first</a>.</p>
-      </div>
+    <h2>Built on ideas that hold up.</h2>
+    <p class="intro">What researchers and writers have found about goals, and what the coach does with each idea.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="sec myths" id="myths">
+  <div class="wrap">
+    <div>
+    <h2>No myths.</h2>
+    <p class="intro">Plenty of goal advice rests on studies that never happened. The coach uses findings that hold up, and tells you how strong each one is. <a href="https://github.com/mohamedaminehamdi/goal-companion/blob/main/shared/science.md">Read the evidence</a>.</p>
     </div>
+    <ul>
+      <li><s>The Harvard study of written goals.</s> <span>It never existed.</span></li>
+      <li><s>21 days to build a habit.</s> <span>About two months on average, often longer.</span></li>
+      <li><s>92% of resolutions fail.</s> <span>No source. Nearly half of resolvers were still going at six months.</span></li>
+    </ul>
   </div>
 </section>
 </main>
+
+<section class="install" id="install">
+  <svg class="big-wheel" id="big-wheel" viewBox="-10 -10 20 20" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h2>Install it</h2>
+    <p class="intro">Pick where you use AI. Then say “Help me set up my year.”</p>
+    <div class="tabs" role="tablist" aria-label="Where you use AI">
+      <button type="button" role="tab" id="t-app" aria-controls="p-app" aria-selected="true">Claude app</button>
+      <button type="button" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1">ChatGPT or any chatbot</button>
+      <button type="button" role="tab" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Claude Code</button>
+      <button type="button" role="tab" id="t-more" aria-controls="p-more" aria-selected="false" tabindex="-1">Cursor, Codex and more</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-app" aria-labelledby="t-app">
+      <ol>
+        <li>Download the skill.</li>
+        <li>In Claude, open Customize, then Skills, and upload the ZIP. Code execution needs to be on.</li>
+        <li>Start a chat and say “Help me set up my year.”</li>
+      </ol>
+      <a class="btn" href="https://github.com/mohamedaminehamdi/goal-companion/releases/latest/download/goal-companion.zip">Download the skill</a>
+      <p class="small">Four more skills (month plan, reviews, habits and the year page) are on the <a href="https://github.com/mohamedaminehamdi/goal-companion/releases/latest">release page</a>. Upload each the same way.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+      <p>Copy the coach prompt, paste it into a new chat, and answer the first question.</p>
+      <button class="btn" type="button" id="copy-prompt">Copy the prompt</button>
+      <p class="small" id="copy-status" role="status">Or <a href="prompt.md">read the prompt first</a>.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
+      <p>Run this in Claude Code, then say “Help me set up my year.”</p>
+      <pre><code>/plugin install goal-companion --marketplace mohamedaminehamdi/goal-companion</code></pre>
+      <p class="small">On older versions: <code>/plugin marketplace add mohamedaminehamdi/goal-companion</code>, then <code>/plugin install goal-companion@goal-companion</code>.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-more" aria-labelledby="t-more" hidden>
+      <p>For Cursor, Codex, Copilot, Gemini CLI and other tools that read Agent Skills:</p>
+      <pre><code>npx skills add mohamedaminehamdi/goal-companion</code></pre>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -248,127 +332,225 @@ footer p { margin: 0; }
 
 <script>
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS = "http://www.w3.org/2000/svg";
+const FONT = "Bricolage Grotesque, system-ui, -apple-system, sans-serif";
 const AREAS = ["Health", "Work", "Finances", "Family", "Friends", "Romance", "Creativity", "Learning", "Fun", "Spirit"];
 const BRAND = ["#ff5a36", "#ffb000", "#2bb673", "#00a6d6", "#3d5afe", "#e0457b", "#8e5cf7", "#0f9d8a", "#ffd23f", "#7a8b99"];
 
-/* Example people. Each one's page was designed by the year-overview skill. */
+/* Three made-up people. Each one's page was designed by the year-overview skill. */
 const PEOPLE = [
-  { id: "lina", name: "Lina", role: "Night-shift nurse and trail runner", word: "Ascent", accent: "#2f5c48",
+  { id: "lina", name: "Lina", role: "Night-shift nurse and trail runner", word: "Ascent", accent: "#2f5c48", tint: "#d9eedf",
     scores: [6, 5, 4, 7, 6, 5, 3, 5, 6, 7],
     colors: ["#c25a3c", "#5e6e7a", "#d6a23a", "#2f6d8a", "#7a9a4a", "#c76b86", "#4f5da6", "#de8d63", "#2f5c48", "#9a86c0"],
     goals: ["Finish my first 50 km", "Car paid, cushion saved", "Charge nurse on days", "Italian for the huts"] },
-  { id: "yusuf", name: "Yusuf", role: "Physics PhD student", word: "Signal", accent: "#b3352b",
+  { id: "yusuf", name: "Yusuf", role: "Physics PhD student", word: "Signal", accent: "#b3352b", tint: "#fbdfd6",
     scores: [4, 7, 5, 8, 5, 3, 6, 8, 4, 5],
     colors: ["#2e7d4f", "#23406e", "#a3711a", "#7d2230", "#13808a", "#b24a6e", "#5c3d92", "#84552a", "#2f66c4", "#545b66"],
     goals: ["Submit my first paper", "Rested and strong", "Play at Kemi’s wedding", "Start the lab pub quiz"] },
-  { id: "maya", name: "Maya", role: "Painter and mother of two", word: "Brave", accent: "#2443b8",
+  { id: "maya", name: "Maya", role: "Painter and mother of two", word: "Brave", accent: "#2443b8", tint: "#dbe3fb",
     scores: [4, 6, 3, 9, 5, 6, 7, 5, 6, 6],
     colors: ["#17784e", "#9e2f22", "#f2b31b", "#ef5a33", "#1d7686", "#ee7fa6", "#2443b8", "#f08a24", "#8cbf3f", "#6b3c8e"],
     goals: ["Twelve paintings, one show", "Prints that pay", "Rested and moving", "Friday-night art club"] }
 ];
+const YOU = { word: "You", tint: "#f0efe9", colors: BRAND, scores: AREAS.map(() => 5) };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.append(e); return e; };
 const rad = a => (a - 90) * Math.PI / 180;
 const pt = (r, a) => `${(r * Math.cos(rad(a))).toFixed(2)} ${(r * Math.sin(rad(a))).toFixed(2)}`;
 const sector = (ri, ro, a0, a1) => `M${pt(ro, a0)}A${ro} ${ro} 0 0 1 ${pt(ro, a1)}L${pt(ri, a1)}A${ri} ${ri} 0 0 0 ${pt(ri, a0)}Z`;
-const lum = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
-const onColor = hex => (lum(hex) + .05) / .05 >= 1.05 / (lum(hex) + .05) ? "#000" : "#fff";
 
-/* Logo: a small wheel in the brand colors */
-(() => {
-  const g = document.getElementById("logo"), s = [7, 9, 6, 8, 9, 7, 8, 6, 9, 7];
-  s.forEach((r, i) => el("path", { d: sector(1.4, r, i * 36 + 1, i * 36 + 35), fill: BRAND[i] }, g));
-})();
+/* Logo: a small wheel in the brand colors. The same mark, large, closes the page. */
+["logo", "big-wheel"].forEach(id => [7, 9, 6, 8, 9, 7, 8, 6, 9, 7].forEach((r, i) => el("path", { d: sector(1.4, r, i * 36 + 1, i * 36 + 35), fill: BRAND[i] }, document.getElementById(id))));
 
-/* The living wheel */
-const R0 = 56, R = 228, step = 36, rOf = s => R0 + (R - R0) * s / 10;
-const svg = document.getElementById("wheel");
-for (let k = 1; k <= 10; k++) el("circle", { r: rOf(k), fill: "none", stroke: k === 10 ? "#d3d3db" : "#ededf1", "stroke-width": k === 10 ? 1.5 : 1 }, svg);
-const wedges = AREAS.map((_, i) => el("path", { class: "wedge", fill: "#ededf1", stroke: "#fff", "stroke-width": 3, "stroke-linejoin": "round" }, svg));
+/* The wheel: 0 degrees at the top, clockwise. Scores 1 to 10 run from the hub to the rim. */
+const R0 = 50, R = 232, STEP = 36, GAP = 1.2, rOf = s => R0 + (R - R0) * s / 10;
+function petal(ro, i) {
+  const a0 = i * STEP - STEP / 2 + GAP, a1 = i * STEP + STEP / 2 - GAP;
+  const c = Math.max(0, Math.min(9, (ro - R0) / 2)), d = c / ro * 180 / Math.PI;
+  return `M${pt(R0, a0)}L${pt(ro - c, a0)}Q${pt(ro, a0)} ${pt(ro, a0 + d)}A${ro} ${ro} 0 0 1 ${pt(ro, a1 - d)}` +
+    `Q${pt(ro, a1)} ${pt(ro - c, a1)}L${pt(R0, a1)}A${R0} ${R0} 0 0 0 ${pt(R0, a0)}Z`;
+}
+const svg = document.getElementById("wheel"), hero = document.getElementById("hero");
+const defs = el("defs", {}, svg);
+for (let k = 1; k <= 10; k++) el("circle", { r: rOf(k), fill: "none", stroke: "#15151b", "stroke-opacity": k === 10 ? .25 : .09, "stroke-width": k === 10 ? 1.5 : 1, "stroke-dasharray": k === 10 ? "none" : "2 5" }, svg);
+const wedges = AREAS.map((_, i) => el("path", { fill: "#e4e3dd", "data-i": i }, svg));
 const labels = AREAS.map((name, i) => {
-  const a = i * step, x = Math.cos(rad(a)) * 268, y = Math.sin(rad(a)) * 268;
-  const anchor = Math.abs(x) < 20 ? "middle" : x > 0 ? "start" : "end";
-  const t = el("text", { x: x.toFixed(1), y: (y + 7).toFixed(1), "text-anchor": anchor, "font-size": 21, fill: "#000" }, svg);
-  t.append(name + " ");
-  return el("tspan", { "font-weight": 700 }, t);
+  const a = i * STEP, low = a > 90 && a < 270, r = low ? 259 : 246, s = 30;
+  el("path", { id: "lab" + i, fill: "none", d: low ? `M${pt(r, a + s)}A${r} ${r} 0 0 0 ${pt(r, a - s)}` : `M${pt(r, a - s)}A${r} ${r} 0 0 1 ${pt(r, a + s)}` }, defs);
+  const t = el("text", { class: "lab", "font-size": 17, "font-family": FONT, fill: "#15151b", "text-anchor": "middle" }, svg);
+  const tp = el("textPath", { href: "#lab" + i, startOffset: "50%" }, t);
+  tp.append(name + " ");
+  return el("tspan", { "font-weight": 700 }, tp);
 });
-el("circle", { r: R0 - 2, fill: "#fff" }, svg);
-const word = el("text", { "text-anchor": "middle", y: 9, "font-size": 26, "font-weight": 760, "font-stretch": "80%" }, svg);
+el("circle", { r: R0 - 5, fill: "#fcfcfa" }, svg);
+const word = el("text", { "text-anchor": "middle", y: 7, "font-size": 20, "font-weight": 700, "font-family": FONT, fill: "#15151b" }, svg);
 
-let radii = AREAS.map(() => R0), raf = 0;
+let radii = AREAS.map(() => R0 + .1), raf = 0;
+const draw = () => radii.forEach((r, i) => wedges[i].setAttribute("d", petal(Math.max(R0 + .1, r), i)));
 function tween(to) {
   cancelAnimationFrame(raf);
+  if (STILL) { radii = to.slice(); draw(); raf = 0; return; }
   const from = radii.slice(), t0 = performance.now(), dur = 900, lag = 55;
   const ease = p => p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
   const frame = t => {
     let done = true;
-    radii = from.map((f, i) => {
-      if (STILL) return to[i];
-      const p = Math.min(1, Math.max(0, (t - t0 - i * lag) / dur));
-      if (p < 1) done = false;
-      return f + (to[i] - f) * ease(p);
-    });
-    radii.forEach((r, i) => wedges[i].setAttribute("d", sector(R0, Math.max(R0 + .1, r), i * step - step / 2, i * step + step / 2)));
-    if (!done) raf = requestAnimationFrame(frame);
+    radii = from.map((f, i) => { const p = Math.min(1, Math.max(0, (t - t0 - i * lag) / dur)); if (p < 1) done = false; return f + (to[i] - f) * ease(p); });
+    draw();
+    raf = done ? 0 : requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
 }
 
-const peopleEl = document.getElementById("people"), who = document.getElementById("who");
-const buttons = PEOPLE.map((p, i) => {
+const who = document.getElementById("who"), peopleEl = document.getElementById("people");
+const chips = [...PEOPLE.map(p => `<span class="dot" style="--c:${p.accent}"></span>${esc(p.name)}`), "Score yours"].map((html, i) => {
   const li = document.createElement("li"), b = document.createElement("button");
-  b.type = "button"; b.style.setProperty("--c", p.accent);
-  b.innerHTML = `<span class="dot"></span>${esc(p.name)}`;
-  b.onclick = () => { stopAuto(); show(i); };
+  b.type = "button"; b.innerHTML = html;
+  if (i === 3) b.className = "yours";
+  b.addEventListener("click", () => { stopAuto(); i === 3 ? yours() : show(i); });
   li.append(b); peopleEl.append(li); return b;
 });
 
-let current = -1;
-function show(i) {
-  current = i; const p = PEOPLE[i];
-  buttons.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+let mode = -1;
+function paint(p, label) {
   p.colors.forEach((c, j) => wedges[j].setAttribute("fill", c));
   p.scores.forEach((s, j) => { labels[j].textContent = s; });
   word.textContent = p.word;
-  svg.setAttribute("aria-label", `${p.name}’s wheel of life: ` + AREAS.map((a, j) => `${a} ${p.scores[j]}`).join(", "));
-  document.documentElement.style.setProperty("--accent", p.accent);
-  document.documentElement.style.setProperty("--on-accent", onColor(p.accent));
-  who.innerHTML = `<h2>${esc(p.name)}’s ${esc(p.word)}</h2><p class="role">${esc(p.role)}</p>` +
-    `<ul>${p.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` +
-    `<a href="examples/${p.id}.html">See ${esc(p.name)}’s year</a>`;
+  hero.style.setProperty("--tint", p.tint);
+  svg.setAttribute("aria-label", label + ": " + AREAS.map((a, j) => `${a} ${p.scores[j]}`).join(", "));
+}
+function sliders(on) {
+  svg.classList.toggle("yours", on);
+  svg.setAttribute("role", on ? "group" : "img");
+  wedges.forEach((w, i) => {
+    const attrs = { tabindex: 0, role: "slider", "aria-label": AREAS[i], "aria-valuemin": 1, "aria-valuemax": 10, "aria-valuenow": YOU.scores[i] };
+    for (const k in attrs) on ? w.setAttribute(k, attrs[k]) : w.removeAttribute(k);
+  });
+}
+function show(i) {
+  mode = i; const p = PEOPLE[i];
+  chips.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  sliders(false);
+  paint(p, `${p.name}’s wheel of life`);
+  who.innerHTML = `<p class="who-h"><strong>${esc(p.name)}’s year: ${esc(p.word)}.</strong> ${esc(p.role)}.</p>` +
+    `<ul class="goals">${p.goals.map(g => `<li>${esc(g)}</li>`).join("")}</ul>` +
+    `<p class="who-a"><a href="examples/${p.id}.html">See ${esc(p.name)}’s year page</a></p>`;
   tween(p.scores.map(rOf));
 }
+function yours() {
+  if (mode === "you") return;
+  mode = "you";
+  chips.forEach((b, j) => b.setAttribute("aria-pressed", String(j === 3)));
+  paint(YOU, "Your wheel of life");
+  sliders(true);
+  who.innerHTML = `<p class="who-h"><strong>Your wheel.</strong> Drag each slice to how that part of your life feels today, from 1 to 10. Arrow keys work too.</p>` +
+    `<button class="btn ghost sm" type="button" id="save">Save as image</button>`;
+  document.getElementById("save").addEventListener("click", savePNG);
+  tween(YOU.scores.map(rOf));
+}
+function set(i, s) {
+  if (YOU.scores[i] === s && !raf) return;
+  YOU.scores[i] = s;
+  cancelAnimationFrame(raf); raf = 0;
+  radii = YOU.scores.map(rOf); draw();
+  labels[i].textContent = s;
+  wedges[i].setAttribute("aria-valuenow", s);
+  svg.setAttribute("aria-label", "Your wheel of life: " + AREAS.map((a, j) => `${a} ${YOU.scores[j]}`).join(", "));
+}
 
-/* Rotate through the people until someone picks one. Reduced motion: no rotation. */
+/* Scoring your own: click or drag on the wheel, or use the arrow keys on a slice */
+function hit(e) {
+  const m = svg.getScreenCTM(); if (!m) return null;
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  const d = Math.hypot(p.x, p.y); if (d > R + 40) return null;
+  const a = (Math.atan2(p.y, p.x) * 180 / Math.PI + 90 + 360 + STEP / 2) % 360;
+  return [Math.floor(a / STEP) % 10, Math.max(1, Math.min(10, Math.round((d - R0) / (R - R0) * 10)))];
+}
+let drag = false;
+svg.addEventListener("click", e => { if (mode === "you") return; stopAuto(); yours(); const h = hit(e); if (h) set(...h); });
+svg.addEventListener("pointerdown", e => { if (mode !== "you") return; drag = true; svg.setPointerCapture(e.pointerId); const h = hit(e); if (h) set(...h); });
+svg.addEventListener("pointermove", e => { if (!drag) return; const h = hit(e); if (h) set(...h); });
+["pointerup", "pointercancel"].forEach(t => svg.addEventListener(t, () => { drag = false; }));
+svg.addEventListener("keydown", e => {
+  const i = Number(e.target.getAttribute("data-i"));
+  if (mode !== "you" || !e.target.hasAttribute("data-i")) return;
+  const k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+  const s = e.key === "Home" ? 1 : e.key === "End" ? 10 : k ? YOU.scores[i] + k : null;
+  if (s == null) return;
+  e.preventDefault(); set(i, Math.max(1, Math.min(10, s)));
+});
+
+/* Save the wheel as a picture to share. The image uses the SVG's own attributes, plus a background and a credit. */
+function savePNG() {
+  const c = svg.cloneNode(true);
+  c.setAttribute("xmlns", NS); c.setAttribute("width", 1200); c.setAttribute("height", 1200); c.removeAttribute("class");
+  c.prepend(el("rect", { x: -290, y: -290, width: 580, height: 580, fill: YOU.tint }));
+  el("text", { x: 0, y: 283, "text-anchor": "middle", "font-size": 9, "font-family": FONT, fill: "#55555f" }, c).textContent = "Made with Goal Companion: mohamedaminehamdi.github.io/goal-companion";
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.createElement("canvas"); cv.width = cv.height = 1200;
+    cv.getContext("2d").drawImage(img, 0, 0, 1200, 1200);
+    cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "my-wheel-of-life.png"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c));
+}
+
+/* Rotate through the three people until someone picks. Reduced motion: no rotation. */
 let timer = 0, paused = false;
 const stopAuto = () => { clearInterval(timer); timer = 0; };
-const stage = document.querySelector(".hero > div:last-child");
+const stage = document.getElementById("stage");
 stage.addEventListener("mouseenter", () => { paused = true; });
 stage.addEventListener("mouseleave", () => { paused = false; });
 stage.addEventListener("focusin", () => { paused = true; });
 show(0);
-if (!STILL) timer = setInterval(() => { if (!paused && !document.hidden) show((current + 1) % PEOPLE.length); }, 6000);
+if (!STILL) timer = setInterval(() => { if (!paused && !document.hidden && typeof mode === "number") show((mode + 1) % PEOPLE.length); }, 6000);
+
+/* Example rail buttons */
+const rail = document.getElementById("rail");
+document.querySelectorAll(".rail-nav button").forEach(b => b.addEventListener("click", () => {
+  rail.scrollBy({ left: Number(b.dataset.dir) * rail.querySelector(".ex").offsetWidth, behavior: STILL ? "auto" : "smooth" });
+}));
 
 /* Quotes: each one checked against its original source */
 const QUOTES = [
-  { size: "short", text: "Everywhere means nowhere.", by: "Seneca", src: "Letters to Lucilius, 2, translated by Richard M. Gummere",
+  { w: 5, big: true, bg: "--sun", text: "Everywhere means nowhere.", by: "Seneca", src: "Letters to Lucilius, 2, translated by Richard M. Gummere",
     so: "So the coach keeps you to two or three goals at a time, and gives the rest of your life one line to keep it strong." },
-  { size: "long", text: "We found that specific, difficult goals consistently led to higher performance than urging people to do their best.", by: "Edwin Locke and Gary Latham", src: "American Psychologist (2002)",
+  { w: 7, bg: "--sky", text: "We found that specific, difficult goals consistently led to higher performance than urging people to do their best.", by: "Edwin Locke and Gary Latham", src: "American Psychologist (2002)",
     so: "So each wish becomes a specific stretch target, sized against the hours you really have." },
-  { text: "You do not rise to the level of your goals. You fall to the level of your systems.", by: "James Clear", src: "Atomic Habits (2018)",
+  { w: 6, bg: "--mint", text: "You do not rise to the level of your goals. You fall to the level of your systems.", by: "James Clear", src: "Atomic Habits (2018)",
     so: "So every goal turns into weekly actions and habits, stacked on routines you already have." },
-  { size: "long", text: "Holding a strong goal intention (“I intend to reach Z!”) does not guarantee goal achievement…", by: "Peter Gollwitzer and Paschal Sheeran", src: "Advances in Experimental Social Psychology (2006)",
+  { w: 6, bg: "--coral", text: "Holding a strong goal intention (“I intend to reach Z!”) does not guarantee goal achievement…", by: "Peter Gollwitzer and Paschal Sheeran", src: "Advances in Experimental Social Psychology (2006)",
     so: "So every goal leaves with a plan for the hard days, in your own words: “If this happens, then I will do that.”" },
-  { text: "Every action you take is a vote for the type of person you wish to become.", by: "James Clear", src: "Atomic Habits (2018)",
+  { w: 5, bg: "--lilac", text: "Every action you take is a vote for the type of person you wish to become.", by: "James Clear", src: "Atomic Habits (2018)",
     so: "So habits start small, and each one is built around who you’re becoming." },
-  { size: "long", text: "Whenever you make a key decision or take a key action, write down what you expect will happen.", by: "Peter Drucker", src: "Managing Oneself, Harvard Business Review (1999)",
+  { w: 7, bg: "--pink", text: "Whenever you make a key decision or take a key action, write down what you expect will happen.", by: "Peter Drucker", src: "Managing Oneself, Harvard Business Review (1999)",
     so: "So the coach puts reviews in your calendar: 15 minutes each Sunday, 45 each month, two hours each season." }
 ];
-document.getElementById("quotes").innerHTML = QUOTES.map((q, i) =>
-  `<figure class="q ${q.size || ""}" style="--c:${BRAND[(i * 3) % 10]}"><div><blockquote><p style="margin:0">“${esc(q.text)}”</p></blockquote>` +
-  `<figcaption>${esc(q.by)}, <cite>${esc(q.src)}</cite></figcaption></div><p class="so">${esc(q.so)}</p></figure>`).join("");
+document.getElementById("tiles").innerHTML = QUOTES.map(q =>
+  `<div class="tile${q.w < 7 ? " w" + q.w : ""}${q.big ? " big" : ""}" style="--bg:var(${q.bg})"><figure><blockquote>“${esc(q.text)}”</blockquote>` +
+  `<figcaption>${esc(q.by)}, <cite>${esc(q.src)}</cite></figcaption></figure><p class="so">${esc(q.so)}</p></div>`).join("");
+
+/* Two small moments when they scroll into view: the conversation plays, the myths get crossed out */
+const chat = document.getElementById("chat"), myths = document.getElementById("myths");
+chat.querySelectorAll("p:not(.lbl)").forEach((p, i) => p.style.setProperty("--i", i));
+if (!STILL && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .3 });
+  [chat, myths].forEach(x => { x.classList.add("anim"); io.observe(x); });
+}
+
+/* Install tabs */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function pick(t, focus) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t));
+  t.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+  });
+});
 
 /* Copy buttons: the prompt is fetched up front so the copy happens inside the click */
 let promptText = "";
