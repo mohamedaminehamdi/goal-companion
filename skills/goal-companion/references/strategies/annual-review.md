@@ -44,4 +44,4 @@ A short "lifted me" list, a "stop" list with a replacement for each, three wins,
 
 ## Evidence
 
-Practical, not proven: no study tests this exact exercise. It leans on two findings. New Year and other landmarks raise people's appetite for change (Dai, Milkman and Riis 2014, moderate). But resetting goals that are already going well can hurt (Beshears et al. 2021), so keep what works instead of starting from zero.
+Practical, not proven: no study tests this exact exercise. It leans on two findings. New Year and other landmarks raise people's appetite for change (Dai, Milkman and Riis 2014, moderate). But resetting goals that are already going well can hurt (Dai 2018), so keep what works instead of starting from zero.

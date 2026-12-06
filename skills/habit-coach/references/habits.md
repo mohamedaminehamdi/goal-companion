@@ -64,7 +64,7 @@ From James Clear's *Atomic Habits*: make the habit obvious, attractive, easy and
 **Make it easy** (the effort)
 - Cut the steps between you and the habit. Lay out tomorrow's clothes tonight. Keep the guitar on a stand, not in its case.
 - Prepare the night before, when you have energy, for the morning when you don't.
-- Start with the smallest version that counts (the two-minute version below). Show up first; improve later.
+- Start small enough to survive a bad day, with the two-minute version below as the floor. Show up first; grow later.
 
 **Make it satisfying** (the reward)
 - Mark it right away: a tick on a paper tracker, a dot in an app. Seeing the row grow is its own reward.
@@ -206,10 +206,21 @@ Identity:         I'm someone who reads every night
 Plan:             After I put my phone on the kitchen charger, I will read in bed
 Two-minute version: Read one page
 Four laws:        book on the pillow / a cup of tea while I read / lamp by the bed / tick on the tracker
+If-then:          If I'm too tired, then I read one page
 Starts:           [month]
 ```
 
-For a habit to break, the card holds the cue, the replacement and the flipped four laws instead.
+For a habit to break:
+
+```text
+Habit to break:   Scrolling in bed
+Serves:           [goal]
+Cue:              Getting into bed with the phone
+Replacement:      Read a chapter instead
+Four laws, flipped: phone charges across the room / [the real cost, in one line] / log out of the app at night / a partner sees the tracker
+If-then:          If I can't sleep, then I read another chapter
+Starts:           [month]
+```
 
 Then update the PLAN block as described in SKILL.md: the chain, the swaps and the rules.
 

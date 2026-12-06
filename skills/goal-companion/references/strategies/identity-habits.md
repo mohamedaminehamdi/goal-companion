@@ -47,7 +47,7 @@ An identity line; one or two habits to build, each with its stack, four-law twea
 
 ## Evidence
 
-Moderate. Habits took a median of about 66 days to become automatic, with a range of 18 to 254 (Lally et al. 2010). "21 days to form a habit" is a myth. Habits run on cues, and changing the environment beats willpower (Wood and Neal 2007; Wood and Rünger 2016). Stacking is an if-then plan (strong: Gollwitzer and Sheeran 2006). Kindness after a lapse reduces spirals (Adams and Leary 2007). Identity framing itself: practical, not proven. Tiny habits: practical but barely tested (one small trial), so "Tiny Habits is proven" is a myth.
+Moderate. Habits took a median of about 66 days to become automatic, with a range of 18 to 254 (Lally et al. 2010). "21 days to form a habit" is a myth. Habits run on cues, and changing the environment beats willpower (Wood and Neal 2007; Wood and Rünger 2016). Stacking is an if-then plan (strong: Gollwitzer and Sheeran 2006). Kindness after a lapse reduces spirals (Adams and Leary 2007). Identity framing itself: practical, not proven. Tiny habits: practical but barely tested in trials, so "Tiny Habits is proven" is a myth.
 
 ## IP note
 

@@ -2,7 +2,7 @@
 
 ## Origin
 
-Andrew Wilkinson, a Canadian entrepreneur, in a 2017 essay on what he called anti-goals. Instead of designing an ideal day, he describes listing what makes a terrible day and setting rules to avoid it.
+Andrew Wilkinson, a Canadian entrepreneur, in his essay "The Power of Anti-Goals", first published on Medium on July 6, 2017 (a copy on his site: <https://www.neverenough.com/essays/the-power-of-anti-goals>). Borrowing Charlie Munger's idea of inversion, he and his business partner pictured their worst possible workday instead of their perfect one, then wrote simple rules to keep that day from happening.
 
 ## The idea
 

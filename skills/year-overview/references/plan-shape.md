@@ -17,8 +17,8 @@ Every Goal Companion skill reads and writes one JavaScript object, `PLAN`, kept 
 | `wheel` | goal-companion, then goal-review | Setup; rescored each quarter |
 | `focus` | month-plan (goal-review lightens it after "I fell off") | Each monthly review |
 | `habits` | habit-coach (goal-companion drafts the first one; goal-review shrinks one after "I fell off") | Whenever a habit starts or changes |
-| `week` | goal-companion | Setup, from the person's real hours |
-| `reviews` | goal-companion | Setup (defaults below rarely change) |
+| `week` | goal-companion | Setup, from the hours given at intake; guesses noted as estimated |
+| `reviews`, `movedReviews` | goal-companion | Setup (defaults below rarely change) |
 
 Never delete a part another skill owns. If something there looks wrong, say so and ask.
 
@@ -34,7 +34,7 @@ const PLAN = {
 
   wheel: {
     note: "Satisfaction from 1 to 10, December 2026.",
-    areas: [                       // 6 to 12 life areas, in wheel order
+    areas: [                       // 6 to 12 life areas, in wheel order; each needs a score (left blank: ask for a rough number, or drop the area)
       { name: "Health", score: 4, target: 7 }   // target optional: where they aim by December (a 10 sits on the rim); color optional (hex)
     ]
   },
@@ -87,6 +87,7 @@ const PLAN = {
     quarterly: ["2 hours", "Keep, adjust or drop. Pick the next season's three."],
     yearly: ["half a day", "The whole year, then the next one."]
   },
+  movedReviews: { "2027-09-26": "2027-10-03" },   // optional: a review on a key date moves to the next free Sunday
 
   keep: [["Family", "One line: keep it strong, no big goal"]],   // maintenance areas
   closing: "It's December 2027, and this was a great year because...",

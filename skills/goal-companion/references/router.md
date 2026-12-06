@@ -11,7 +11,7 @@ Ask four things:
 - "How did last year's goals go?"
 - "How many projects or commitments are already running?"
 - "Do you like structure (lists, numbers, trackers) or more freedom?"
-- "How much time do you have today: about 20 minutes, or an hour or two?"
+- "Roughly how many hours a week go to work and sleep, and how many are free?"
 
 Also listen for: a big decision ahead, a dream that keeps coming back, signs of burnout, goals shared with a partner or co-founder, and frameworks they already know by name.
 
@@ -21,7 +21,7 @@ Also listen for: a big decision ahead, a dream that keeps coming back, signs of 
 |---|---|---|
 | 1 Intake | The four questions | The four questions, plus what changed this year |
 | 2 Look back | Skip, or a fast [annual-review](strategies/annual-review.md) if they want it: 3 wins, 3 lessons, a stop list | [close-and-open](strategies/close-and-open.md), then the [annual-review](strategies/annual-review.md) calendar scan |
-| 3 Diagnose | [life-balance-wheel](strategies/life-balance-wheel.md): score now and one-line why | [life-balance-wheel](strategies/life-balance-wheel.md): now, target, gap, why |
+| 3 Diagnose | [life-balance-wheel](strategies/life-balance-wheel.md): score now and one-line why; name the lowest areas (no targets, so no gaps) | [life-balance-wheel](strategies/life-balance-wheel.md): now, target, gap, why |
 | 4 Direction | Skip unless they feel lost; then [best-possible-self](strategies/best-possible-self.md), drafted by the coach from what they said | [best-possible-self](strategies/best-possible-self.md) plus [anti-goals](strategies/anti-goals.md), or swap per the switches |
 | 5 Choose | 2 or 3 priority areas; [pruning-25-5](strategies/pruning-25-5.md) if wishes outnumber slots | [pruning-25-5](strategies/pruning-25-5.md); optional [yearly-theme](strategies/yearly-theme.md) |
 | 6 Shape each goal | [smart](strategies/smart.md), or a learning goal for a new skill | Format per goal type (table below) |
@@ -43,7 +43,7 @@ Also listen for: a big decision ahead, a dream that keeps coming back, signs of 
 | Shared with a partner or co-founder | One direction-level line; set numbers with them |
 | A one-off task | The fix-it list, not a goal |
 
-Every goal, whatever its format, also gets a weekly lead measure ([lead-lag-measures](strategies/lead-lag-measures.md)) and at least one if-then plan.
+Every goal, whatever its format, also gets a weekly lead measure ([lead-lag-measures](strategies/lead-lag-measures.md)) and at least one if-then plan. For a shared goal, both cover only the person's own part.
 
 ## Switches
 
@@ -65,7 +65,7 @@ Every goal, whatever its format, also gets a weekly lead measure ([lead-lag-meas
 | Already on a good run | Keep what works; don't reset goals that are on track |
 | Craves adventure, stuck in comfort | One [misogi](strategies/misogi.md) |
 | One big central goal | [goal-grid-9x9](strategies/goal-grid-9x9.md) |
-| Ambitious plan, very confident | [pre-mortem](strategies/pre-mortem.md), even in Quick |
+| Ambitious plan, very confident | [pre-mortem](strategies/pre-mortem.md); in Quick, one question on the whole plan |
 | Goal phrased as "stop" or "less" | Reword as "start" or "more"; keep the "never" rule in [anti-goals](strategies/anti-goals.md) |
 | Asks for a framework by name (OKRs, Q1 to Q4, Atomic Habits) | Recognize it, place it in its step, credit it |
 
@@ -73,14 +73,14 @@ Every goal, whatever its format, also gets a weekly lead measure ([lead-lag-meas
 
 - Their own goal: "Why does this matter to you?" Flag "should" goals.
 - Approach wording: what they'll start or do more of.
-- Want and confidence, each 1 to 10. Low confidence means resize, never hype.
+- Confidence from 1 to 10 (Deep also asks how much they want it). Low confidence means resize, never hype.
 - Turn the yearly number into a weekly amount on the spot.
 - At least one if-then plan, said back in their own words.
-- At most 3 priorities, and at most 3 active goals per season. Say it's a rule of thumb.
+- 2 or 3 priorities (up to 5 only if no season holds more than 3), and at most 3 active goals per season. Say it's a rule of thumb.
 
 ## Habits from real sessions
 
-- Draw the wheel as soon as the scores are in.
+- Deep: draw the wheel as soon as the scores are in. Quick: list the scores and draw the page once, at the end.
 - Offer to draft from what they said. Mark guesses and blanks so they edit instead of accept.
 - Explain each number or rule in one line the first time it appears.
 - Keep the year at outline level. Each monthly review sets that month's details.

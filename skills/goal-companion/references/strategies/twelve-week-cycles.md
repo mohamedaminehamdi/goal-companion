@@ -46,7 +46,7 @@ Four named seasons with one to three goals each, a "not placed yet" list, a 12-w
 
 ## Evidence
 
-Practical, not proven as a system. It draws on: quarter starts as fresh starts (Dai, Milkman and Riis 2014, moderate); effort speeds up near a finish line and slumps in the middle (Kivetz et al. 2006; Bonezzi et al. 2011, moderate); weekly tracking (Harkin et al. 2016, strong); goal conflict lowers well-being, while no study fixes a magic number of goals (Gray et al. 2017; Gorges and Grund 2017). Don't reset a goal that's already on track just because a season ends (Beshears et al. 2021).
+Practical, not proven as a system. It draws on: quarter starts as fresh starts (Dai, Milkman and Riis 2014, moderate); effort speeds up near a finish line and slumps in the middle (Kivetz et al. 2006; Bonezzi et al. 2011, moderate); weekly tracking (Harkin et al. 2016, strong); goal conflict lowers well-being, while no study fixes a magic number of goals (Gray et al. 2017; Gorges and Grund 2017). Don't reset a goal that's already on track just because a season ends (Dai 2018).
 
 ## IP note
 

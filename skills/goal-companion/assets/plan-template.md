@@ -4,13 +4,13 @@
 
 ## What this year is for
 
-1. **[Area]: "[goal title]."** [One line: what success looks like in December.]
-2. **[Area]: "[goal title]."** [One line.]
-3. **[Area]: "[goal title]."** [One line.]
+1. **[Area]: "[goal title]."** [One line: what success looks like in December.] Weekly: [action].
+2. **[Area]: "[goal title]."** [One line.] Weekly: [action].
+3. **[Area]: "[goal title]."** [One line.] Weekly: [action].
 
-## Theme: [word]
+## Word: [word]
 
-[What the theme means in practice: the dream, the monthly experiments, the one big experience.]
+[What the word means in practice.] [Theme, only if there is one: its name, the monthly experiments, the one big experience.]
 
 ## Four seasons
 
@@ -24,6 +24,8 @@ At most three big goals at a time.
 | Q4 [name] (Oct to Dec) | [...] |
 
 Not placed yet: [anything that needs facts first, or "nothing"].
+
+Fix-it list (one-off tasks, not goals): [task]; [task].
 
 ## Habits
 

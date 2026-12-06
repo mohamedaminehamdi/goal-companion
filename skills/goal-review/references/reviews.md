@@ -176,6 +176,7 @@ You need the PLAN block and, if available, the person's calendar and photos from
 
 - "Thanks for coming back. That's the hardest part, and you just did it."
 - "Almost everyone falls off at some point. Coming back is the skill that matters."
+- If they put themselves down ("I'm useless"), answer that first: "That's information about the plan, not a verdict on you."
 
 ### 2. Find the obstacle (5 to 10 minutes)
 
@@ -213,5 +214,5 @@ Aim it at the exact obstacle from step 2, and ask the person to say it back in t
 
 ### Write back
 
-- The habit's smaller version in `habits`, and a lighter month goal in `focus`. Change nothing else.
+- The habit's smaller version in `habits`, and a lighter month goal in `focus` (no `focus` yet? Write a minimal one for this month). If a goal shrank, update its label in the current season so the page matches. Change nothing else.
 - End with the restart date and the next weekly review date.

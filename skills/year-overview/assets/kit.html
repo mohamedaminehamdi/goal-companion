@@ -218,11 +218,14 @@ const firstSunday = (y, m) => { const d = new Date(y, m, 1, 12); d.setDate(1 + (
 const frac = d => (d - new Date(Y, 0, 1)) / (new Date(Y + 1, 0, 1) - new Date(Y, 0, 1)); /* position in the year, 0 to 1 */
 const fmt = (d, o = { month: "short", day: "numeric" }) => d.toLocaleDateString(LOC, o);
 const monthName = (m, style = "short") => new Date(Y, m, 1).toLocaleDateString(LOC, { month: style });
+/* A review that lands on a key date can move: PLAN.movedReviews = { "2027-09-26": "2027-10-03" } */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const moved = d => (P.movedReviews || {})[ymd(d)] ? day(P.movedReviews[ymd(d)]) : d;
 const REVIEWS = {
   weekly: SUNDAYS,                                        /* every Sunday, 15 min */
-  monthly: [...Array(12)].map((_, m) => firstSunday(Y, m)), /* first Sunday of each month, 45 min */
-  quarterly: [2, 5, 8].map(lastSunday),                    /* last Sunday of March, June, September, 2 hours */
-  yearly: lastSunday(11)                                   /* last Sunday of December, half a day */
+  monthly: [...Array(12)].map((_, m) => moved(firstSunday(Y, m))), /* first Sunday of each month, 45 min */
+  quarterly: [2, 5, 8].map(m => moved(lastSunday(m))),     /* last Sunday of March, June, September, 2 hours */
+  yearly: moved(lastSunday(11))                            /* last Sunday of December, half a day */
 };
 /* Key dates from the plan plus the big reviews, sorted. kind: "goal" | "theme" | "date" | "review".
    when: true means only the month is known: place it mid-month and mark it as approximate (dashed, say). */

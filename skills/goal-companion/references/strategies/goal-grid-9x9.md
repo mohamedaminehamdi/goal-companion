@@ -48,4 +48,4 @@ None: practical, not proven. Ohtani is one inspiring case, not evidence. Breakin
 
 ## IP note
 
-Mandala Chart is a registered trademark in Japan of the Mandala Chart Association. Described here in our own words, under our generic name "9x9 goal grid".
+Mandala Chart (マンダラチャート) is a registered trademark in Japan of the Mandala Chart Association (<https://mandalachart.jp/>). Described here in our own words, under our generic name "9x9 goal grid".

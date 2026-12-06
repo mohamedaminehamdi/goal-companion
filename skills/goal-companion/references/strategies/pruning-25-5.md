@@ -22,7 +22,7 @@ The danger isn't your bad ideas. It's the good ones that aren't your top priorit
 ## Steps
 
 1. Empty the head: everything they want this year, from the wheel's why lines, current projects and old ideas. Aim for 15 to 25. No judging yet.
-2. Ask them to pick the top 2 or 3. We cap at 3, not 5. It's a rule of thumb, so say so.
+2. Ask them to pick the top 2 or 3; up to 5 only if the seasons spread them so no season holds more than 3. It's a rule of thumb, so say so.
 3. Sort the rest into: maintenance (keep as is, no new goal), ride-along (it can serve a top priority or the theme), later season, or "not now".
 4. One project that serves several goals at once is a gift: it adds meaning without taking a slot.
 5. Don't ask about old ideas one by one ("is X still alive?"). That revives them. Ask: "Of all these, which three earn a slot?"

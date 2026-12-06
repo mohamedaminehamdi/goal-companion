@@ -4,7 +4,7 @@ description: Designs a person's year of goals as one page made for them alone, w
 license: MIT
 metadata:
   author: Mohamed-Amine Hamdi
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: https://mohamedaminehamdi.github.io/goal-companion/
 ---
 

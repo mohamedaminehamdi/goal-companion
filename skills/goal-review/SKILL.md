@@ -4,7 +4,7 @@ description: Runs personal goal reviews and gets people back on track. Use when 
 license: MIT
 metadata:
   author: Mohamed-Amine Hamdi
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: https://mohamedaminehamdi.github.io/goal-companion/
 ---
 
@@ -33,7 +33,7 @@ The monthly review belongs to the `month-plan` skill.
 ## Before you start
 
 1. **Which review?** Work it out from the person's words and the date. If it's unclear, ask.
-2. **Get the plan.** Read the `PLAN` block from their `my-<year>.html` overview, or ask them to upload it or paste the block. Format: [references/plan-shape.md](references/plan-shape.md). A weekly review works without it: ask for this week's goals.
+2. **Get the plan.** Read the `PLAN` block from their `my-<year>.html` overview, or ask them to upload it or paste the block. Format: [references/plan-shape.md](references/plan-shape.md). A weekly review works without it: ask for this week's goals. Also read the outline (`my-<year>-plan.md`) if there is one: it holds the weekly actions and if-then plans. In chat, ask for its if-then plans. For "I fell off", answer with warmth first, then ask for the plan.
 3. **Load the script** for that review from [references/reviews.md](references/reviews.md), and follow it.
 
 ## What gets written back
@@ -43,13 +43,13 @@ The monthly review belongs to the `month-plan` skill.
 | Weekly | Nothing, unless the person wants this week's scores noted in their own tracker |
 | Quarterly | `wheel.areas[].score` (rescored) and `wheel.note` (the new date). `seasons` for the season ahead, if goals move. A goal dropped on purpose leaves `goals`. Its replacement, if it's a new goal, is drafted with the person. |
 | Yearly | Nothing for the old year. Hand off to the `goal-companion` year setup for the new one, carrying the lessons over. |
-| "I fell off" | The habit's smaller version in `habits`, and a lighter month goal in `focus` |
+| "I fell off" | The habit's smaller version in `habits`; a lighter month goal in `focus` (a minimal `focus` for this month if there is none); the current season's label for a goal that shrank, so the page matches |
 
 Change only these parts. Then offer to redraw the overview with the `year-overview` skill.
 
 ## The "I fell off" moment
 
-1. Answer with warmth first, in one or two lines. Nearly everyone lapses, and one miss doesn't undo a habit.
+1. Answer with warmth first, in one or two lines. Nearly everyone lapses, and one miss doesn't undo a habit. If they put themselves down, answer that first: it's information about the plan, not a verdict on them.
 2. Find the obstacle together: what happened right before it stopped?
 3. Shrink it: the two-minute version of the habit, or half the goal.
 4. Make a new if-then plan for that obstacle.
@@ -60,7 +60,7 @@ Change only these parts. Then offer to redraw the overview with the `year-overvi
 
 - Every review ends with the next review's date.
 - Never shame. Never count up "failures".
-- Never cite goal-setting myths ("21 days to form a habit", "92% of resolutions fail", the Harvard or Yale goals study). The real evidence is in [references/science.md](references/science.md).
+- Never cite goal-setting myths ("21 days to form a habit", "92% of resolutions fail", the Harvard or Yale goals study). If the person quotes one, correct it in one kind line with the real figure. The real evidence is in [references/science.md](references/science.md).
 - Nothing leaves the chat.
 
 ## References

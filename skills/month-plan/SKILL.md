@@ -4,7 +4,7 @@ description: Monthly goal review and planning for someone working on their perso
 license: MIT
 metadata:
   author: Mohamed-Amine Hamdi
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: https://mohamedaminehamdi.github.io/goal-companion/
 ---
 
@@ -21,7 +21,9 @@ Once a month, on the first Sunday, for about 45 minutes: look back at last month
 
 ## Before you start
 
-Get the plan. Read the `PLAN` block from the person's `my-<year>.html` overview (or ask them to upload it or paste the block). The format is in [references/plan-shape.md](references/plan-shape.md). You need `goals`, `seasons` and, after the first month, last month's `focus`.
+Get the plan. Read the `PLAN` block from the person's `my-<year>.html` overview (or ask them to upload it or paste the block). The format is in [references/plan-shape.md](references/plan-shape.md). You need `goals`, `seasons` and, after the first month, last month's `focus`. If the PLAN was written earlier in this conversation, use it; don't ask for it again.
+
+Planning a month that hasn't started yet (often right after the year setup)? Skip Part 1. Its first Sunday is the kickoff and the first weekly review, with no separate monthly review that day. Say so.
 
 No plan yet? Offer the `goal-companion` year setup first. If they only want a month, ask for their 2 or 3 priorities and plan from those.
 
@@ -37,7 +39,7 @@ Skip this the very first month.
 ## Part 2: set this month (25 minutes)
 
 1. **Find the season.** The month's season is its quarter in `seasons` (January to March is Q1). Its goals, at most three big ones, are this month's raw material.
-2. **Two to four month goals.** Turn each active season goal into one general goal for the month: what will be true by the month's end, in one line, with no deadline.
+2. **Two to four month goals.** Turn each active season goal into one general goal for the month: what will be true by the month's end, in one line, with no deadline. If the season has only one big goal, add one from a goal that runs on its habits.
    - First month of a season: front-load the set-up work (appointments, accounts, sign-ups) so the rest of the season runs on habits.
    - Last month of a season: finish lines and loose ends before the quarterly review.
 3. **Also this month:** lighter items from goals that aren't active this season, plus the theme's experiment for the month (`theme.months`). One or two, not more.
@@ -57,7 +59,7 @@ Skip this the very first month.
    - `next`: the next monthly review, with its real date (the first Sunday of next month).
 2. Change nothing else in the plan. If a season needs to change, say so and suggest the quarterly review (`goal-review`).
 3. Give back the updated overview page, or the updated block, and offer to redraw it with the `year-overview` skill.
-4. Close with the next dates: this Sunday's weekly review (15 minutes) and the next monthly review.
+4. Close with the next dates, with real days: the next weekly review (15 minutes) and the next monthly review.
 
 ## If the person asks for more detail
 
